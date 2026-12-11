@@ -1,7 +1,6 @@
 import type { APIRoute } from 'astro';
 import { db, json, clip, cleanTouch, notify } from '../../lib/server';
-import { estimate } from '../../lib/estimate';
-import { services } from '../../config/site';
+import { quote } from '../../lib/estimate';
 
 export const prerender = false;
 
@@ -30,10 +29,9 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     return reply({ ok: false, error: 'Please add your name and a 10-digit phone number.' }, 422);
   }
 
-  const validIds = new Set(services.map((s) => s.id));
-  const serviceIds: string[] = Array.isArray(body.services) ? body.services.filter((s: unknown) => typeof s === 'string' && validIds.has(s)).slice(0, 10) : [];
-  const sqft = Number(body.sqft) || 0;
-  const est = estimate(serviceIds, sqft); // recomputed server-side, not trusted from the browser
+  const rawItems: unknown[] = Array.isArray(body.items) ? body.items.slice(0, 10) : [];
+  // Recomputed on the server; prices sent from the browser are never trusted.
+  const q = quote(rawItems.map((i: any) => ({ id: String(i?.id ?? ''), sqft: Number(i?.sqft) })));
 
   const first = cleanTouch(body.first_touch);
   const last = cleanTouch(body.last_touch);
@@ -44,10 +42,10 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     email: email || null,
     address: clip(body.address, 300) || null,
     message: clip(body.message, 2000) || null,
-    services: serviceIds,
-    sqft: sqft || null,
-    estimate_low: est?.low ?? null,
-    estimate_high: est?.high ?? null,
+    items: q.lines,
+    services: q.lines.map((l) => l.id),
+    estimate_total: q.lines.length ? q.total : null,
+    preferred_day: clip(body.preferred_day, 40) || null,
     channel: last.channel || first.channel || 'direct',
     first_channel: first.channel || null,
     utm_source: last.utm_source || null,
@@ -72,10 +70,9 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     }
   }
 
-  const estText = est ? `$${est.low}–$${est.high}` : 'n/a';
   await notify(
     `New quote request: ${name} (${lead.channel})`,
-    [`Name: ${name}`, `Phone: ${phone}`, `Email: ${email}`, `Address: ${lead.address ?? ''}`, `Services: ${serviceIds.join(', ')}`, `Home size: ${sqft || 'n/a'}`, `Estimate shown: ${estText}`, `Source: ${lead.channel}`, `Message: ${lead.message ?? ''}`].join('\n'),
+    [`Name: ${name}`, `Phone: ${phone}`, `Email: ${email}`, `Address: ${lead.address ?? ''}`, ...q.lines.map((l) => `- ${l.name}: ${l.sqft} sq ft = $${l.price}`), `Estimated total: $${q.total}`, `Preferred day: ${lead.preferred_day ?? ''}`, `Source: ${lead.channel}`, `Message: ${lead.message ?? ''}`].join('\n'),
   );
 
   return reply({ ok: true });

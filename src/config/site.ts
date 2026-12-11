@@ -1,84 +1,78 @@
 // Everything a non-developer should edit lives in this file.
-// Items marked PLACEHOLDER are guesses and must be confirmed before launch.
+// Items marked PLACEHOLDER are not confirmed yet.
 
 export const business = {
   name: 'Revive Pressure Washing',
-  tagline: 'Make it look new again.',
-  phone: '(000) 000-0000', // PLACEHOLDER
-  phoneHref: '+10000000000', // PLACEHOLDER, digits only with +1
-  email: 'hello@example.com', // PLACEHOLDER
+  owner: 'Kolten Schmeits',
+  phone: '(817) 999-5713',
+  phoneHref: '+18179995713',
+  email: 'koltenschmeits@gmail.com',
   region: 'Dallas–Fort Worth',
   // PLACEHOLDER: confirm the cities actually served
   serviceArea: ['Fort Worth', 'Arlington', 'Keller', 'Southlake', 'Grapevine', 'Colleyville', 'North Richland Hills', 'Mansfield'],
   hours: 'Mon–Sat, 8am–6pm', // PLACEHOLDER
 };
 
-export type Service = {
-  id: string;
+/** One flat rate for every surface. */
+export const pricePerSqFt = 0.8;
+
+export type Surface = {
+  id: 'driveway' | 'house' | 'fence';
   name: string;
+  short: string;
   blurb: string;
-  // Price model used by the instant estimate.
-  // base + perUnit * units, where units come from the size slider (if sized).
-  base: number;
-  perUnit?: number;
-  unitLabel?: string; // e.g. "sq ft of house"
-  sized?: boolean;
-  startingAt: number; // shown on the pricing cards
+  // Measuring helper: sq ft = a × b
+  a: { label: string; min: number; max: number; default: number };
+  b: { label: string; min: number; max: number; default: number };
+  presets: { label: string; a: number; b: number }[];
+  note: string;
 };
 
-// PLACEHOLDER PRICES. Rough DFW market guesses so the estimate works.
-// Replace every number with Revive's real pricing before launch.
-export const services: Service[] = [
-  {
-    id: 'house',
-    name: 'House soft wash',
-    blurb: 'Low-pressure wash that kills mildew and algae without hurting siding, brick or paint.',
-    base: 199,
-    perUnit: 0.09,
-    unitLabel: 'sq ft of home',
-    sized: true,
-    startingAt: 299,
-  },
+export const surfaces: Surface[] = [
   {
     id: 'driveway',
-    name: 'Driveway & sidewalks',
-    blurb: 'Surface-cleaned concrete with no stripes. Oil and rust treatment available.',
-    base: 149,
-    startingAt: 149,
+    name: 'Driveway wash',
+    short: 'Driveway',
+    blurb: 'Surface-cleaned concrete. Even, no stripes, oil and tire marks lifted.',
+    a: { label: 'Length', min: 10, max: 120, default: 40 },
+    b: { label: 'Width', min: 8, max: 40, default: 18 },
+    presets: [
+      { label: '1-car', a: 20, b: 20 },
+      { label: '2-car', a: 40, b: 18 },
+      { label: '3-car', a: 40, b: 25 },
+    ],
+    note: 'Length × width of the concrete.',
   },
   {
-    id: 'patio',
-    name: 'Patio & pool deck',
-    blurb: 'Safe, even cleaning for pavers, stamped concrete and stone.',
-    base: 129,
-    startingAt: 129,
+    id: 'house',
+    name: 'House wash',
+    short: 'House',
+    blurb: 'Low-pressure soft wash that kills mildew and algae without hurting siding, brick or paint.',
+    a: { label: 'Wall length (all sides)', min: 60, max: 600, default: 200 },
+    b: { label: 'Wall height', min: 8, max: 30, default: 10 },
+    presets: [
+      { label: 'Small 1-story', a: 160, b: 10 },
+      { label: 'Avg 1-story', a: 200, b: 10 },
+      { label: '2-story', a: 160, b: 20 },
+    ],
+    // PLACEHOLDER: confirm with Kolten whether house sq ft = wall area or the home's living area.
+    note: 'Measured as wall area (perimeter × height).',
   },
   {
     id: 'fence',
-    name: 'Fence restoration',
-    blurb: 'Brings gray, weathered wood back to its original color.',
-    base: 199,
-    startingAt: 199,
-  },
-  {
-    id: 'roof',
-    name: 'Roof soft wash',
-    blurb: 'Removes black streaks, the algae that shortens a roof’s life.',
-    base: 349,
-    perUnit: 0.1,
-    unitLabel: 'sq ft of home',
-    sized: true,
-    startingAt: 449,
+    name: 'Fence wash',
+    short: 'Fence',
+    blurb: 'Brings gray, weathered wood back toward its original color. One side or both.',
+    a: { label: 'Fence length', min: 10, max: 600, default: 150 },
+    b: { label: 'Height', min: 3, max: 10, default: 6 },
+    presets: [
+      { label: 'Side yard', a: 50, b: 6 },
+      { label: 'Backyard', a: 150, b: 6 },
+      { label: 'Full lot', a: 250, b: 6 },
+    ],
+    note: 'Length × height, one side.',
   },
 ];
-
-// Discount when 2+ services are booked together (PLACEHOLDER).
-export const bundleDiscount = 0.1;
-
-// Estimate shown as a range: low = price, high = price * (1 + spread).
-export const estimateSpread = 0.2;
-
-export const homeSize = { min: 1000, max: 5000, step: 100, default: 2200 };
 
 // PLACEHOLDER reviews. Replace with real Google reviews (with permission) before launch.
 export const reviews = [

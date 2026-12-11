@@ -75,6 +75,7 @@ export function getAttribution() {
 
 /** Fire-and-forget event (call taps, text taps, estimate used). Never blocks the user. */
 export function track(type: string, detail: Record<string, unknown> = {}): void {
+  if (import.meta.env.PUBLIC_DEMO) return;
   const body = JSON.stringify({ type, detail, page: location.pathname, ...getAttribution() });
   try {
     if (!navigator.sendBeacon?.('/api/event', new Blob([body], { type: 'application/json' }))) {

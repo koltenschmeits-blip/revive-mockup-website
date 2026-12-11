@@ -1,0 +1,215 @@
+---
+// Signature interaction: the visitor washes a dirty driveway with their finger.
+// Grime is painted on a <canvas>; dragging erases it to reveal the clean surface underneath.
+// Swap in real photos later: set `before` / `after` to images in /public/jobs/.
+interface Props {
+  before?: string;
+  after?: string;
+}
+const { before, after } = Astro.props;
+---
+
+<section class="section" aria-labelledby="wash-title">
+  <p class="eyebrow">Try it</p>
+  <h2 id="wash-title" class="h2">Wash it yourself.</h2>
+  <p class="mt-4 max-w-xl text-white/70">Drag across the driveway. That's what one pass of our surface cleaner does.</p>
+
+  <div id="wash" class="relative mt-10 aspect-[4/3] w-full overflow-hidden rounded-3xl select-none sm:aspect-[16/8]" data-before={before}>
+    {after ? <img src={after} alt="Clean driveway" class="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" /> : <div class="tex-clean absolute inset-0"><div class="tex-joints absolute inset-0" /></div>}
+    <canvas class="absolute inset-0 h-full w-full cursor-none touch-none" aria-label="Drag to wash the driveway"></canvas>
+
+    <div id="nozzle" class="pointer-events-none absolute top-0 left-0 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/80 opacity-0 shadow-[0_0_40px_10px_rgba(42,212,196,0.45)] transition-opacity" aria-hidden="true"></div>
+
+    <div id="wash-hint" class="pointer-events-none absolute inset-0 grid place-items-center transition-opacity duration-500">
+      <span class="rounded-full bg-ink/80 px-5 py-3 text-sm font-bold backdrop-blur">👆 Drag to wash</span>
+    </div>
+
+    <div class="pointer-events-none absolute top-4 left-4 rounded-full bg-ink/80 px-4 py-2 text-sm font-bold backdrop-blur">
+      Clean <span id="wash-pct" class="text-aqua">0%</span>
+    </div>
+
+    <div id="wash-done" class="absolute inset-x-3 bottom-3 translate-y-[120%] rounded-2xl bg-ink/90 p-5 backdrop-blur transition-transform duration-500 sm:inset-x-auto sm:right-5 sm:bottom-5 sm:max-w-sm">
+      <p class="font-[family-name:var(--font-display)] text-xl">Took you <span id="wash-time">a few</span> seconds.</p>
+      <p class="mt-1 text-sm text-white/70">A full 2-car driveway takes us about an hour. You just watch.</p>
+      <div class="mt-4 flex gap-2">
+        <a href="#build" data-cta="wash-game" class="btn-primary px-5 py-2.5 text-sm">Price my driveway</a>
+        <button type="button" id="wash-reset" class="btn-ghost px-5 py-2.5 text-sm">Again</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { track } from '../scripts/attribution';
+
+  const root = document.getElementById('wash')!;
+  const canvas = root.querySelector('canvas')!;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+  const nozzle = document.getElementById('nozzle')!;
+  const hint = document.getElementById('wash-hint')!;
+  const pctEl = document.getElementById('wash-pct')!;
+  const done = document.getElementById('wash-done')!;
+  const timeEl = document.getElementById('wash-time')!;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let w = 0, h = 0, dpr = 1, startedAt = 0, finished = false, painted = false;
+  let last: { x: number; y: number } | null = null;
+  let beforeImg: HTMLImageElement | null = null;
+
+  // Seeded random so the grime looks the same every load.
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
+  function paintGrime() {
+    const rect = root.getBoundingClientRect();
+    dpr = Math.min(2, devicePixelRatio || 1);
+    w = canvas.width = Math.round(rect.width * dpr);
+    h = canvas.height = Math.round(rect.height * dpr);
+    ctx.globalCompositeOperation = 'source-over';
+    seed = 7;
+    if (beforeImg?.complete && beforeImg.naturalWidth) {
+      const s = Math.max(w / beforeImg.naturalWidth, h / beforeImg.naturalHeight);
+      const iw = beforeImg.naturalWidth * s, ih = beforeImg.naturalHeight * s;
+      ctx.drawImage(beforeImg, (w - iw) / 2, (h - ih) / 2, iw, ih);
+    } else {
+      ctx.fillStyle = '#5a5340';
+      ctx.fillRect(0, 0, w, h);
+      // Big stains, mildew and tire tracks
+      for (let i = 0; i < 70; i++) {
+        const x = rnd() * w, y = rnd() * h, r = (20 + rnd() * 160) * dpr;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        const dark = rnd() > 0.35;
+        g.addColorStop(0, dark ? `rgba(28,32,18,${0.25 + rnd() * 0.4})` : `rgba(110,95,60,${0.2 + rnd() * 0.3})`);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(x - r, y - r, r * 2, r * 2);
+      }
+      ctx.strokeStyle = 'rgba(15,15,10,.28)';
+      ctx.lineWidth = 34 * dpr;
+      ctx.lineCap = 'round';
+      for (const off of [0.3, 0.62]) {
+        ctx.beginPath();
+        ctx.moveTo(w * off, h * 1.05);
+        ctx.bezierCurveTo(w * (off + 0.04), h * 0.6, w * (off - 0.03), h * 0.3, w * (off + 0.02), -h * 0.05);
+        ctx.stroke();
+      }
+      // Speckle
+      const img = ctx.getImageData(0, 0, w, h);
+      for (let i = 0; i < img.data.length; i += 4) {
+        const n = (rnd() - 0.5) * 38;
+        img.data[i] += n; img.data[i + 1] += n; img.data[i + 2] += n * 0.8;
+      }
+      ctx.putImageData(img, 0, 0);
+      // Joints
+      ctx.fillStyle = 'rgba(0,0,0,.3)';
+      const step = Math.min(w, h) / 2;
+      for (let x = step; x < w; x += step) ctx.fillRect(x, 0, 2 * dpr, h);
+      for (let y = step; y < h; y += step) ctx.fillRect(0, y, w, 2 * dpr);
+    }
+    painted = true;
+  }
+
+  function wash(x: number, y: number) {
+    const r = 46 * dpr;
+    ctx.globalCompositeOperation = 'destination-out';
+    const from = last || { x, y };
+    const dist = Math.hypot(x - from.x, y - from.y);
+    const steps = Math.max(1, Math.ceil(dist / (r / 4)));
+    for (let i = 1; i <= steps; i++) {
+      const px = from.x + ((x - from.x) * i) / steps, py = from.y + ((y - from.y) * i) / steps;
+      const g = ctx.createRadialGradient(px, py, r * 0.35, px, py, r);
+      g.addColorStop(0, 'rgba(0,0,0,.9)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(px - r, py - r, r * 2, r * 2);
+    }
+    last = { x, y };
+  }
+
+  let measureQueued = false;
+  function measure() {
+    if (measureQueued || finished) return;
+    measureQueued = true;
+    setTimeout(() => {
+      measureQueued = false;
+      const data = ctx.getImageData(0, 0, w, h).data;
+      let clean = 0, total = 0;
+      const stride = 4 * 24; // sample every 24th pixel
+      for (let i = 3; i < data.length; i += stride) { total++; if (data[i] < 90) clean++; }
+      const pct = Math.min(100, Math.round((clean / total) * 100 / 0.8)); // 80% real coverage = 100%
+      pctEl.textContent = pct + '%';
+      if (pct >= 100) finish();
+    }, 120);
+  }
+
+  function finish() {
+    finished = true;
+    pctEl.textContent = '100%';
+    const secs = Math.max(1, Math.round((performance.now() - startedAt) / 1000));
+    timeEl.textContent = String(secs);
+    canvas.style.transition = 'opacity .6s';
+    canvas.style.opacity = '0';
+    done.classList.remove('translate-y-[120%]');
+    track('wash_complete', { seconds: String(secs) });
+  }
+
+  function reset() {
+    finished = false; last = null; startedAt = 0;
+    canvas.style.transition = 'none';
+    canvas.style.opacity = '1';
+    done.classList.add('translate-y-[120%]');
+    pctEl.textContent = '0%';
+    paintGrime();
+  }
+
+  const pos = (e: PointerEvent) => {
+    const r = canvas.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * dpr, y: (e.clientY - r.top) * dpr, cx: e.clientX - r.left, cy: e.clientY - r.top };
+  };
+  let down = false;
+  canvas.addEventListener('pointerdown', (e) => {
+    if (finished) return;
+    down = true; last = null;
+    canvas.setPointerCapture(e.pointerId);
+    if (!startedAt) { startedAt = performance.now(); track('wash_start'); }
+    hint.style.opacity = '0';
+    const p = pos(e); wash(p.x, p.y); measure();
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    const p = pos(e);
+    nozzle.style.transform = `translate(${p.cx}px, ${p.cy}px) translate(-50%, -50%)`;
+    nozzle.style.opacity = finished ? '0' : '1';
+    if (down && !finished) { wash(p.x, p.y); measure(); }
+  });
+  const up = () => { down = false; last = null; if (matchMedia('(pointer: coarse)').matches) nozzle.style.opacity = '0'; };
+  canvas.addEventListener('pointerup', up);
+  canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('pointerleave', () => { nozzle.style.opacity = '0'; });
+  document.getElementById('wash-reset')!.addEventListener('click', reset);
+
+  // Paint only when the section gets close to the screen (keeps first load light).
+  new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    const src = root.dataset.before;
+    if (src) { beforeImg = new Image(); beforeImg.onload = paintGrime; beforeImg.src = src; }
+    paintGrime();
+    // Teaching moment: one automatic stroke shows what dragging does.
+    if (!reduce) {
+      let t = 0;
+      const demo = () => {
+        if (startedAt) { last = null; return; }
+        t += 0.025;
+        wash(w * (0.12 + 0.3 * t), h * (0.75 - 0.25 * Math.sin(t * Math.PI)));
+        if (t < 1) requestAnimationFrame(demo); else last = null;
+      };
+      setTimeout(() => requestAnimationFrame(demo), 500);
+    }
+  }, { rootMargin: '200px' }).observe(root);
+
+  let rw = 0;
+  addEventListener('resize', () => {
+    const nw = root.clientWidth;
+    if (painted && nw !== rw && !startedAt) { rw = nw; paintGrime(); }
+  });
+</script>

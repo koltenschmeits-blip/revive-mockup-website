@@ -8,10 +8,10 @@ create table if not exists public.leads (
   email         text,
   address       text,
   message       text,
+  items         jsonb not null default '[]',   -- [{id, name, sqft, price}]
   services      text[] not null default '{}',
-  sqft          int,
-  estimate_low  int,
-  estimate_high int,
+  estimate_total int,
+  preferred_day text,
   channel       text not null default 'direct',  -- last-touch source (the visit that converted)
   first_channel text,                            -- how they first found the site
   utm_source    text,
@@ -31,7 +31,7 @@ create table if not exists public.leads (
 create table if not exists public.events (
   id            bigint generated always as identity primary key,
   created_at    timestamptz not null default now(),
-  type          text not null,   -- call_tap, text_tap, estimate_used, quote_cta, form_start
+  type          text not null,   -- call_tap, text_tap, estimate_used, cart_add, quote_cta, form_start, wash_start, wash_complete
   detail        jsonb not null default '{}',
   page          text,
   channel       text,

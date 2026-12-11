@@ -5,9 +5,12 @@ Fast, mobile-first site for Revive Pressure Washing (Dallas–Fort Worth). Every
 Built with Astro, Tailwind, GSAP and Supabase, hosted on Vercel.
 
 ## Edit content
-Almost everything lives in **`src/config/site.ts`**: phone, email, cities, services, prices, reviews. Anything marked `PLACEHOLDER` must be replaced before launch.
+Almost everything lives in **`src/config/site.ts`**: phone, email, cities, surfaces (driveway, house, fence), the flat price per sq ft, reviews. Anything marked `PLACEHOLDER` must be replaced before launch.
 
-Real before/after photos: put them in `public/jobs/` and pass them to `<BeforeAfter before="/jobs/x-before.jpg" after="/jobs/x-after.jpg" />` in `src/pages/index.astro`.
+Real before/after photos for the "Wash it yourself" game: put them in `public/jobs/` and use `<WashIt before="/jobs/x-before.jpg" after="/jobs/x-after.jpg" />` in `src/pages/index.astro`.
+
+## Shareable preview (no backend)
+`./scripts/build-preview.sh` builds a static copy into `preview/` with booking and tracking switched off (`PUBLIC_DEMO=1`).
 
 ## Go live (one time, ~15 min)
 1. **Supabase** (free): create a project → SQL Editor → paste `supabase/schema.sql` → Run.

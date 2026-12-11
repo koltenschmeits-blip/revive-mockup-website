@@ -1,19 +1,18 @@
-import { services, bundleDiscount, estimateSpread, homeSize } from '../config/site';
+import { surfaces, pricePerSqFt } from '../config/site';
 
-export type Estimate = { low: number; high: number; discounted: boolean };
+export type CartItem = { id: string; sqft: number };
+export type Quote = { lines: { id: string; name: string; sqft: number; price: number }[]; total: number };
 
-const round5 = (n: number) => Math.round(n / 5) * 5;
+const MAX_SQFT = 20000;
 
-/** Same math runs in the browser (live estimate) and on the server (saved with the lead). */
-export function estimate(serviceIds: string[], sqft: number): Estimate | null {
-  const size = Math.min(homeSize.max, Math.max(homeSize.min, sqft || homeSize.default));
-  const picked = services.filter((s) => serviceIds.includes(s.id));
-  if (!picked.length) return null;
-  let total = picked.reduce((sum, s) => {
-    const price = s.base + (s.sized && s.perUnit ? s.perUnit * size : 0);
-    return sum + Math.max(price, s.startingAt);
-  }, 0);
-  const discounted = picked.length > 1;
-  if (discounted) total *= 1 - bundleDiscount;
-  return { low: round5(total), high: round5(total * (1 + estimateSpread)), discounted };
+/** Same math in the browser (live total) and on the server (saved with the lead). */
+export function quote(items: CartItem[]): Quote {
+  const lines = items
+    .map((it) => {
+      const s = surfaces.find((x) => x.id === it.id);
+      const sqft = Math.round(Math.min(MAX_SQFT, Math.max(0, Number(it.sqft) || 0)));
+      return s && sqft > 0 ? { id: s.id, name: s.name, sqft, price: Math.round(sqft * pricePerSqFt) } : null;
+    })
+    .filter((x): x is NonNullable<typeof x> => !!x);
+  return { lines, total: lines.reduce((t, l) => t + l.price, 0) };
 }

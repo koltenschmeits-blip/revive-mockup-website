@@ -1,0 +1,365 @@
+---
+import { surfaces, pricePerSqFt, business } from '../config/site';
+const first = surfaces[0];
+---
+
+<!--
+  The buying moment. Pick a surface, measure it (the drawing resizes as you go), see the price,
+  add it to your wash, then book. Price = sq ft × flat rate, shown live.
+-->
+<section id="build" class="section scroll-mt-2" aria-labelledby="build-title">
+  <p class="eyebrow">Build your wash</p>
+  <h2 id="build-title" class="h2">Pick it. Size it.<br />See the price.</h2>
+  <p class="mt-4 max-w-xl text-white/70">One flat rate: <strong class="text-white">${pricePerSqFt.toFixed(2)} per sq ft</strong>. No trip fees, no upsell at the door.</p>
+
+  <div class="mt-10 grid overflow-hidden rounded-3xl border border-white/10 bg-ink-2 lg:grid-cols-[1.1fr_1fr]">
+    <!-- Stage -->
+    <div class="flex flex-col bg-[#0e1b26]">
+    <div class="relative aspect-[4/3] lg:aspect-auto lg:flex-1">
+      <svg id="stage" viewBox="0 0 400 300" class="absolute inset-0 h-full w-full" role="img" aria-label="Drawing of the surface you're pricing">
+        <defs>
+          <pattern id="dirt" width="8" height="8" patternUnits="userSpaceOnUse">
+            <rect width="8" height="8" fill="#6b6247"></rect><circle cx="2" cy="3" r="1.4" fill="#4b4530"></circle><circle cx="6" cy="6" r="1" fill="#3e3a28"></circle>
+          </pattern>
+        </defs>
+
+        <!-- Driveway (top-down) -->
+        <g data-scene="driveway">
+          <rect width="400" height="300" fill="#1f3a2a"></rect>
+          <rect x="40" y="0" width="320" height="46" fill="#24313c"></rect>
+          <rect x="150" y="8" width="100" height="38" fill="#33414d" stroke="#46525d"></rect>
+          <g id="dw">
+            <rect id="dw-slab" class="surf" x="140" y="46" width="120" height="200"></rect>
+            <g id="dw-joints" stroke="rgba(0,0,0,.3)" stroke-width="1.5"></g>
+          </g>
+          <g id="dw-car" opacity=".85">
+            <rect width="34" height="62" rx="9" fill="#c9d3da"></rect>
+            <rect x="5" y="12" width="24" height="14" rx="3" fill="#7b8a96"></rect>
+            <rect x="5" y="40" width="24" height="10" rx="3" fill="#7b8a96"></rect>
+          </g>
+        </g>
+
+        <!-- House (front) -->
+        <g data-scene="house" style="display:none">
+          <rect width="400" height="300" fill="#13263a"></rect>
+          <rect y="262" width="400" height="38" fill="#1f3a2a"></rect>
+          <g id="hs">
+            <polygon id="hs-roof" points="0,0" fill="#2a3540"></polygon>
+            <rect id="hs-wall" class="surf" x="80" y="140" width="240" height="122"></rect>
+            <g id="hs-windows" fill="#9fc4d6" opacity=".85"></g>
+            <rect id="hs-door" width="26" height="46" fill="#2a3540"></rect>
+          </g>
+        </g>
+
+        <!-- Fence -->
+        <g data-scene="fence" style="display:none">
+          <rect width="400" height="300" fill="#13263a"></rect>
+          <rect y="250" width="400" height="50" fill="#1f3a2a"></rect>
+          <g id="fc-pickets"></g>
+          <g id="fc-person" fill="#c9d3da" opacity=".8">
+            <circle cx="0" cy="-58" r="7"></circle>
+            <rect x="-7" y="-50" width="14" height="30" rx="5"></rect>
+            <rect x="-6" y="-22" width="5" height="22" rx="2"></rect>
+            <rect x="1" y="-22" width="5" height="22" rx="2"></rect>
+          </g>
+        </g>
+      </svg>
+
+      <div class="pointer-events-none absolute top-4 left-4 rounded-full bg-ink/80 px-3 py-1.5 text-xs font-bold tracking-widest uppercase backdrop-blur">
+        <span id="stage-state">Before</span>
+      </div>
+    </div>
+      <div class="flex items-center justify-between border-t border-white/10 px-5 py-4" aria-live="polite">
+        <p class="text-sm text-white/60"><span id="sqft" class="font-bold text-white">0</span> sq ft × ${pricePerSqFt.toFixed(2)}</p>
+        <p class="font-[family-name:var(--font-display)] text-3xl text-aqua">$<span id="price">0</span></p>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="p-5 sm:p-8">
+      <div class="grid grid-cols-3 gap-1 rounded-full bg-ink p-1" role="tablist" aria-label="Surface">
+        {surfaces.map((s, i) => (
+          <button type="button" role="tab" data-tab={s.id} aria-selected={i === 0 ? 'true' : 'false'} class="tab rounded-full px-3 py-2.5 text-sm font-bold text-white/70 transition aria-selected:bg-aqua aria-selected:text-ink">
+            {s.short}
+          </button>
+        ))}
+      </div>
+
+      <h3 id="s-name" class="mt-6 text-xl font-bold">{first.name}</h3>
+      <p id="s-blurb" class="mt-2 text-white/70">{first.blurb}</p>
+
+      <p class="mt-6 text-sm font-bold">Quick size</p>
+      <div id="presets" class="mt-2 flex flex-wrap gap-2"></div>
+
+      <p class="mt-6 text-sm font-bold">Or measure it <span id="s-note" class="font-normal text-white/50">{first.note}</span></p>
+      <div class="mt-3 grid gap-4">
+        {(['a', 'b'] as const).map((k) => (
+          <label class="block">
+            <span class="flex justify-between text-sm text-white/70"><span id={`lbl-${k}`}>{first[k].label}</span><span><output id={`out-${k}`} class="font-bold text-white">{first[k].default}</output> ft</span></span>
+            <input id={`in-${k}`} type="range" min={first[k].min} max={first[k].max} value={first[k].default} class="mt-2 w-full accent-[var(--color-aqua)]" />
+          </label>
+        ))}
+      </div>
+
+      <button id="add" type="button" class="btn-primary mt-7 w-full">Add to my wash</button>
+    </div>
+  </div>
+
+  <!-- Cart + booking -->
+  <form id="book" action="/api/lead" method="post" class="mt-6 grid scroll-mt-4 gap-8 rounded-3xl border border-white/10 bg-ink-2 p-5 sm:p-8 lg:grid-cols-2" novalidate>
+    <div>
+      <p class="eyebrow">Your wash</p>
+      <ul id="cart" class="mt-4 divide-y divide-white/10 border-y border-white/10 text-sm">
+        <li class="py-4 text-white/50">Nothing added yet. Size a surface above and tap “Add”.</li>
+      </ul>
+      <div class="mt-5 flex items-end justify-between">
+        <span class="text-white/60">Estimated total</span>
+        <span class="font-[family-name:var(--font-display)] text-4xl">$<span id="total">0</span></span>
+      </div>
+      <p class="mt-2 text-xs text-white/45">Final price confirmed from your address or a quick photo before any work starts.</p>
+
+      <p class="mt-8 text-sm font-bold">Preferred day</p>
+      <div id="days" class="mt-3 flex flex-wrap gap-2"></div>
+    </div>
+
+    <div>
+      <p class="font-bold">Book it. We text to confirm.</p>
+      <div class="mt-4 grid gap-3">
+        <input class="field" name="name" autocomplete="name" placeholder="Your name" required />
+        <input class="field" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile number" required />
+        <input class="field" name="email" type="email" autocomplete="email" placeholder="Email (optional)" />
+        <input class="field" name="address" autocomplete="street-address" placeholder="Street address or ZIP" />
+        <textarea class="field min-h-20" name="message" placeholder="Anything we should know? (optional)"></textarea>
+        <div class="hidden" aria-hidden="true"><input name="company" tabindex="-1" autocomplete="off" /></div>
+      </div>
+      <button type="submit" class="btn-primary mt-5 w-full text-lg">Request this booking</button>
+      <p id="form-error" class="mt-3 hidden text-sm text-red-300" role="alert"></p>
+      <p class="mt-4 text-center text-sm text-white/55">
+        Rather talk?{' '}
+        <a href={`tel:${business.phoneHref}`} data-loc="book" class="font-bold text-white underline">Call</a>{' or '}
+        <a href={`sms:${business.phoneHref}`} data-loc="book" class="font-bold text-white underline">text</a>{' '}{business.phone}.
+      </p>
+    </div>
+  </form>
+</section>
+
+<script>
+  import { surfaces, pricePerSqFt } from '../config/site';
+  import { quote } from '../lib/estimate';
+  import { getAttribution, track } from '../scripts/attribution';
+
+  const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
+  const NS = 'http://www.w3.org/2000/svg';
+  const DIRT = 'url(#dirt)';
+  const CLEAN = { driveway: '#d5dbde', house: '#e8e2d6', fence: '#c89a6a' } as const;
+
+  type Id = (typeof surfaces)[number]['id'];
+  const dims: Record<string, { a: number; b: number }> = Object.fromEntries(surfaces.map((s) => [s.id, { a: s.a.default, b: s.b.default }]));
+  const cart = new Map<string, number>();
+  let cur: Id = surfaces[0].id;
+
+  const inA = $<HTMLInputElement>('in-a'), inB = $<HTMLInputElement>('in-b');
+  const surf = () => surfaces.find((s) => s.id === cur)!;
+  const sqftOf = (id: string) => dims[id].a * dims[id].b;
+  const fmt = (n: number) => n.toLocaleString('en-US');
+
+  // Rolling number, so price changes feel physical.
+  const rolling = new WeakMap<Element, number>();
+  function roll(el: HTMLElement, to: number) {
+    const from = rolling.get(el) ?? to;
+    rolling.set(el, to);
+    const t0 = performance.now();
+    const step = (t: number) => {
+      const k = Math.min(1, (t - t0) / 350);
+      el.textContent = fmt(Math.round(from + (to - from) * (1 - (1 - k) ** 3)));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const lerp = (v: number, min: number, max: number, a: number, b: number) => a + ((v - min) / (max - min)) * (b - a);
+  const el = (tag: string, attrs: Record<string, string | number>) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, String(attrs[k]));
+    return n;
+  };
+
+  function draw() {
+    const s = surf();
+    const { a, b } = dims[cur];
+    const fill = cart.has(cur) ? CLEAN[cur] : DIRT;
+    document.querySelectorAll<SVGGElement>('[data-scene]').forEach((g) => (g.style.display = g.dataset.scene === cur ? '' : 'none'));
+    $('stage-state').textContent = cart.has(cur) ? 'After' : 'Before';
+
+    if (cur === 'driveway') {
+      const W = lerp(b, s.b.min, s.b.max, 50, 300), H = lerp(a, s.a.min, s.a.max, 50, 254);
+      const x = 200 - W / 2;
+      const slab = $('dw-slab');
+      slab.setAttribute('x', String(x)); slab.setAttribute('width', String(W)); slab.setAttribute('height', String(H));
+      slab.setAttribute('fill', fill);
+      const j = $('dw-joints'); j.innerHTML = '';
+      const step = 40;
+      for (let yy = 46 + step; yy < 46 + H; yy += step) j.append(el('line', { x1: x, x2: x + W, y1: yy, y2: yy }));
+      if (W > 90) j.append(el('line', { x1: 200, x2: 200, y1: 46, y2: 46 + H }));
+      $('dw-car').setAttribute('transform', `translate(${x + 10} ${Math.min(56, 46 + H - 64)})`);
+    }
+    if (cur === 'house') {
+      // Show one face: width ~ perimeter / 4, so the drawing grows with the input.
+      const W = lerp(a, s.a.min, s.a.max, 120, 360), H = lerp(b, s.b.min, s.b.max, 60, 190);
+      const x = 200 - W / 2, y = 262 - H;
+      const wall = $('hs-wall');
+      wall.setAttribute('x', String(x)); wall.setAttribute('y', String(y)); wall.setAttribute('width', String(W)); wall.setAttribute('height', String(H));
+      wall.setAttribute('fill', fill);
+      $('hs-roof').setAttribute('points', `${x - 12},${y} ${200},${Math.max(6, y - 70)} ${x + W + 12},${y}`);
+      const wins = $('hs-windows'); wins.innerHTML = '';
+      const stories = H > 120 ? 2 : 1, cols = Math.max(2, Math.floor(W / 70));
+      for (let r = 0; r < stories; r++) for (let c = 0; c < cols; c++) {
+        const wx = x + ((c + 0.5) * W) / cols - 13, wy = y + 16 + r * (H / stories);
+        if (r === stories - 1 && c === Math.floor(cols / 2)) continue;
+        wins.append(el('rect', { x: wx, y: wy, width: 26, height: Math.min(34, H / stories - 26), rx: 2 }));
+      }
+      const door = $('hs-door');
+      door.setAttribute('x', String(x + ((Math.floor(cols / 2) + 0.5) * W) / cols - 13)); door.setAttribute('y', '216');
+    }
+    if (cur === 'fence') {
+      const H = lerp(b, s.b.min, s.b.max, 40, 170), n = Math.round(lerp(a, s.a.min, s.a.max, 8, 44));
+      const span = Math.min(380, n * 9.5), x0 = 200 - span / 2, pw = span / n;
+      const g = $('fc-pickets'); g.innerHTML = '';
+      g.append(el('rect', { x: x0, y: 250 - H * 0.8, width: span, height: 5, fill: 'rgba(0,0,0,.35)' }));
+      for (let i = 0; i < n; i++) {
+        const px = x0 + i * pw;
+        g.append(el('polygon', { points: `${px + 0.5},${250} ${px + 0.5},${250 - H + 5} ${px + pw / 2},${250 - H} ${px + pw - 0.5},${250 - H + 5} ${px + pw - 0.5},${250}`, fill, stroke: 'rgba(0,0,0,.25)' }));
+      }
+      // 6 ft person for scale (person is ~62 units at 6 ft)
+      const scale = (H / b) * 6 / 62;
+      $('fc-person').setAttribute('transform', `translate(${Math.max(20, x0 - 22)} 250) scale(${scale})`);
+    }
+  }
+
+  function updateNumbers() {
+    const sq = sqftOf(cur);
+    roll($('sqft'), sq);
+    roll($('price'), Math.round(sq * pricePerSqFt));
+    $('out-a').textContent = String(dims[cur].a);
+    $('out-b').textContent = String(dims[cur].b);
+    const add = $<HTMLButtonElement>('add');
+    const price = fmt(Math.round(sq * pricePerSqFt));
+    add.textContent = cart.has(cur) ? `✓ Added · $${price} (tap to remove)` : `Add ${surf().short.toLowerCase()} · $${price}`;
+    add.classList.toggle('btn-ghost', cart.has(cur));
+    add.classList.toggle('btn-primary', !cart.has(cur));
+    if (cart.has(cur)) cart.set(cur, sq);
+    renderCart();
+    draw();
+  }
+
+  function selectTab(id: Id) {
+    cur = id;
+    const s = surf();
+    document.querySelectorAll<HTMLElement>('[data-tab]').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === id)));
+    $('s-name').textContent = s.name; $('s-blurb').textContent = s.blurb; $('s-note').textContent = s.note;
+    $('lbl-a').textContent = s.a.label; $('lbl-b').textContent = s.b.label;
+    inA.min = String(s.a.min); inA.max = String(s.a.max); inA.value = String(dims[id].a);
+    inB.min = String(s.b.min); inB.max = String(s.b.max); inB.value = String(dims[id].b);
+    const p = $('presets'); p.innerHTML = '';
+    for (const pr of s.presets) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rounded-full border border-white/20 px-4 py-2 text-sm text-white/80 hover:border-aqua';
+      btn.textContent = `${pr.label} · ~${fmt(pr.a * pr.b)} sq ft`;
+      btn.onclick = () => {
+        dims[id] = { a: pr.a, b: pr.b };
+        inA.value = String(pr.a); inB.value = String(pr.b);
+        updateNumbers();
+      };
+      p.append(btn);
+    }
+    rolling.delete($('sqft')); rolling.delete($('price'));
+    updateNumbers();
+  }
+
+  function renderCart() {
+    const q = quote([...cart].map(([id, sqft]) => ({ id, sqft })));
+    const ul = $('cart');
+    ul.innerHTML = q.lines.length ? '' : '<li class="py-4 text-white/50">Nothing added yet. Size a surface above and tap “Add”.</li>';
+    for (const l of q.lines) {
+      const li = document.createElement('li');
+      li.className = 'flex justify-between py-4';
+      li.innerHTML = `<span><strong class="text-white">${l.name}</strong><br><span class="text-white/50">${fmt(l.sqft)} sq ft</span></span><span class="font-bold">$${fmt(l.price)}</span>`;
+      ul.append(li);
+    }
+    roll($('total'), q.total);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-tab]').forEach((t) => t.addEventListener('click', () => selectTab(t.dataset.tab as Id)));
+  let used = false;
+  for (const [inp, k] of [[inA, 'a'], [inB, 'b']] as const) {
+    inp.addEventListener('input', () => {
+      dims[cur][k] = Number(inp.value);
+      updateNumbers();
+      if (!used) { used = true; track('estimate_used'); }
+    });
+  }
+  $('add').addEventListener('click', () => {
+    if (cart.has(cur)) cart.delete(cur);
+    else { cart.set(cur, sqftOf(cur)); track('cart_add', { surface: cur, sqft: String(sqftOf(cur)) }); }
+    updateNumbers();
+  });
+
+  // Day picker: next 6 working days + flexible
+  const days = $('days');
+  let day = 'Flexible';
+  const opts: string[] = [];
+  for (let d = new Date(), i = 0; opts.length < 6 && i < 14; i++) {
+    d.setDate(d.getDate() + 1);
+    if (d.getDay() !== 0) opts.push(d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }));
+  }
+  for (const o of [...opts, 'Flexible']) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = o;
+    b.className = 'day rounded-full border border-white/20 px-3.5 py-2 text-sm text-white/80 transition aria-pressed:border-aqua aria-pressed:bg-aqua/15 aria-pressed:text-white';
+    b.setAttribute('aria-pressed', String(o === day));
+    b.onclick = () => { day = o; days.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); };
+    days.append(b);
+  }
+
+  selectTab(cur);
+
+  // Booking
+  const form = $<HTMLFormElement>('book');
+  const err = $('form-error');
+  form.addEventListener('focusin', (ev) => {
+    if ((ev.target as HTMLInputElement).name === 'name' && !form.dataset.started) { form.dataset.started = '1'; track('form_start'); }
+  });
+  document.querySelectorAll<HTMLAnchorElement>('a[data-cta]').forEach((a) => a.addEventListener('click', () => track('quote_cta', { location: a.dataset.cta || '' })));
+
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    err.classList.add('hidden');
+    const fd = new FormData(form);
+    if (!String(fd.get('name') || '').trim() || String(fd.get('phone') || '').replace(/\D/g, '').length < 10) {
+      err.textContent = 'Please add your name and a 10-digit mobile number.';
+      err.classList.remove('hidden');
+      return;
+    }
+    const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+    btn.disabled = true; btn.textContent = 'Sending…';
+    const items = [...cart].map(([id, sqft]) => ({ id, sqft }));
+    if (import.meta.env.PUBLIC_DEMO) {
+      // Mockup preview: no backend, just show the confirmation.
+      form.innerHTML = `<div class="lg:col-span-2 py-10 text-center"><p class="eyebrow">Request received</p><p class="h2">Thanks. We'll text you to confirm.</p><p class="mt-4 text-white/70">Demo mode: nothing was sent.</p></div>`;
+      return;
+    }
+    const payload = { ...Object.fromEntries(fd), items, preferred_day: day, ...getAttribution() };
+    try {
+      const res = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || 'Something went wrong.');
+      location.href = '/thanks';
+    } catch (e) {
+      err.textContent = (e as Error).message + ' You can also call or text us.';
+      err.classList.remove('hidden');
+      btn.disabled = false; btn.textContent = 'Request this booking';
+    }
+  });
+</script>

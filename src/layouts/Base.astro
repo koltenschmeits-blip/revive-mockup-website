@@ -9,7 +9,7 @@ interface Props {
 }
 const {
   title = `${business.name} | House & Driveway Washing in ${business.region}`,
-  description = `Soft washing for homes, driveways, fences and roofs across ${business.region}. Get an instant price estimate and book in under a minute.`,
+  description = `House, driveway and fence washing across ${business.region}. Size your job, see the price, book in a minute.`,
   noindex = false,
 } = Astro.props;
 
@@ -31,6 +31,7 @@ const schema = {
     <script is:inline>document.documentElement.classList.add(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'rm' : 'motion');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
+    {import.meta.env.PUBLIC_DEMO && <meta name="claude:search" content="Mockup website for a pressure washing business. Visitors drag a finger to wash a dirty driveway, size a driveway, house or fence to see a live price, and fill in a booking request. Dark, cinematic look with a scroll-driven hero." />}
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#0b1620" />

@@ -1,7 +1,7 @@
 ---
 import { business, reviews } from '../config/site';
 const steps = [
-  { t: 'Get your price', d: 'Use the estimate above or send a photo by text. Takes under a minute.' },
+  { t: 'Get your price', d: 'Size your surfaces above or text us a photo. Takes under a minute.' },
   { t: 'Pick a day', d: 'We confirm your exact price and schedule, usually within the week.' },
   { t: 'Come home to clean', d: 'No need to be there. We send before/after photos when we’re done.' },
 ];
@@ -65,7 +65,7 @@ const faqs = [
   <div class="mt-14 rounded-3xl bg-aqua p-8 text-ink sm:p-12">
     <h2 class="font-[family-name:var(--font-display)] text-3xl sm:text-4xl">Ready to see it new again?</h2>
     <div class="mt-6 flex flex-wrap gap-3">
-      <a href="#quote" data-cta="footer" class="btn bg-ink text-white hover:bg-ink-2">Get my instant price</a>
+      <a href="#build" data-cta="footer" class="btn bg-ink text-white hover:bg-ink-2">Get my instant price</a>
       <a href={`tel:${business.phoneHref}`} data-loc="footer-cta" class="btn border border-ink/30 hover:bg-white/30">Call {business.phone}</a>
     </div>
   </div>
@@ -82,14 +82,14 @@ const faqs = [
 <nav id="mbar" class="fixed inset-x-0 bottom-0 z-50 grid translate-y-full grid-cols-3 gap-2 border-t border-white/10 bg-ink/95 p-3 pb-[max(.75rem,env(safe-area-inset-bottom))] backdrop-blur transition-transform sm:hidden" aria-label="Quick contact">
   <a href={`tel:${business.phoneHref}`} data-loc="mobile-bar" class="btn-ghost px-2 py-3 text-sm">Call</a>
   <a href={`sms:${business.phoneHref}`} data-loc="mobile-bar" class="btn-ghost px-2 py-3 text-sm">Text</a>
-  <a href="#quote" data-cta="mobile-bar" class="btn-primary px-2 py-3 text-sm">Price</a>
+  <a href="#build" data-cta="mobile-bar" class="btn-primary px-2 py-3 text-sm">Price</a>
 </nav>
 
 <script>
   // Show the bar after the hero; hide it while the quote form is on screen.
   const bar = document.getElementById('mbar')!;
   const hero = document.getElementById('hero');
-  const quote = document.getElementById('quote');
+  const quote = document.getElementById('book');
   let pastHero = false;
   let atQuote = false;
   const sync = () => bar.classList.toggle('translate-y-full', !pastHero || atQuote);

@@ -3,7 +3,7 @@ import { db, json, clip, cleanTouch } from '../../lib/server';
 
 export const prerender = false;
 
-const ALLOWED = new Set(['call_tap', 'text_tap', 'estimate_used', 'quote_cta', 'form_start']);
+const ALLOWED = new Set(['call_tap', 'text_tap', 'estimate_used', 'quote_cta', 'form_start', 'cart_add', 'wash_start', 'wash_complete']);
 
 export const POST: APIRoute = async ({ request }) => {
   let body: Record<string, any>;
