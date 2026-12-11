@@ -1,0 +1,41 @@
+---
+// Drag-to-compare slider. Uses textures until real Revive job photos are added:
+// put files in /public/jobs/ and set the `before` / `after` props to their paths.
+interface Props {
+  before?: string;
+  after?: string;
+  label?: string;
+}
+const { before, after, label = 'Driveway, placeholder until real job photos are added' } = Astro.props;
+---
+
+<section class="section" aria-labelledby="ba-title">
+  <p class="eyebrow">The difference</p>
+  <h2 id="ba-title" class="h2">Drag it. That's one visit.</h2>
+
+  <div class="ba relative mt-10 aspect-[4/3] w-full touch-pan-y overflow-hidden rounded-3xl select-none sm:aspect-[16/9]" style="--pos: 50%">
+    {after ? <img src={after} alt="After cleaning" class="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" /> : <div class="tex-clean absolute inset-0"><div class="tex-joints absolute inset-0" /></div>}
+    <div class="absolute inset-0" style="clip-path: inset(0 calc(100% - var(--pos)) 0 0)">
+      {before ? <img src={before} alt="Before cleaning" class="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" /> : <div class="tex-grime absolute inset-0"><div class="tex-joints absolute inset-0 opacity-60" /></div>}
+    </div>
+    <span class="absolute top-4 left-4 rounded-full bg-ink/75 px-3 py-1 text-xs font-bold tracking-widest uppercase">Before</span>
+    <span class="absolute top-4 right-4 rounded-full bg-ink/75 px-3 py-1 text-xs font-bold tracking-widest uppercase">After</span>
+
+    <div class="pointer-events-none absolute inset-y-0" style="left: var(--pos)">
+      <div class="absolute inset-y-0 -left-px w-0.5 bg-white"></div>
+      <div class="absolute top-1/2 -left-6 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white text-ink shadow-xl">
+        <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"></path></svg>
+      </div>
+    </div>
+    <input type="range" min="0" max="100" value="50" aria-label="Compare before and after" class="absolute inset-0 h-full w-full cursor-ew-resize opacity-0" />
+  </div>
+  <p class="mt-3 text-sm text-white/50">{label}</p>
+</section>
+
+<script>
+  // A transparent range input drives the slider: works with touch, mouse and keyboard, no library needed.
+  document.querySelectorAll<HTMLElement>('.ba').forEach((el) => {
+    const input = el.querySelector('input')!;
+    input.addEventListener('input', () => el.style.setProperty('--pos', input.value + '%'));
+  });
+</script>

@@ -1,0 +1,150 @@
+---
+import { services, homeSize, business } from '../config/site';
+---
+
+<!--
+  The buying moment: pick services → see a live price → leave name + phone. One card, no page change.
+  Works without JS too (posts to /api/lead and lands on /thanks).
+-->
+<section id="quote" class="section scroll-mt-4" aria-labelledby="quote-title">
+  <p class="eyebrow">Instant estimate</p>
+  <h2 id="quote-title" class="h2">See your price. Book in a minute.</h2>
+
+  <form id="quote-form" action="/api/lead" method="post" class="mt-10 grid gap-8 rounded-3xl border border-white/10 bg-ink-2 p-5 sm:p-10 lg:grid-cols-2" novalidate>
+    <div>
+      <fieldset>
+        <legend class="font-bold">1. What needs cleaning?</legend>
+        <div class="mt-4 flex flex-wrap gap-2">
+          {
+            services.map((s, i) => (
+              <label class="chip cursor-pointer">
+                <input type="checkbox" name="services" value={s.id} class="peer sr-only" checked={i === 0} />
+                <span class="inline-block rounded-full border border-white/20 px-4 py-2.5 text-sm text-white/80 transition peer-focus-visible:ring-2 peer-focus-visible:ring-aqua">
+                  {s.name}
+                </span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <div class="mt-8" id="size-wrap">
+        <label for="sqft" class="flex items-baseline justify-between font-bold">
+          <span>2. Home size</span>
+          <span class="text-aqua"><output id="sqft-out">{homeSize.default.toLocaleString()}</output> sq ft</span>
+        </label>
+        <input id="sqft" name="sqft" type="range" min={homeSize.min} max={homeSize.max} step={homeSize.step} value={homeSize.default} class="mt-4 w-full accent-[var(--color-aqua)]" />
+        <p class="mt-1 text-xs text-white/50">Not sure? Leave it. We'll confirm from your address.</p>
+      </div>
+
+      <div class="mt-8 rounded-2xl bg-ink p-6" aria-live="polite">
+        <p class="text-sm text-white/60">Estimated price</p>
+        <p id="price" class="mt-1 font-[family-name:var(--font-display)] text-4xl text-white sm:text-5xl">–</p>
+        <p id="price-note" class="mt-2 text-sm text-aqua"></p>
+        <p class="mt-3 text-xs text-white/45">Estimate only. Final price confirmed after a quick look at your property, before any work starts.</p>
+      </div>
+    </div>
+
+    <div>
+      <p class="font-bold">3. Where should we send your exact quote?</p>
+      <div class="mt-4 grid gap-3">
+        <input class="field" name="name" autocomplete="name" placeholder="Your name" required />
+        <input class="field" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile number" required />
+        <input class="field" name="email" type="email" autocomplete="email" placeholder="Email (optional)" />
+        <input class="field" name="address" autocomplete="street-address" placeholder="Street address or ZIP (optional)" />
+        <textarea class="field min-h-24" name="message" placeholder="Anything we should know? (optional)"></textarea>
+        <!-- Honeypot for spam bots -->
+        <div class="hidden" aria-hidden="true"><input name="company" tabindex="-1" autocomplete="off" /></div>
+      </div>
+      <button type="submit" class="btn-primary mt-5 w-full text-lg">Get my exact quote</button>
+      <p id="form-error" class="mt-3 hidden text-sm text-red-300" role="alert"></p>
+      <p class="mt-4 text-center text-sm text-white/55">
+        We reply within a few hours ({business.hours}). Prefer to talk?{' '}
+        <a href={`tel:${business.phoneHref}`} data-loc="quote" class="font-bold text-white underline">Call</a>{' or '}
+        <a href={`sms:${business.phoneHref}`} data-loc="quote" class="font-bold text-white underline">text</a>.
+      </p>
+    </div>
+  </form>
+</section>
+
+<script>
+  import { estimate } from '../lib/estimate';
+  import { services } from '../config/site';
+  import { getAttribution, track } from '../scripts/attribution';
+
+  const form = document.getElementById('quote-form') as HTMLFormElement;
+  const sqft = document.getElementById('sqft') as HTMLInputElement;
+  const sqftOut = document.getElementById('sqft-out')!;
+  const sizeWrap = document.getElementById('size-wrap')!;
+  const price = document.getElementById('price')!;
+  const note = document.getElementById('price-note')!;
+  const err = document.getElementById('form-error')!;
+  const sized = new Set(services.filter((s) => s.sized).map((s) => s.id));
+
+  const picked = () => [...form.querySelectorAll<HTMLInputElement>('input[name=services]:checked')].map((i) => i.value);
+  let lastEst = '';
+  let interacted = false;
+
+  function update() {
+    const ids = picked();
+    sqftOut.textContent = Number(sqft.value).toLocaleString();
+    sizeWrap.style.opacity = ids.some((id) => sized.has(id)) ? '1' : '0.4';
+    const e = estimate(ids, Number(sqft.value));
+    price.textContent = e ? `$${e.low.toLocaleString()} – $${e.high.toLocaleString()}` : 'Pick a service';
+    note.textContent = e?.discounted ? 'Bundle discount applied' : ids.length === 1 ? 'Add a second service to save' : '';
+    lastEst = e ? `${e.low}-${e.high}` : '';
+  }
+
+  form.addEventListener('input', (ev) => {
+    update();
+    const t = ev.target as HTMLInputElement;
+    if (!interacted && (t.name === 'services' || t.name === 'sqft')) {
+      interacted = true;
+      track('estimate_used');
+    }
+  });
+  form.addEventListener('focusin', (ev) => {
+    const t = ev.target as HTMLInputElement;
+    if (t.name === 'name' && !form.dataset.started) {
+      form.dataset.started = '1';
+      track('form_start', { estimate: lastEst });
+    }
+  });
+  update();
+
+  // "Price my home" links on the service cards pre-select that service.
+  document.querySelectorAll<HTMLAnchorElement>('a[data-service]').forEach((a) =>
+    a.addEventListener('click', () => {
+      form.querySelectorAll<HTMLInputElement>('input[name=services]').forEach((i) => (i.checked = i.value === a.dataset.service));
+      update();
+    }),
+  );
+  document.querySelectorAll<HTMLAnchorElement>('a[data-cta]').forEach((a) => a.addEventListener('click', () => track('quote_cta', { location: a.dataset.cta || '' })));
+
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    err.classList.add('hidden');
+    const fd = new FormData(form);
+    const phone = String(fd.get('phone') || '');
+    if (!String(fd.get('name') || '').trim() || phone.replace(/\D/g, '').length < 10) {
+      err.textContent = 'Please add your name and a 10-digit mobile number.';
+      err.classList.remove('hidden');
+      return;
+    }
+    const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    const payload = { ...Object.fromEntries(fd), services: picked(), ...getAttribution() };
+    try {
+      const res = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || 'Something went wrong.');
+      location.href = '/thanks';
+    } catch (e) {
+      err.textContent = (e as Error).message + ' You can also call or text us.';
+      err.classList.remove('hidden');
+      btn.disabled = false;
+      btn.textContent = 'Get my exact quote';
+    }
+  });
+</script>

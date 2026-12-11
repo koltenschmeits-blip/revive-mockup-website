@@ -1,0 +1,98 @@
+---
+import { business, reviews } from '../config/site';
+const steps = [
+  { t: 'Get your price', d: 'Use the estimate above or send a photo by text. Takes under a minute.' },
+  { t: 'Pick a day', d: 'We confirm your exact price and schedule, usually within the week.' },
+  { t: 'Come home to clean', d: 'No need to be there. We send before/after photos when we’re done.' },
+];
+const faqs = [
+  { q: 'Will pressure washing damage my siding or paint?', a: 'Not with soft washing. Siding, brick and roofs get low pressure plus a cleaning solution that kills mildew and algae at the root. High pressure is only used on concrete.' },
+  { q: 'Do I need to be home?', a: 'No. We just need access to an outdoor water spigot. We text when we arrive and send photos when we finish.' },
+  { q: 'Is it safe for my plants and pets?', a: 'We pre-wet and rinse plants, and keep pets inside until surfaces are rinsed and dry.' },
+  { q: 'Are you insured?', a: 'PLACEHOLDER: confirm insurance details before launch.' },
+];
+---
+
+<section class="section" aria-labelledby="how-title">
+  <p class="eyebrow">How it works</p>
+  <h2 id="how-title" class="h2">Three steps. Zero phone tag.</h2>
+  <ol class="mt-10 grid gap-4 sm:grid-cols-3">
+    {steps.map((s, i) => (
+      <li class="rounded-2xl border border-white/10 p-6">
+        <span class="font-[family-name:var(--font-display)] text-3xl text-aqua">0{i + 1}</span>
+        <h3 class="mt-3 text-lg font-bold">{s.t}</h3>
+        <p class="mt-2 text-white/70">{s.d}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<section class="section pt-0" aria-labelledby="reviews-title">
+  <p class="eyebrow">Neighbors say</p>
+  <h2 id="reviews-title" class="h2">Reviews</h2>
+  <ul class="mt-10 grid gap-4 sm:grid-cols-3">
+    {reviews.map((r) => (
+      <li class="rounded-2xl bg-ink-2 p-6">
+        <p class="text-aqua" aria-label="5 stars">★★★★★</p>
+        <p class="mt-3 text-white/85">“{r.text}”</p>
+        <p class="mt-4 text-sm text-white/50">{r.name} · {r.area}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<section class="section pt-0" aria-labelledby="area-title">
+  <p class="eyebrow">Service area</p>
+  <h2 id="area-title" class="h2">Serving {business.region}</h2>
+  <ul class="mt-8 flex flex-wrap gap-2">
+    {business.serviceArea.map((c) => <li class="rounded-full border border-white/15 px-4 py-2 text-sm text-white/80">{c}</li>)}
+  </ul>
+</section>
+
+<section class="section pt-0" aria-labelledby="faq-title">
+  <p class="eyebrow">Questions</p>
+  <h2 id="faq-title" class="h2">FAQ</h2>
+  <div class="mt-8 divide-y divide-white/10 border-y border-white/10">
+    {faqs.map((f) => (
+      <details class="group py-5">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold">
+          {f.q}<span class="text-aqua transition group-open:rotate-45">+</span>
+        </summary>
+        <p class="mt-3 text-white/70">{f.a}</p>
+      </details>
+    ))}
+  </div>
+  <div class="mt-14 rounded-3xl bg-aqua p-8 text-ink sm:p-12">
+    <h2 class="font-[family-name:var(--font-display)] text-3xl sm:text-4xl">Ready to see it new again?</h2>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href="#quote" data-cta="footer" class="btn bg-ink text-white hover:bg-ink-2">Get my instant price</a>
+      <a href={`tel:${business.phoneHref}`} data-loc="footer-cta" class="btn border border-ink/30 hover:bg-white/30">Call {business.phone}</a>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-white/10 pb-28 sm:pb-10">
+  <div class="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 text-sm text-white/50 sm:flex-row sm:justify-between">
+    <p>© {new Date().getFullYear()} {business.name} · {business.region}, TX</p>
+    <p><a href={`mailto:${business.email}`} class="hover:text-white">{business.email}</a> · {business.hours}</p>
+  </div>
+</footer>
+
+<!-- Sticky mobile action bar: the fastest path to a booking is always one thumb away. -->
+<nav id="mbar" class="fixed inset-x-0 bottom-0 z-50 grid translate-y-full grid-cols-3 gap-2 border-t border-white/10 bg-ink/95 p-3 pb-[max(.75rem,env(safe-area-inset-bottom))] backdrop-blur transition-transform sm:hidden" aria-label="Quick contact">
+  <a href={`tel:${business.phoneHref}`} data-loc="mobile-bar" class="btn-ghost px-2 py-3 text-sm">Call</a>
+  <a href={`sms:${business.phoneHref}`} data-loc="mobile-bar" class="btn-ghost px-2 py-3 text-sm">Text</a>
+  <a href="#quote" data-cta="mobile-bar" class="btn-primary px-2 py-3 text-sm">Price</a>
+</nav>
+
+<script>
+  // Show the bar after the hero; hide it while the quote form is on screen.
+  const bar = document.getElementById('mbar')!;
+  const hero = document.getElementById('hero');
+  const quote = document.getElementById('quote');
+  let pastHero = false;
+  let atQuote = false;
+  const sync = () => bar.classList.toggle('translate-y-full', !pastHero || atQuote);
+  if (hero) new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; sync(); }).observe(hero);
+  if (quote) new IntersectionObserver(([e]) => { atQuote = e.isIntersecting; sync(); }, { threshold: 0.15 }).observe(quote);
+</script>

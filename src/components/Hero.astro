@@ -1,0 +1,82 @@
+---
+import { business } from '../config/site';
+---
+
+<!--
+  Signature scroll scene: the grime layer is "pressure washed" away as you scroll.
+  Without JS or with reduced motion, it shows a half-cleaned static frame.
+  Headline + both CTAs are visible immediately (no waiting on animation).
+-->
+<section id="hero" class="relative h-svh min-h-[560px] overflow-hidden" aria-label="Intro">
+  <div class="tex-clean absolute inset-0">
+    <div class="tex-joints absolute inset-0"></div>
+  </div>
+  <div id="grime" class="tex-grime absolute inset-0">
+    <div class="tex-joints absolute inset-0 opacity-60"></div>
+  </div>
+  <div id="wand" class="pointer-events-none absolute inset-y-0 w-0" aria-hidden="true">
+    <div class="absolute inset-y-0 -left-[2px] w-[4px] bg-white/90 shadow-[0_0_30px_8px_rgba(42,212,196,0.55)]"></div>
+    <div class="absolute inset-y-0 -left-16 w-16 bg-gradient-to-l from-white/35 to-transparent"></div>
+  </div>
+
+  <span class="absolute top-24 left-5 rounded-full bg-ink/70 px-3 py-1 text-xs font-bold tracking-widest uppercase backdrop-blur" aria-hidden="true">After</span>
+  <span class="absolute top-24 right-5 rounded-full bg-ink/70 px-3 py-1 text-xs font-bold tracking-widest uppercase backdrop-blur" aria-hidden="true">Before</span>
+
+  <div class="absolute inset-x-0 bottom-0 h-[70%] bg-gradient-to-t from-ink via-ink/85 to-transparent"></div>
+
+  <header class="absolute inset-x-0 top-0 z-10 mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
+    <a href="/" class="flex items-center gap-2 font-[family-name:var(--font-display)] text-lg tracking-tight text-white drop-shadow">
+      <svg viewBox="0 0 64 64" class="h-7 w-7" aria-hidden="true"><path d="M32 6c9 13 18 22 18 34a18 18 0 0 1-36 0C14 28 23 19 32 6z" fill="#2ad4c4"></path></svg>
+      REVIVE
+    </a>
+    <a href={`tel:${business.phoneHref}`} data-loc="header" class="rounded-full bg-ink/70 px-4 py-2 text-sm font-bold backdrop-blur hover:bg-ink">
+      {business.phone}
+    </a>
+  </header>
+
+  <div class="relative z-10 mx-auto flex h-full max-w-6xl flex-col justify-end px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:pb-20">
+    <p class="eyebrow">Pressure & soft washing · {business.region}</p>
+    <h1 class="mt-3 max-w-3xl font-[family-name:var(--font-display)] text-[2.5rem] leading-[1.02] uppercase sm:text-7xl">
+      Your home is <span class="text-aqua">still in there.</span>
+    </h1>
+    <p class="mt-4 max-w-xl text-lg text-white/80">
+      Houses, driveways, fences and roofs washed back to new. See your price in 30 seconds, no phone tag.
+    </p>
+    <div class="mt-7 flex flex-wrap gap-3">
+      <a href="#quote" class="btn-primary" data-cta="hero">Get my instant price</a>
+      <a href={`tel:${business.phoneHref}`} data-loc="hero" class="btn-ghost">Call now</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    // Load GSAP after first paint so it never delays the headline or the buttons.
+    const start = async () => {
+      const [{ gsap }, { ScrollTrigger }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger')]);
+      gsap.registerPlugin(ScrollTrigger);
+      const grime = document.getElementById('grime')!;
+      const wand = document.getElementById('wand')!;
+      const state = { intro: 0, scroll: 0 };
+      const render = () => {
+        const p = 14 * state.intro + 86 * state.scroll; // % of surface cleaned
+        grime.style.clipPath = `inset(0 0 0 ${p}%)`;
+        wand.style.left = `${p}%`;
+        wand.style.opacity = p >= 99.5 ? '0' : '1';
+      };
+      render();
+      // Intro: start dirty, wash a first strip so people see what scrolling does.
+      gsap.to(state, { intro: 1, duration: 1.1, delay: 0.15, ease: 'power2.out', onUpdate: render });
+      // Scroll: hold the hero briefly and finish the wash while it's pinned.
+      gsap.to(state, {
+        scroll: 1,
+        ease: 'none',
+        onUpdate: render,
+        scrollTrigger: { trigger: '#hero', start: 'top top', end: '+=60%', scrub: 0.4, pin: true, anticipatePin: 1 },
+      });
+    };
+    if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1200 });
+    else setTimeout(start, 200);
+  }
+</script>
