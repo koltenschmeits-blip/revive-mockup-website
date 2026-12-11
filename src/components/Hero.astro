@@ -1,82 +1,43 @@
 ---
-import { business } from '../config/site';
+import { business, pricePerSqFt } from '../config/site';
 ---
 
-<!--
-  Signature scroll scene: the grime layer is "pressure washed" away as you scroll.
-  Without JS or with reduced motion, it shows a half-cleaned static frame.
-  Headline + both CTAs are visible immediately (no waiting on animation).
--->
-<section id="hero" class="relative h-svh min-h-[560px] overflow-hidden" aria-label="Intro">
-  <div class="tex-clean absolute inset-0">
-    <div class="tex-joints absolute inset-0"></div>
+<section id="hero" class="relative isolate overflow-hidden bg-navy text-white" aria-label="Intro">
+  <div id="hero-wrap" class="absolute inset-0 -z-10">
+  <picture>
+    <source media="(min-width: 768px)" srcset="/img/hero.jpg" />
+    <img id="hero-img" src="/img/hero-m.jpg" alt="Brick two-story home with a clean driveway" class="h-full w-full object-cover" fetchpriority="high" />
+  </picture>
   </div>
-  <div id="grime" class="tex-grime absolute inset-0">
-    <div class="tex-joints absolute inset-0 opacity-60"></div>
-  </div>
-  <div id="wand" class="pointer-events-none absolute inset-y-0 w-0" aria-hidden="true">
-    <div class="absolute inset-y-0 -left-[2px] w-[4px] bg-white/90 shadow-[0_0_30px_8px_rgba(42,212,196,0.55)]"></div>
-    <div class="absolute inset-y-0 -left-16 w-16 bg-gradient-to-l from-white/35 to-transparent"></div>
-  </div>
+  <div class="absolute inset-0 -z-10 bg-gradient-to-t from-navy via-navy/75 to-navy/20 md:bg-gradient-to-r md:from-navy md:via-navy/80 md:to-transparent"></div>
 
-  <span class="absolute top-24 left-5 rounded-full bg-ink/70 px-3 py-1 text-xs font-bold tracking-widest uppercase backdrop-blur" aria-hidden="true">After</span>
-  <span class="absolute top-24 right-5 rounded-full bg-ink/70 px-3 py-1 text-xs font-bold tracking-widest uppercase backdrop-blur" aria-hidden="true">Before</span>
-
-  <div class="absolute inset-x-0 bottom-0 h-[70%] bg-gradient-to-t from-ink via-ink/85 to-transparent"></div>
-
-  <header class="absolute inset-x-0 top-0 z-10 mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
-    <a href="/" class="flex items-center gap-2 font-[family-name:var(--font-display)] text-lg tracking-tight text-white drop-shadow">
-      <svg viewBox="0 0 64 64" class="h-7 w-7" aria-hidden="true"><path d="M32 6c9 13 18 22 18 34a18 18 0 0 1-36 0C14 28 23 19 32 6z" fill="#2ad4c4"></path></svg>
-      REVIVE
-    </a>
-    <a href={`tel:${business.phoneHref}`} data-loc="header" class="rounded-full bg-ink/70 px-4 py-2 text-sm font-bold backdrop-blur hover:bg-ink">
-      {business.phone}
-    </a>
-  </header>
-
-  <div class="relative z-10 mx-auto flex h-full max-w-6xl flex-col justify-end px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:pb-20">
-    <p class="eyebrow">Pressure & soft washing · {business.region}</p>
-    <h1 class="mt-3 max-w-3xl font-[family-name:var(--font-display)] text-[2.5rem] leading-[1.02] uppercase sm:text-7xl">
-      Your home is <span class="text-aqua">still in there.</span>
-    </h1>
-    <p class="mt-4 max-w-xl text-lg text-white/80">
-      Houses, driveways, fences and roofs washed back to new. Size your job, see the price, book it. No phone tag.
+  <div class="mx-auto flex min-h-[78svh] max-w-6xl flex-col justify-end px-5 pt-28 pb-12 md:min-h-[640px] md:justify-center md:pb-20">
+    <p class="hero-in inline-flex w-fit items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-sm font-semibold backdrop-blur">
+      <span class="h-2 w-2 rounded-full bg-sky"></span> Now booking in {business.region}
     </p>
-    <div class="mt-7 flex flex-wrap gap-3">
-      <a href="#build" class="btn-primary" data-cta="hero">Get my instant price</a>
-      <a href={`tel:${business.phoneHref}`} data-loc="hero" class="btn-ghost">Call now</a>
+    <h1 class="hero-in display mt-4 max-w-2xl text-[2.6rem] leading-[1.02] sm:text-6xl">Make your home look new again.</h1>
+    <p class="hero-in mt-4 max-w-lg text-lg text-white/85">
+      House, driveway and fence washing at a flat ${pricePerSqFt.toFixed(2)} per sq ft. Size your job online and see your price in seconds.
+    </p>
+    <div class="hero-in mt-7 flex flex-wrap gap-3">
+      <a href="#build" data-cta="hero" class="btn-light text-lg">See my price</a>
+      <a href={`tel:${business.phoneHref}`} data-loc="hero" class="btn-ghost text-lg">Call {business.phone}</a>
     </div>
   </div>
 </section>
 
 <script>
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduce) {
-    // Load GSAP after first paint so it never delays the headline or the buttons.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const start = async () => {
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger')]);
       gsap.registerPlugin(ScrollTrigger);
-      const grime = document.getElementById('grime')!;
-      const wand = document.getElementById('wand')!;
-      const state = { intro: 0, scroll: 0 };
-      const render = () => {
-        const p = 14 * state.intro + 86 * state.scroll; // % of surface cleaned
-        grime.style.clipPath = `inset(0 0 0 ${p}%)`;
-        wand.style.left = `${p}%`;
-        wand.style.opacity = p >= 99.5 ? '0' : '1';
-      };
-      render();
-      // Intro: start dirty, wash a first strip so people see what scrolling does.
-      gsap.to(state, { intro: 1, duration: 1.1, delay: 0.15, ease: 'power2.out', onUpdate: render });
-      // Scroll: hold the hero briefly and finish the wash while it's pinned.
-      gsap.to(state, {
-        scroll: 1,
-        ease: 'none',
-        onUpdate: render,
-        scrollTrigger: { trigger: '#hero', start: 'top top', end: '+=60%', scrub: 0.4, pin: true, anticipatePin: 1 },
-      });
+      gsap.to('#hero-wrap', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+      // Section headings rise in as they enter.
+      gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) =>
+        gsap.from(el, { opacity: 0, y: 28, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' } }),
+      );
     };
-    if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1200 });
-    else setTimeout(start, 200);
+    if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 600 });
+    else setTimeout(start, 100);
   }
 </script>

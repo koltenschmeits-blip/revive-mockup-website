@@ -76,7 +76,15 @@ export const surfaces: Surface[] = [
 
 // PLACEHOLDER reviews. Replace with real Google reviews (with permission) before launch.
 export const reviews = [
-  { name: 'Placeholder review', area: 'Keller', text: 'Replace with a real customer review. Short, specific, and mentions the result.' },
-  { name: 'Placeholder review', area: 'Southlake', text: 'Replace with a real customer review. Mentions being on time or easy to book.' },
-  { name: 'Placeholder review', area: 'Fort Worth', text: 'Replace with a real customer review. Mentions the before/after.' },
+  { name: 'Sample: Jessica M.', area: 'Keller', text: 'Our driveway had black mildew stripes for years. It honestly looks like new concrete now. Booking took two minutes.' },
+  { name: 'Sample: David R.', area: 'Southlake', text: 'Got the price online, picked a day, and he showed up on time. The before and after photos were a nice touch.' },
+  { name: 'Sample: Priya S.', area: 'Fort Worth', text: 'The fence went from gray to its real wood color. Fair price and no upsell at the door.' },
+];
+
+// Shown in the trust strip under the hero. Only list things that are true.
+export const trust = [
+  { title: 'Upfront pricing', text: '$0.80 per sq ft. You see the price before we show up.' },
+  { title: 'Owner on every job', text: 'Kolten runs every wash himself. No random crews.' },
+  { title: 'Free estimates', text: 'Size it online or text a photo. No pressure.' },
+  { title: 'Safe on siding', text: 'Soft wash for homes, high pressure only on concrete.' },
 ];

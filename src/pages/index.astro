@@ -1,14 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
 import WashIt from '../components/WashIt.astro';
 import Build from '../components/Build.astro';
 import Rest from '../components/Rest.astro';
 ---
 
 <Base>
+  <Header />
   <main>
     <Hero />
+    <Services />
     <WashIt />
     <Build />
     <Rest />

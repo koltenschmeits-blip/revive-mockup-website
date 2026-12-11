@@ -1,0 +1,51 @@
+---
+import { surfaces, pricePerSqFt, trust } from '../config/site';
+const img: Record<string, string> = { driveway: '/img/card-driveway.jpg', house: '/img/card-house.jpg', fence: '/img/card-fence.jpg' };
+const icons = [
+  'M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',
+  'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+  'M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11',
+  'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',
+];
+---
+
+<section class="border-b border-line bg-white" aria-label="Why Revive">
+  <ul class="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-8 px-5 py-10 lg:grid-cols-4">
+    {trust.map((t, i) => (
+      <li class="flex gap-3">
+        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-ice text-blue">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[i]} /></svg>
+        </span>
+        <span>
+          <strong class="block">{t.title}</strong>
+          <span class="mt-0.5 block text-sm text-muted">{t.text}</span>
+        </span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<section id="services" class="section" aria-labelledby="services-title">
+  <div data-reveal>
+    <p class="eyebrow">Services</p>
+    <h2 id="services-title" class="h2">Three things. Done right.</h2>
+    <p class="lead">One flat rate for every surface: ${pricePerSqFt.toFixed(2)} per square foot. No trip fees and no surprise add-ons at the door.</p>
+  </div>
+  <ul class="mt-10 grid gap-6 md:grid-cols-3">
+    {surfaces.map((s) => (
+      <li class="group overflow-hidden rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(14,42,71,.06)] transition hover:-translate-y-1 hover:shadow-xl">
+        <div class="aspect-[4/3] overflow-hidden">
+          <img src={img[s.id]} alt={s.name} loading="lazy" decoding="async" width="800" height="560" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+        </div>
+        <div class="p-6">
+          <div class="flex items-baseline justify-between gap-3">
+            <h3 class="display text-xl">{s.name}</h3>
+            <span class="text-sm font-bold text-blue">${pricePerSqFt.toFixed(2)}/sq ft</span>
+          </div>
+          <p class="mt-2 text-muted">{s.blurb}</p>
+          <a href="#build" data-service={s.id} class="mt-4 inline-flex items-center gap-1 font-bold text-blue hover:text-navy">Price my {s.short.toLowerCase()} <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

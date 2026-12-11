@@ -6,37 +6,42 @@ interface Props {
   before?: string;
   after?: string;
 }
-const { before, after } = Astro.props;
+const { before = '/img/driveway-before.jpg', after = '/img/driveway-after.jpg' } = Astro.props;
 ---
 
-<section class="section" aria-labelledby="wash-title">
-  <p class="eyebrow">Try it</p>
-  <h2 id="wash-title" class="h2">Wash it yourself.</h2>
-  <p class="mt-4 max-w-xl text-white/70">Drag across the driveway. That's what one pass of our surface cleaner does.</p>
+<section id="try" class="bg-ice" aria-labelledby="wash-title">
+ <div class="section">
+  <div data-reveal>
+  <p class="eyebrow">See it work</p>
+  <h2 id="wash-title" class="h2">Go ahead. Wash it yourself.</h2>
+  <p class="lead">Drag your finger across this driveway. That’s what one pass of a surface cleaner does to a year of mildew, tire marks and grime.</p>
+  </div>
 
-  <div id="wash" class="relative mt-10 aspect-[4/3] w-full overflow-hidden rounded-3xl select-none sm:aspect-[16/8]" data-before={before}>
+  <div id="wash" class="relative mt-10 aspect-[5/4] w-full overflow-hidden rounded-2xl shadow-2xl shadow-navy/20 select-none sm:aspect-[16/10]" data-before={before}>
     {after ? <img src={after} alt="Clean driveway" class="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" /> : <div class="tex-clean absolute inset-0"><div class="tex-joints absolute inset-0" /></div>}
     <canvas class="absolute inset-0 h-full w-full cursor-none touch-none" aria-label="Drag to wash the driveway"></canvas>
 
-    <div id="nozzle" class="pointer-events-none absolute top-0 left-0 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/80 opacity-0 shadow-[0_0_40px_10px_rgba(42,212,196,0.45)] transition-opacity" aria-hidden="true"></div>
+    <div id="nozzle" class="pointer-events-none absolute top-0 left-0 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/80 opacity-0 shadow-[0_0_40px_10px_rgba(124,196,240,0.55)] transition-opacity" aria-hidden="true"></div>
 
     <div id="wash-hint" class="pointer-events-none absolute inset-0 grid place-items-center transition-opacity duration-500">
-      <span class="rounded-full bg-ink/80 px-5 py-3 text-sm font-bold backdrop-blur">👆 Drag to wash</span>
+      <span class="flex items-center gap-2 rounded-full bg-white/95 px-5 py-3 text-sm font-bold text-navy shadow-lg"><svg viewBox="0 0 24 24" class="h-5 w-5 text-blue" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Drag to wash</span>
     </div>
 
-    <div class="pointer-events-none absolute top-4 left-4 rounded-full bg-ink/80 px-4 py-2 text-sm font-bold backdrop-blur">
-      Clean <span id="wash-pct" class="text-aqua">0%</span>
+    <div class="pointer-events-none absolute top-4 left-4 rounded-full bg-navy/85 px-4 py-2 text-sm font-bold text-white backdrop-blur">
+      Clean <span id="wash-pct" class="text-sky">0%</span>
     </div>
 
-    <div id="wash-done" class="absolute inset-x-3 bottom-3 translate-y-[120%] rounded-2xl bg-ink/90 p-5 backdrop-blur transition-transform duration-500 sm:inset-x-auto sm:right-5 sm:bottom-5 sm:max-w-sm">
-      <p class="font-[family-name:var(--font-display)] text-xl">Took you <span id="wash-time">a few</span> seconds.</p>
-      <p class="mt-1 text-sm text-white/70">A full 2-car driveway takes us about an hour. You just watch.</p>
+    <div id="wash-done" class="absolute inset-x-3 bottom-3 translate-y-[130%] rounded-xl bg-white p-5 text-navy shadow-2xl transition-transform duration-500 sm:inset-x-auto sm:right-5 sm:bottom-5 sm:max-w-sm">
+      <p class="display text-xl">Took you <span id="wash-time">a few</span> seconds.</p>
+      <p class="mt-1 text-sm text-muted">A full 2-car driveway takes us about an hour. You just watch.</p>
       <div class="mt-4 flex gap-2">
         <a href="#build" data-cta="wash-game" class="btn-primary px-5 py-2.5 text-sm">Price my driveway</a>
-        <button type="button" id="wash-reset" class="btn-ghost px-5 py-2.5 text-sm">Again</button>
+        <button type="button" id="wash-reset" class="btn-outline px-5 py-2.5 text-sm">Again</button>
       </div>
     </div>
   </div>
+  <p class="mt-3 text-xs text-muted">Photo: Unsplash. The “before” is the same driveway, digitally dirtied for this demo.</p>
+ </div>
 </section>
 
 <script>
@@ -149,7 +154,7 @@ const { before, after } = Astro.props;
     timeEl.textContent = String(secs);
     canvas.style.transition = 'opacity .6s';
     canvas.style.opacity = '0';
-    done.classList.remove('translate-y-[120%]');
+    done.classList.remove('translate-y-[130%]');
     track('wash_complete', { seconds: String(secs) });
   }
 
@@ -157,7 +162,7 @@ const { before, after } = Astro.props;
     finished = false; last = null; startedAt = 0;
     canvas.style.transition = 'none';
     canvas.style.opacity = '1';
-    done.classList.add('translate-y-[120%]');
+    done.classList.add('translate-y-[130%]');
     pctEl.textContent = '0%';
     paintGrime();
   }
@@ -192,19 +197,21 @@ const { before, after } = Astro.props;
     if (!e.isIntersecting) return;
     io.disconnect();
     const src = root.dataset.before;
-    if (src) { beforeImg = new Image(); beforeImg.onload = paintGrime; beforeImg.src = src; }
-    paintGrime();
-    // Teaching moment: one automatic stroke shows what dragging does.
-    if (!reduce) {
+    const ready = () => {
+      paintGrime();
+      // Teaching moment: one automatic stroke shows what dragging does.
+      if (reduce) return;
       let t = 0;
       const demo = () => {
         if (startedAt) { last = null; return; }
         t += 0.025;
-        wash(w * (0.12 + 0.3 * t), h * (0.75 - 0.25 * Math.sin(t * Math.PI)));
+        wash(w * (0.12 + 0.3 * t), h * (0.78 - 0.22 * Math.sin(t * Math.PI)));
         if (t < 1) requestAnimationFrame(demo); else last = null;
       };
       setTimeout(() => requestAnimationFrame(demo), 500);
-    }
+    };
+    if (src) { beforeImg = new Image(); beforeImg.onload = ready; beforeImg.onerror = ready; beforeImg.src = src; }
+    else ready();
   }, { rootMargin: '200px' }).observe(root);
 
   let rw = 0;

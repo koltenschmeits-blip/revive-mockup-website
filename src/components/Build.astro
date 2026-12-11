@@ -7,14 +7,16 @@ const first = surfaces[0];
   The buying moment. Pick a surface, measure it (the drawing resizes as you go), see the price,
   add it to your wash, then book. Price = sq ft × flat rate, shown live.
 -->
-<section id="build" class="section scroll-mt-2" aria-labelledby="build-title">
-  <p class="eyebrow">Build your wash</p>
-  <h2 id="build-title" class="h2">Pick it. Size it.<br />See the price.</h2>
-  <p class="mt-4 max-w-xl text-white/70">One flat rate: <strong class="text-white">${pricePerSqFt.toFixed(2)} per sq ft</strong>. No trip fees, no upsell at the door.</p>
+<section id="build" class="section" aria-labelledby="build-title">
+  <div data-reveal>
+  <p class="eyebrow">Instant pricing</p>
+  <h2 id="build-title" class="h2">Pick it. Size it. See your price.</h2>
+  <p class="lead">Choose a surface, tap a size or drag the measurements. The price updates as you go at <strong class="text-navy">${pricePerSqFt.toFixed(2)} per sq ft</strong>.</p>
+  </div>
 
-  <div class="mt-10 grid overflow-hidden rounded-3xl border border-white/10 bg-ink-2 lg:grid-cols-[1.1fr_1fr]">
+  <div class="mt-10 grid overflow-hidden rounded-2xl border border-line bg-white shadow-xl shadow-navy/5 lg:grid-cols-[1.1fr_1fr]">
     <!-- Stage -->
-    <div class="flex flex-col bg-[#0e1b26]">
+    <div class="flex flex-col bg-ice">
     <div class="relative aspect-[4/3] lg:aspect-auto lg:flex-1">
       <svg id="stage" viewBox="0 0 400 300" class="absolute inset-0 h-full w-full" role="img" aria-label="Drawing of the surface you're pricing">
         <defs>
@@ -25,9 +27,9 @@ const first = surfaces[0];
 
         <!-- Driveway (top-down) -->
         <g data-scene="driveway">
-          <rect width="400" height="300" fill="#1f3a2a"></rect>
-          <rect x="40" y="0" width="320" height="46" fill="#24313c"></rect>
-          <rect x="150" y="8" width="100" height="38" fill="#33414d" stroke="#46525d"></rect>
+          <rect width="400" height="300" fill="#7fae6a"></rect>
+          <rect x="40" y="0" width="320" height="46" fill="#b7c3cc"></rect>
+          <rect x="150" y="8" width="100" height="38" fill="#ffffff" stroke="#93a3b0"></rect>
           <g id="dw">
             <rect id="dw-slab" class="surf" x="140" y="46" width="120" height="200"></rect>
             <g id="dw-joints" stroke="rgba(0,0,0,.3)" stroke-width="1.5"></g>
@@ -41,22 +43,22 @@ const first = surfaces[0];
 
         <!-- House (front) -->
         <g data-scene="house" style="display:none">
-          <rect width="400" height="300" fill="#13263a"></rect>
-          <rect y="262" width="400" height="38" fill="#1f3a2a"></rect>
+          <rect width="400" height="300" fill="#cfe7f7"></rect>
+          <rect y="262" width="400" height="38" fill="#7fae6a"></rect>
           <g id="hs">
-            <polygon id="hs-roof" points="0,0" fill="#2a3540"></polygon>
+            <polygon id="hs-roof" points="0,0" fill="#3b4a58"></polygon>
             <rect id="hs-wall" class="surf" x="80" y="140" width="240" height="122"></rect>
-            <g id="hs-windows" fill="#9fc4d6" opacity=".85"></g>
+            <g id="hs-windows" fill="#ffffff" stroke="#3b4a58" stroke-width="2"></g>
             <rect id="hs-door" width="26" height="46" fill="#2a3540"></rect>
           </g>
         </g>
 
         <!-- Fence -->
         <g data-scene="fence" style="display:none">
-          <rect width="400" height="300" fill="#13263a"></rect>
-          <rect y="250" width="400" height="50" fill="#1f3a2a"></rect>
+          <rect width="400" height="300" fill="#cfe7f7"></rect>
+          <rect y="250" width="400" height="50" fill="#7fae6a"></rect>
           <g id="fc-pickets"></g>
-          <g id="fc-person" fill="#c9d3da" opacity=".8">
+          <g id="fc-person" fill="#0e2a47" opacity=".7">
             <circle cx="0" cy="-58" r="7"></circle>
             <rect x="-7" y="-50" width="14" height="30" rx="5"></rect>
             <rect x="-6" y="-22" width="5" height="22" rx="2"></rect>
@@ -65,38 +67,38 @@ const first = surfaces[0];
         </g>
       </svg>
 
-      <div class="pointer-events-none absolute top-4 left-4 rounded-full bg-ink/80 px-3 py-1.5 text-xs font-bold tracking-widest uppercase backdrop-blur">
+      <div class="pointer-events-none absolute top-4 left-4 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-navy shadow">
         <span id="stage-state">Before</span>
       </div>
     </div>
-      <div class="flex items-center justify-between border-t border-white/10 px-5 py-4" aria-live="polite">
-        <p class="text-sm text-white/60"><span id="sqft" class="font-bold text-white">0</span> sq ft × ${pricePerSqFt.toFixed(2)}</p>
-        <p class="font-[family-name:var(--font-display)] text-3xl text-aqua">$<span id="price">0</span></p>
+      <div class="flex items-center justify-between bg-navy px-5 py-4 text-white" aria-live="polite">
+        <p class="text-sm text-white/70"><span id="sqft" class="font-bold text-white">0</span> sq ft × ${pricePerSqFt.toFixed(2)}</p>
+        <p class="display text-3xl text-sky">$<span id="price">0</span></p>
       </div>
     </div>
 
     <!-- Controls -->
     <div class="p-5 sm:p-8">
-      <div class="grid grid-cols-3 gap-1 rounded-full bg-ink p-1" role="tablist" aria-label="Surface">
+      <div class="grid grid-cols-3 gap-1 rounded-lg bg-ice p-1" role="tablist" aria-label="Surface">
         {surfaces.map((s, i) => (
-          <button type="button" role="tab" data-tab={s.id} aria-selected={i === 0 ? 'true' : 'false'} class="tab rounded-full px-3 py-2.5 text-sm font-bold text-white/70 transition aria-selected:bg-aqua aria-selected:text-ink">
+          <button type="button" role="tab" data-tab={s.id} aria-selected={i === 0 ? 'true' : 'false'} class="tab rounded-md px-3 py-2.5 text-sm font-bold text-navy/70 transition aria-selected:bg-white aria-selected:text-navy aria-selected:shadow">
             {s.short}
           </button>
         ))}
       </div>
 
-      <h3 id="s-name" class="mt-6 text-xl font-bold">{first.name}</h3>
-      <p id="s-blurb" class="mt-2 text-white/70">{first.blurb}</p>
+      <h3 id="s-name" class="display mt-6 text-xl">{first.name}</h3>
+      <p id="s-blurb" class="mt-2 text-muted">{first.blurb}</p>
 
       <p class="mt-6 text-sm font-bold">Quick size</p>
       <div id="presets" class="mt-2 flex flex-wrap gap-2"></div>
 
-      <p class="mt-6 text-sm font-bold">Or measure it <span id="s-note" class="font-normal text-white/50">{first.note}</span></p>
+      <p class="mt-6 text-sm font-bold">Or measure it <span id="s-note" class="font-normal text-muted">{first.note}</span></p>
       <div class="mt-3 grid gap-4">
         {(['a', 'b'] as const).map((k) => (
           <label class="block">
-            <span class="flex justify-between text-sm text-white/70"><span id={`lbl-${k}`}>{first[k].label}</span><span><output id={`out-${k}`} class="font-bold text-white">{first[k].default}</output> ft</span></span>
-            <input id={`in-${k}`} type="range" min={first[k].min} max={first[k].max} value={first[k].default} class="mt-2 w-full accent-[var(--color-aqua)]" />
+            <span class="flex justify-between text-sm text-muted"><span id={`lbl-${k}`}>{first[k].label}</span><span><output id={`out-${k}`} class="font-bold text-navy">{first[k].default}</output> ft</span></span>
+            <input id={`in-${k}`} type="range" min={first[k].min} max={first[k].max} value={first[k].default} class="mt-2 w-full accent-[var(--color-blue)]" />
           </label>
         ))}
       </div>
@@ -106,24 +108,24 @@ const first = surfaces[0];
   </div>
 
   <!-- Cart + booking -->
-  <form id="book" action="/api/lead" method="post" class="mt-6 grid scroll-mt-4 gap-8 rounded-3xl border border-white/10 bg-ink-2 p-5 sm:p-8 lg:grid-cols-2" novalidate>
+  <form id="book" action="/api/lead" method="post" class="mt-6 grid gap-8 rounded-2xl border border-line bg-white p-5 shadow-xl shadow-navy/5 sm:p-8 lg:grid-cols-2" novalidate>
     <div>
-      <p class="eyebrow">Your wash</p>
-      <ul id="cart" class="mt-4 divide-y divide-white/10 border-y border-white/10 text-sm">
-        <li class="py-4 text-white/50">Nothing added yet. Size a surface above and tap “Add”.</li>
+      <p class="display text-lg">Your wash</p>
+      <ul id="cart" class="mt-4 divide-y divide-line border-y border-line text-sm">
+        <li class="py-4 text-muted">Nothing added yet. Size a surface above and tap “Add”.</li>
       </ul>
       <div class="mt-5 flex items-end justify-between">
-        <span class="text-white/60">Estimated total</span>
-        <span class="font-[family-name:var(--font-display)] text-4xl">$<span id="total">0</span></span>
+        <span class="text-muted">Estimated total</span>
+        <span class="display text-4xl">$<span id="total">0</span></span>
       </div>
-      <p class="mt-2 text-xs text-white/45">Final price confirmed from your address or a quick photo before any work starts.</p>
+      <p class="mt-2 text-xs text-muted">Final price confirmed from your address or a quick photo before any work starts.</p>
 
       <p class="mt-8 text-sm font-bold">Preferred day</p>
       <div id="days" class="mt-3 flex flex-wrap gap-2"></div>
     </div>
 
     <div>
-      <p class="font-bold">Book it. We text to confirm.</p>
+      <p class="display text-lg">Book it. We’ll text to confirm.</p>
       <div class="mt-4 grid gap-3">
         <input class="field" name="name" autocomplete="name" placeholder="Your name" required />
         <input class="field" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile number" required />
@@ -134,10 +136,10 @@ const first = surfaces[0];
       </div>
       <button type="submit" class="btn-primary mt-5 w-full text-lg">Request this booking</button>
       <p id="form-error" class="mt-3 hidden text-sm text-red-300" role="alert"></p>
-      <p class="mt-4 text-center text-sm text-white/55">
+      <p class="mt-4 text-center text-sm text-muted">
         Rather talk?{' '}
-        <a href={`tel:${business.phoneHref}`} data-loc="book" class="font-bold text-white underline">Call</a>{' or '}
-        <a href={`sms:${business.phoneHref}`} data-loc="book" class="font-bold text-white underline">text</a>{' '}{business.phone}.
+        <a href={`tel:${business.phoneHref}`} data-loc="book" class="font-bold text-navy underline">Call</a>{' or '}
+        <a href={`sms:${business.phoneHref}`} data-loc="book" class="font-bold text-navy underline">text</a>{' '}{business.phone}.
       </p>
     </div>
   </form>
@@ -151,7 +153,7 @@ const first = surfaces[0];
   const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
   const NS = 'http://www.w3.org/2000/svg';
   const DIRT = 'url(#dirt)';
-  const CLEAN = { driveway: '#d5dbde', house: '#e8e2d6', fence: '#c89a6a' } as const;
+  const CLEAN = { driveway: '#e6e9ea', house: '#f4efe6', fence: '#c9955f' } as const;
 
   type Id = (typeof surfaces)[number]['id'];
   const dims: Record<string, { a: number; b: number }> = Object.fromEntries(surfaces.map((s) => [s.id, { a: s.a.default, b: s.b.default }]));
@@ -245,7 +247,7 @@ const first = surfaces[0];
     const add = $<HTMLButtonElement>('add');
     const price = fmt(Math.round(sq * pricePerSqFt));
     add.textContent = cart.has(cur) ? `✓ Added · $${price} (tap to remove)` : `Add ${surf().short.toLowerCase()} · $${price}`;
-    add.classList.toggle('btn-ghost', cart.has(cur));
+    add.classList.toggle('btn-outline', cart.has(cur));
     add.classList.toggle('btn-primary', !cart.has(cur));
     if (cart.has(cur)) cart.set(cur, sq);
     renderCart();
@@ -264,7 +266,7 @@ const first = surfaces[0];
     for (const pr of s.presets) {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'rounded-full border border-white/20 px-4 py-2 text-sm text-white/80 hover:border-aqua';
+      btn.className = 'rounded-lg border border-line px-3.5 py-2 text-sm font-semibold text-navy hover:border-blue';
       btn.textContent = `${pr.label} · ~${fmt(pr.a * pr.b)} sq ft`;
       btn.onclick = () => {
         dims[id] = { a: pr.a, b: pr.b };
@@ -280,11 +282,11 @@ const first = surfaces[0];
   function renderCart() {
     const q = quote([...cart].map(([id, sqft]) => ({ id, sqft })));
     const ul = $('cart');
-    ul.innerHTML = q.lines.length ? '' : '<li class="py-4 text-white/50">Nothing added yet. Size a surface above and tap “Add”.</li>';
+    ul.innerHTML = q.lines.length ? '' : '<li class="py-4 text-muted">Nothing added yet. Size a surface above and tap “Add”.</li>';
     for (const l of q.lines) {
       const li = document.createElement('li');
       li.className = 'flex justify-between py-4';
-      li.innerHTML = `<span><strong class="text-white">${l.name}</strong><br><span class="text-white/50">${fmt(l.sqft)} sq ft</span></span><span class="font-bold">$${fmt(l.price)}</span>`;
+      li.innerHTML = `<span><strong class="text-navy">${l.name}</strong><br><span class="text-muted">${fmt(l.sqft)} sq ft</span></span><span class="font-bold">$${fmt(l.price)}</span>`;
       ul.append(li);
     }
     roll($('total'), q.total);
@@ -317,7 +319,7 @@ const first = surfaces[0];
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = o;
-    b.className = 'day rounded-full border border-white/20 px-3.5 py-2 text-sm text-white/80 transition aria-pressed:border-aqua aria-pressed:bg-aqua/15 aria-pressed:text-white';
+    b.className = 'day rounded-lg border border-line px-3.5 py-2 text-sm font-semibold text-navy transition aria-pressed:border-blue aria-pressed:bg-blue aria-pressed:text-white';
     b.setAttribute('aria-pressed', String(o === day));
     b.onclick = () => { day = o; days.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); };
     days.append(b);
@@ -331,6 +333,7 @@ const first = surfaces[0];
   form.addEventListener('focusin', (ev) => {
     if ((ev.target as HTMLInputElement).name === 'name' && !form.dataset.started) { form.dataset.started = '1'; track('form_start'); }
   });
+  document.querySelectorAll<HTMLAnchorElement>('a[data-service]').forEach((a) => a.addEventListener('click', () => selectTab(a.dataset.service as Id)));
   document.querySelectorAll<HTMLAnchorElement>('a[data-cta]').forEach((a) => a.addEventListener('click', () => track('quote_cta', { location: a.dataset.cta || '' })));
 
   form.addEventListener('submit', async (ev) => {
@@ -347,7 +350,7 @@ const first = surfaces[0];
     const items = [...cart].map(([id, sqft]) => ({ id, sqft }));
     if (import.meta.env.PUBLIC_DEMO) {
       // Mockup preview: no backend, just show the confirmation.
-      form.innerHTML = `<div class="lg:col-span-2 py-10 text-center"><p class="eyebrow">Request received</p><p class="h2">Thanks. We'll text you to confirm.</p><p class="mt-4 text-white/70">Demo mode: nothing was sent.</p></div>`;
+      form.innerHTML = `<div class="lg:col-span-2 py-10 text-center"><p class="eyebrow">Request received</p><p class="h2">Thanks. We'll text you to confirm.</p><p class="mt-4 text-muted">Demo mode: nothing was sent.</p></div>`;
       return;
     }
     const payload = { ...Object.fromEntries(fd), items, preferred_day: day, ...getAttribution() };

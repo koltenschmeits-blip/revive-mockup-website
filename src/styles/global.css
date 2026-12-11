@@ -1,69 +1,52 @@
 @import 'tailwindcss';
 
 @font-face {
-  font-family: 'Archivo Black';
-  src: url('/fonts/archivo-black.woff2') format('woff2');
-  font-weight: 400;
+  font-family: 'Archivo';
+  src: url('/fonts/archivo.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
   font-display: swap;
 }
 
 @theme {
-  --color-ink: #0b1620;
-  --color-ink-2: #12212e;
-  --color-mist: #eef4f6;
-  --color-aqua: #2ad4c4;
-  --color-aqua-deep: #0f9e92;
-  --color-grime: #3d3a2c;
+  --color-navy: #0e2a47;
+  --color-navy-2: #16385c;
+  --color-blue: #2f7fc1;
+  --color-sky: #7cc4f0;
+  --color-ice: #eef6fc;
+  --color-line: #dbe6ef;
+  --color-ink: #0e2a47;
+  --color-muted: #52667a;
   --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-display: 'Archivo Black', 'Arial Black', 'Helvetica Neue', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Archivo', ui-sans-serif, system-ui, sans-serif;
 }
 
-html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
-body { @apply bg-ink text-mist font-sans antialiased; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-tap-highlight-color: transparent; }
+body { @apply bg-white text-navy font-sans antialiased; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
-
-/* Procedural textures (no image downloads). Swap for real photos when available. */
-.tex-grime {
-  background-color: #4a4433;
-  background-image:
-    radial-gradient(ellipse at 20% 30%, rgba(30, 40, 20, 0.55), transparent 45%),
-    radial-gradient(ellipse at 75% 65%, rgba(20, 25, 10, 0.6), transparent 50%),
-    radial-gradient(ellipse at 50% 90%, rgba(60, 50, 20, 0.5), transparent 40%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .15 0 0 0 0 .14 0 0 0 0 .08 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-.tex-clean {
-  background-color: #d9dfe1;
-  background-image:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.5), transparent 60%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .58 0 0 0 0 .6 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-/* Concrete expansion joints, so the surface reads as a driveway. */
-.tex-joints {
-  background-image:
-    linear-gradient(90deg, transparent calc(50% - 1px), rgba(0, 0, 0, 0.25) 50%, transparent calc(50% + 1px)),
-    linear-gradient(0deg, transparent calc(50% - 1px), rgba(0, 0, 0, 0.25) 50%, transparent calc(50% + 1px));
-  background-size: 50vmin 50vmin;
-}
+@utility display { font-family: var(--font-display); font-weight: 800; font-stretch: 112%; letter-spacing: -0.01em; }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-bold transition active:scale-[.98];
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3.5 font-bold transition active:scale-[.98];
 }
-.btn-primary { @apply btn bg-aqua text-ink hover:bg-white; }
-.btn-ghost { @apply btn border border-white/25 text-white hover:bg-white/10; }
+.btn-primary { @apply btn bg-blue text-white hover:bg-navy; }
+.btn-light { @apply btn bg-white text-navy hover:bg-ice; }
+.btn-outline { @apply btn border-2 border-navy/15 text-navy hover:border-navy; }
+.btn-ghost { @apply btn border-2 border-white/40 text-white hover:bg-white/10; }
 
-.section { @apply mx-auto max-w-6xl px-5 py-20 sm:py-28; }
-.eyebrow { @apply text-xs font-bold uppercase tracking-[0.2em] text-aqua; }
-.h2 { @apply mt-3 font-[family-name:var(--font-display)] text-3xl leading-tight sm:text-5xl; }
+.section { @apply mx-auto max-w-6xl px-5 py-16 sm:py-24; }
+.eyebrow { @apply text-sm font-bold text-blue; }
+.h2 { @apply display mt-2 text-3xl leading-[1.08] text-navy sm:text-[2.75rem]; }
+.lead { @apply mt-4 max-w-xl text-lg text-muted; }
 
-.field { @apply w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3.5 text-base text-white placeholder:text-white/40 focus:border-aqua focus:outline-none; }
+.field { @apply w-full rounded-lg border border-line bg-white px-4 py-3.5 text-base text-navy placeholder:text-muted/70 focus:border-blue focus:ring-2 focus:ring-sky/40 focus:outline-none; }
 
-.chip input:checked + span { @apply border-aqua bg-aqua/15 text-white; }
-
-/* Hero wash: static half-clean frame by default; fully dirty at start when motion is on (set in <head>). */
-#grime { clip-path: inset(0 0 0 55%); }
-#wand { left: 55%; }
-.motion #grime { clip-path: inset(0 0 0 0); }
-.motion #wand { left: 0; }
+/* Hero entrance (motion only) */
+.motion .hero-in { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+.motion .hero-in:nth-child(2) { animation-delay: .08s; }
+.motion .hero-in:nth-child(3) { animation-delay: .16s; }
+.motion .hero-in:nth-child(4) { animation-delay: .24s; }
+.motion #hero-img { animation: settle 1.8s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes settle { from { transform: scale(1.1); } }

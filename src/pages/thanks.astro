@@ -7,12 +7,12 @@ import { business } from '../config/site';
   <main class="mx-auto flex min-h-svh max-w-xl flex-col justify-center px-5 py-20">
     <p class="eyebrow">Request received</p>
     <h1 class="h2">Thanks. We're on it.</h1>
-    <p class="mt-4 text-lg text-white/75">
+    <p class="mt-4 text-lg text-muted">
       We'll text you your exact quote within a few hours ({business.hours}). Want it faster? Text us a photo of the area.
     </p>
     <div class="mt-8 flex flex-wrap gap-3">
       <a href={`sms:${business.phoneHref}`} data-loc="thanks" class="btn-primary">Text a photo</a>
-      <a href="/" class="btn-ghost">Back to site</a>
+      <a href="/" class="btn-outline">Back to site</a>
     </div>
   </main>
 </Base>
