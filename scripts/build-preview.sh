@@ -11,4 +11,5 @@ grep -l '"/_astro/' preview/_astro/*.js | xargs -r sed -i 's#"/_astro/#"./#g' ||
 # Artifact hosting reserves names starting with "_": rename the asset folder.
 mv preview/_astro preview/assets
 sed -i 's#"\./_astro/#"./assets/#g' preview/index.html
-echo "Preview in ./preview"
+node scripts/build-single.mjs
+echo "Preview in ./preview (single.html = one self-contained file)"
