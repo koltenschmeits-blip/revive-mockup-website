@@ -557,12 +557,12 @@ function mist(ctx, x, y, n, spread, dir) {
   const end = () => { running = false; box.style.display = 'none'; document.body.classList.remove('intro-on'); };
   $('skipIntro').onclick = end;
   // only run the clock while the page is actually on screen, so it never finishes unseen
-  new IntersectionObserver((es) => es.forEach((e) => inView = e.isIntersecting), { threshold: .3 }).observe(box);
   const start = () => {
     el = 0; lastT = null; seenFor = 0; running = true;
     box.style.transition = ''; box.style.opacity = 1; box.style.display = '';
     document.body.classList.add('intro-on'); scrollTo(0, 0);
     requestAnimationFrame(frame);
+    clearTimeout(start.safety); start.safety = setTimeout(() => { if (running) end(); }, 9000);
   };
   window.replayIntro = start;
   if (reduce) { end(); }
@@ -584,7 +584,7 @@ function mist(ctx, x, y, n, spread, dir) {
     if (!running) return;
     if (lastT === null) lastT = now;
     const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
-    if (document.visibilityState === 'visible' && inView) { seenFor += dt; if (seenFor > .35) el += dt * 1000; }
+    if (document.visibilityState !== 'hidden') { seenFor += dt; if (seenFor > .35) el += dt * 1000; }
     const t = el / DUR;
     const m = Math.min(W, H);
     // camera: droplet scale (logo units → px)
