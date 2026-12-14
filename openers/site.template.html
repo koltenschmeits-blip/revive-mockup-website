@@ -247,6 +247,10 @@ details p{color:var(--muted);margin-top:8px;font-size:15px}
   .side.hide{transform:translateX(130%)}
   .sidetab{display:block}
 }
+.concept{position:fixed;left:14px;bottom:14px;z-index:29;background:#081a2ee6;color:#cfe0ee;border:1px solid #ffffff26;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;letter-spacing:.02em;backdrop-filter:blur(6px)}
+.concept b{color:#fff}
+.concept.inhero{display:none}
+@media(max-width:700px){.concept{display:none}.concept.inhero{display:block;position:absolute;left:16px;bottom:24px;font-size:11px;padding:6px 10px}}
 footer{background:var(--deep);color:#9fb6cb;padding:44px 0 110px;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
 footer img{height:38px}
@@ -284,6 +288,7 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
       <p class="line d" data-a=".72" data-b="1.01">Revived.<small>$0.30 per sq ft. See your price in seconds.</small><a class="btn btn-w" href="#quote">Get my free quote</a></p>
     </div></div>
     <a class="skip" href="#quote">Skip to quote ↓</a>
+    <div class="concept inhero">Concept by <b>Motion Theory</b></div>
     <div class="bar"><i></i></div>
   </div>
 </section>
@@ -445,9 +450,9 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
       </div>
       <div>
         <div class="reviews">
-          <div class="rev"><span class="stars">★★★★★</span><p>Our driveway had black mildew stripes for years. It honestly looks like new concrete now.</p><small>Jessica M. · Keller <span class="flag">Sample</span></small></div>
-          <div class="rev"><span class="stars">★★★★★</span><p>Got the price online, picked a day, and he showed up on time. The before and after photos were a nice touch.</p><small>David R. · Southlake <span class="flag">Sample</span></small></div>
-          <div class="rev"><span class="stars">★★★★★</span><p>The fence went from gray to its real wood color. Fair price and no upsell at the door.</p><small>Priya S. · Fort Worth <span class="flag">Sample</span></small></div>
+          <div class="rev"><span class="stars">★★★★★</span><p>Our driveway had black mildew stripes for years. It honestly looks like new concrete now.</p><small>Jessica M. · Keller <span class="flag">Demo review</span></small></div>
+          <div class="rev"><span class="stars">★★★★★</span><p>Got the price online, picked a day, and he showed up on time. The before and after photos were a nice touch.</p><small>David R. · Southlake <span class="flag">Demo review</span></small></div>
+          <div class="rev"><span class="stars">★★★★★</span><p>The fence went from gray to its real wood color. Fair price and no upsell at the door.</p><small>Priya S. · Fort Worth <span class="flag">Demo review</span></small></div>
         </div>
         <p class="lbl" style="margin-top:28px">Serving Dallas–Fort Worth</p>
         <div class="area"><span>Fort Worth</span><span>Keller</span><span>Southlake</span><span>Grapevine</span><span>Colleyville</span><span>North Richland Hills</span><span>Arlington</span><span>Mansfield</span></div>
@@ -487,12 +492,12 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
     <div><img src="{{logo-white.svg}}" alt="Revive Pressure Washing"><p style="margin-top:12px">Driveway, house and fence washing across Dallas–Fort Worth.</p></div>
     <div><p>Kolten Schmeits, owner</p><p><a href="tel:+18179995713">(817) 999-5713</a></p><p><a href="mailto:koltenschmeits@gmail.com">koltenschmeits@gmail.com</a></p><p style="margin-top:6px">Mon–Sat, 8am–6pm</p></div>
   </div>
-  <div class="wrap" style="margin-top:28px;display:block"><p style="color:#6f8aa3">© 2026 Revive Pressure Washing · Mockup preview · <a href="#" onclick="replayIntro();return false" style="color:#9fb6cb">Replay intro</a></p></div>
+  <div class="wrap" style="margin-top:28px;display:block"><p style="color:#6f8aa3">Concept site designed by <b style="color:#fff">Motion Theory Studio</b> · Revive Pressure Washing is a demo brand · <a href="#" onclick="replayIntro();return false" style="color:#9fb6cb">Replay intro</a></p></div>
 </footer>
 
 
 <nav class="side" id="side" aria-label="Sections">
-  <p>On this page</p>
+  <p>Concept by Motion Theory</p>
   <a href="#o1" data-sec="o1"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l7-6 7 6v8H3z"/><path d="M8 17v-5h4v5"/></svg><span>Home</span></a>
   <a href="#how" data-sec="how"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/></svg><span>Our 4-step wash</span></a>
   <a href="#quote" data-sec="quote"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="12" height="15" rx="2"/><path d="M7 7h6M7 10.5h6M7 14h3"/></svg><span>Instant quote</span></a>
@@ -503,6 +508,7 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
   <a class="go" href="tel:+18179995713"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3l1.5 4-2 1.3a9 9 0 004.2 4.2L13 10.5l4 1.5v3a2 2 0 01-2 2A13 13 0 013 5a2 2 0 012-2z"/></svg><span>Call (817) 999-5713</span></a>
 </nav>
 <button class="sidetab" id="sidetab" type="button" aria-label="Open section menu" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h12M4 10h12M4 14h12"/></svg></button>
+<div class="concept">Concept by <b>Motion Theory Studio</b></div>
 <div class="mbar" id="mbar"><a class="btn btn-o" href="tel:+18179995713">Call</a><a class="btn btn-p" href="#quote">Get quote</a></div>
 
 <!-- availability drawer -->
