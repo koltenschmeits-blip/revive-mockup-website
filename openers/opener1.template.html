@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revive scroll wash opener</title>
+<meta name="claude:search" content="Scroll-driven opening scene for a pressure washing website. As you scroll, a glowing spray line sweeps across a dirty brick family home and driveway, leaving it clean with fresh flowers. Navy, white and light blue.">
+<style>
+@font-face{font-family:Archivo;src:url({{archivo.woff2}}) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--navy:#0e2a47;--deep:#081a2e;--sky:#7cc4f0;--blue:#2f7fc1}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{background:var(--deep)}
+body{background:var(--deep);color:#fff;font:16px/1.5 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;overflow-x:clip}
+.d{font-family:Archivo,ui-sans-serif,sans-serif;font-weight:800;font-stretch:112%;letter-spacing:-.01em;line-height:1.02}
+.intro{min-height:70svh;display:grid;place-content:center;text-align:center;padding:48px 20px}
+.intro h1{font-size:clamp(34px,7vw,60px)}
+.intro p{color:#b9cadb;max-width:34em;margin:14px auto 0}
+.intro .hint{margin-top:28px;color:var(--sky);font-weight:700}
+.sec{position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
+.layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nav{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;z-index:5;background:linear-gradient(#081a2e88,#0000)}
+.nav img{height:34px;width:auto}
+.nav a{border:1.5px solid #fffa;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:8px}
+.tag{position:absolute;left:20px;top:70px;z-index:5;background:#fff;color:var(--navy);font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px}
+.cap{position:absolute;left:0;right:0;top:0;z-index:4;padding:72px 20px 0;background:linear-gradient(#081a2ecc,#081a2e66 60%,#081a2e00)}
+.cap .w{max-width:1100px;margin:0 auto;position:relative;min-height:230px}
+.line{text-shadow:0 2px 18px #081a2e99;position:absolute;left:0;right:0;top:0;font-size:clamp(34px,7.4vw,72px);opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s}
+.line.on{opacity:1;transform:none}
+.line small{display:block;font:600 17px/1.4 ui-sans-serif,system-ui,sans-serif;color:#cfe0ee;margin-top:10px;letter-spacing:0}
+.line .btn{display:inline-block;margin-top:16px;background:#fff;color:var(--navy);font:800 16px/1 ui-sans-serif,system-ui,sans-serif;padding:14px 20px;border-radius:10px;text-decoration:none}
+.bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff22;z-index:6}
+.bar i{display:block;height:100%;width:0;background:var(--sky)}
+.note{max-width:760px;margin:0 auto;padding:56px 20px 64px}
+.note h2{font-size:clamp(26px,4.4vw,38px)}
+.note p{color:#b9cadb;margin-top:10px}
+.note ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.note li{background:#0e2a47;border-radius:12px;padding:12px 16px;color:#dbe8f3}
+.note b{color:#fff}
+.wand{position:absolute;top:0;bottom:0;width:0;z-index:3;pointer-events:none}
+.wand:before{content:"";position:absolute;inset:0 -2px;background:#fff;box-shadow:0 0 28px 10px #7cc4f0aa}
+.wand:after{content:"";position:absolute;top:0;bottom:0;right:0;width:90px;background:linear-gradient(90deg,#0000,#ffffff55)}
+canvas.layer{display:block}
+.month{position:absolute;left:20px;top:108px;z-index:5}
+.month b{display:block;font-size:clamp(40px,9vw,80px)}
+.month span{color:#cfe0ee;font-weight:700}
+.meter{position:absolute;left:20px;top:206px;z-index:5;width:140px;height:8px;border-radius:9px;background:#ffffff33;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9b86a,#4b4a2a)}
+footer{text-align:center;color:#8aa3ba;padding:40px 20px 70px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.line{text-shadow:0 2px 18px #081a2e99;transition:none}}
+</style>
+</head>
+<body>
+<!-- 1. Scroll wash -->
+<section class="sec" id="o1" style="height:300svh">
+  <div class="stage">
+    <div id="o1z" class="layer" style="transform-origin:50% 75%">
+      <img class="layer" src="{{house2-clean.jpg}}" alt="">
+      <img id="o1d" class="layer" src="{{house2-dirty.jpg}}" alt="">
+      <div id="o1w" class="wand" style="left:0"></div>
+      <canvas id="o1c" class="layer"></canvas>
+    </div>
+    <div class="nav"><img src="{{logo-white.svg}}" alt="Revive Pressure Washing"><a href="#">Get a price</a></div>
+    
+    <div class="cap"><div class="w">
+      <p class="line d" data-a="0" data-b=".3">Years of Texas dust.<small>Scroll to wash it.</small></p>
+      <p class="line d" data-a=".3" data-b=".72">One visit.<small>Soft wash on the house, surface cleaner on the concrete.</small></p>
+      <p class="line d" data-a=".72" data-b="1.01">Revived.<small>$0.80 per sq ft. See your price in seconds.</small><a class="btn" href="#">See my price</a></p>
+    </div></div>
+    <div class="bar"><i></i></div>
+  </div>
+</section>
+<section style="min-height:60svh;display:grid;place-content:center;text-align:center;padding:40px 20px">
+  <p class="d" style="font-size:clamp(28px,5vw,44px)">Rest of the site goes here.</p>
+  <p style="color:#b9cadb;margin-top:10px">Scroll back up to replay the wash.</p>
+</section>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = (t) => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+const secs = [...document.querySelectorAll('.sec')];
+const prog = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
+const lines = (sec, p) => sec.querySelectorAll('.line').forEach((l) => l.classList.toggle('on', p >= +l.dataset.a && p < +l.dataset.b));
+const img = (src) => { const i = new Image(); i.src = src; return i; };
+
+// shared mist particles
+function mist(ctx, x, y, n, spread, dir) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, r = Math.random() * spread;
+    ctx.fillStyle = `rgba(230,245,255,${Math.random() * .35})`;
+    ctx.beginPath();
+    ctx.arc(x + Math.cos(a) * r + (dir || 0) * Math.random() * spread, y + Math.sin(a) * r, Math.random() * 2.2 + .4, 0, 7);
+    ctx.fill();
+  }
+}
+function fit(c) {
+  const d = Math.min(2, devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight;
+  if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); }
+  return d;
+}
+function cover(ctx, im, W, H, s = 1, ox = .5, oy = .5) {
+  if (!im.complete || !im.naturalWidth) return;
+  const k = Math.max(W / im.naturalWidth, H / im.naturalHeight) * s, w = im.naturalWidth * k, h = im.naturalHeight * k;
+  ctx.drawImage(im, (W - w) * ox, (H - h) * oy, w, h);
+}
+
+// 1. scroll wash
+const o1 = { z: document.getElementById('o1z'), d: document.getElementById('o1d'), w: document.getElementById('o1w'), c: document.getElementById('o1c') };
+function draw1(p) {
+  const x = clamp((p - .12) / .7) * 100;
+  o1.z.style.transform = `scale(${1 + .14 * ease(p)})`;
+  o1.d.style.clipPath = `inset(0 0 0 ${x}%)`;
+  o1.w.style.left = x + '%';
+  o1.w.style.opacity = x > 0 && x < 100 ? 1 : 0;
+  const c = o1.c, ctx = c.getContext('2d'), d = fit(c);
+  ctx.clearRect(0, 0, c.width, c.height);
+  if (x > 0 && x < 100 && !reduce) for (let k = 0; k < 14; k++) mist(ctx, c.width * x / 100, Math.random() * c.height, 6, 40 * d, -1);
+}
+
+const draws = [draw1];
+let ticking = false;
+function frame() {
+  ticking = false;
+  secs.forEach((sec, i) => {
+    const r = sec.getBoundingClientRect();
+    if (r.bottom < -50 || r.top > innerHeight + 50) return;
+    const p = prog(sec);
+    sec.querySelector('.bar i').style.width = p * 100 + '%';
+    lines(sec, p);
+    draws[i](p);
+  });
+}
+const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+addEventListener('scroll', req, { passive: true });
+addEventListener('resize', req);
+// keep the mist alive while a section is on screen
+setInterval(req, 90);
+
+frame();
+}
+</script>
+</body>
+</html>
