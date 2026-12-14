@@ -484,7 +484,7 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
     <div><img src="{{logo-white.svg}}" alt="Revive Pressure Washing"><p style="margin-top:12px">Driveway, house and fence washing across Dallas–Fort Worth.</p></div>
     <div><p>Kolten Schmeits, owner</p><p><a href="tel:+18179995713">(817) 999-5713</a></p><p><a href="mailto:koltenschmeits@gmail.com">koltenschmeits@gmail.com</a></p><p style="margin-top:6px">Mon–Sat, 8am–6pm <span class="flag">Confirm</span></p></div>
   </div>
-  <div class="wrap" style="margin-top:28px;display:block"><p style="color:#6f8aa3">© 2026 Revive Pressure Washing · Mockup preview · <a href="#" onclick="scrollTo(0,0);location.reload();return false" style="color:#9fb6cb">Replay intro</a></p></div>
+  <div class="wrap" style="margin-top:28px;display:block"><p style="color:#6f8aa3">© 2026 Revive Pressure Washing · Mockup preview · <a href="#" onclick="replayIntro();return false" style="color:#9fb6cb">Replay intro</a></p></div>
 </footer>
 
 
@@ -496,6 +496,7 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
   <button type="button" data-cal><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2.5v3M13 2.5v3"/></svg><span>Calendar</span></button>
   <a href="#proof" data-sec="proof"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12v9H9l-4 3v-3H4z"/></svg><span>FAQ &amp; reviews</span></a>
   <a href="#wait" data-sec="wait"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="3"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4"/></svg><span>Seasonal problems</span></a>
+  <button type="button" onclick="replayIntro()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3C10 3 5 9 5 12.5a5 5 0 0010 0C15 9 10 3 10 3z"/></svg><span>Replay intro</span></button>
   <a class="go" href="tel:+18179995713"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3l1.5 4-2 1.3a9 9 0 004.2 4.2L13 10.5l4 1.5v3a2 2 0 01-2 2A13 13 0 013 5a2 2 0 012-2z"/></svg><span>Call (817) 999-5713</span></a>
 </nav>
 <button class="sidetab" id="sidetab" type="button" aria-label="Open section menu" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h12M4 10h12M4 14h12"/></svg></button>
@@ -549,10 +550,19 @@ function mist(ctx, x, y, n, spread, dir) {
 /* ---------- 0. rain intro: rain, camera pushes in on the Revive droplet, then dives through it ---------- */
 (() => {
   const box = $('intro'), c = $('introC'), ctx = c.getContext('2d');
-  const end = () => { if (!box.isConnected) return; box.remove(); document.body.classList.remove('intro-on'); };
-  if (reduce) { end(); return; }
-  scrollTo(0, 0);
+  let running = false, el = 0, lastT = null, seenFor = 0, inView = true;
+  const end = () => { running = false; box.style.display = 'none'; document.body.classList.remove('intro-on'); };
   $('skipIntro').onclick = end;
+  // only run the clock while the page is actually on screen, so it never finishes unseen
+  new IntersectionObserver((es) => es.forEach((e) => inView = e.isIntersecting), { threshold: .3 }).observe(box);
+  const start = () => {
+    el = 0; lastT = null; seenFor = 0; running = true;
+    box.style.transition = ''; box.style.opacity = 1; box.style.display = '';
+    document.body.classList.add('intro-on'); scrollTo(0, 0);
+    requestAnimationFrame(frame);
+  };
+  window.replayIntro = start;
+  if (reduce) { end(); }
   const DROP = new Path2D('M40 4C40 4 14 36 14 55a26 26 0 0 0 52 0C66 36 40 4 40 4Z');
   const WAVE = new Path2D('M17 58c8-6 15-6 23 0s15 6 23 0v2a26 26 0 0 1-46 0z');
   const SHINE = new Path2D('M28 48c0-9 6-19 9-24');
@@ -564,13 +574,15 @@ function mist(ctx, x, y, n, spread, dir) {
   const spawn = (z, anywhere) => ({ z, x: Math.random() * 1.3 - .15, y: anywhere ? Math.random() : -Math.random() * .3, v: .9 + z * 1.6 + Math.random() * .4 });
   for (let i = 0; i < 260; i++) drops.push(spawn(Math.random() ** 1.6, true));
   const splashes = [];
-  const T0 = performance.now(), DUR = 3400;
+  const DUR = 3400;
   const ez = (t) => 1 - (1 - t) ** 3, ei = (t) => t * t * t;
   const cl = (v) => Math.max(0, Math.min(1, v));
-  let lastT = T0;
   function frame(now) {
-    if (!box.isConnected) return;
-    const t = (now - T0) / DUR, dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
+    if (!running) return;
+    if (lastT === null) lastT = now;
+    const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
+    if (document.visibilityState === 'visible' && inView) { seenFor += dt; if (seenFor > .35) el += dt * 1000; }
+    const t = el / DUR;
     const m = Math.min(W, H);
     // camera: droplet scale (logo units → px)
     const approach = ez(cl((t - .08) / .45));          // push in
@@ -626,11 +638,10 @@ function mist(ctx, x, y, n, spread, dir) {
     }
     // final flash of spray as we break through the water's surface
     if (dive > .6) { ctx.fillStyle = `rgba(235,246,255,${(1 - (dive - .6) / .4) * .25})`; ctx.fillRect(0, 0, W, H); }
-    if (t >= 1) { box.style.transition = 'opacity .25s'; box.style.opacity = 0; setTimeout(end, 260); return; }
+    if (t >= 1) { running = false; box.style.transition = 'opacity .25s'; box.style.opacity = 0; setTimeout(end, 260); return; }
     requestAnimationFrame(frame);
   }
-  (document.fonts ? document.fonts.load('800 40px Archivo').catch(() => {}) : Promise.resolve()).then(() => requestAnimationFrame(frame));
-  window.replayIntro = () => location.reload();
+  if (!reduce) (document.fonts ? document.fonts.load('800 40px Archivo').catch(() => {}) : Promise.resolve()).then(start);
 })();
 
 /* ---------- 1. scroll wash ---------- */
