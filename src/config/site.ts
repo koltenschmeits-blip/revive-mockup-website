@@ -14,7 +14,7 @@ export const business = {
 };
 
 /** One flat rate for every surface. */
-export const pricePerSqFt = 0.8;
+export const pricePerSqFt = 0.3;
 
 export type Surface = {
   id: 'driveway' | 'house' | 'fence';
@@ -83,7 +83,7 @@ export const reviews = [
 
 // Shown in the trust strip under the hero. Only list things that are true.
 export const trust = [
-  { title: 'Upfront pricing', text: '$0.80 per sq ft. You see the price before we show up.' },
+  { title: 'Upfront pricing', text: '$0.30 per sq ft. You see the price before we show up.' },
   { title: 'Owner on every job', text: 'Kolten runs every wash himself. No random crews.' },
   { title: 'Free estimates', text: 'Size it online or text a photo. No pressure.' },
   { title: 'Safe on siding', text: 'Soft wash for homes, high pressure only on concrete.' },
