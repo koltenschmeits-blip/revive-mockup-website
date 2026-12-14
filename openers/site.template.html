@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revive Pressure Washing</title>
+<meta name="claude:search" content="Revive Pressure Washing mockup: scroll-to-wash opening scene, a 4-step job timeline with scrubbable mini timelapses, an instant quote builder with a full quote request form, a tucked-away availability calendar, and a seasonal cost-of-waiting dial for DFW homes.">
+<style>
+@font-face{font-family:Archivo;src:url({{archivo.woff2}}) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--navy:#0e2a47;--deep:#081a2e;--sky:#7cc4f0;--blue:#2f7fc1;--ice:#eef6fc;--line:#d9e5ef;--muted:#5b6f83;--ink:#0e2a47}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{background:#fff;scroll-behavior:smooth}
+body{background:#fff;color:var(--ink);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.d{font-family:Archivo,ui-sans-serif,sans-serif;font-weight:800;font-stretch:112%;letter-spacing:-.01em;line-height:1.04}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.eyebrow{font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.h2{font-size:clamp(30px,5vw,46px);margin-top:8px}
+.lead{color:var(--muted);margin-top:12px;max-width:40em;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:15px 22px;font-weight:800;text-decoration:none;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn-p{background:var(--blue);color:#fff}
+.btn-p:hover{background:#2670ad}
+.btn-o{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn-w{background:#fff;color:var(--navy)}
+section.pad{padding:84px 0}
+@media(max-width:640px){section.pad{padding:64px 0}}
+
+/* ---------- hero: scroll wash ---------- */
+.sec{position:relative;background:var(--deep);color:#fff}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
+.layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nav{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 20px;z-index:5;background:linear-gradient(#081a2e99,#0000)}
+.nav img{height:34px;width:auto}
+.nav .r{display:flex;align-items:center;gap:6px}
+.nav .lnk{background:none;border:0;color:#dbe9f5;font-weight:700;font-size:14px;padding:8px 10px;border-radius:8px;text-decoration:none}
+.nav .lnk:hover{color:#fff;background:#ffffff1a}
+.nav .cta{background:#fff;color:var(--navy);text-decoration:none;font-weight:800;font-size:14px;padding:9px 14px;border-radius:9px}
+@media(max-width:520px){.nav .call{display:none}.nav img{height:30px}}
+.cap{position:absolute;left:0;right:0;top:0;z-index:4;padding:72px 20px 0;background:linear-gradient(#081a2ecc,#081a2e66 60%,#081a2e00)}
+.cap .w{max-width:1100px;margin:0 auto;position:relative;min-height:240px}
+.line{text-shadow:0 2px 18px #081a2e99;position:absolute;left:0;right:0;top:0;font-size:clamp(34px,7.4vw,72px);opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s;pointer-events:none}
+.line.on{opacity:1;transform:none;pointer-events:auto}
+.line small{display:block;font:600 17px/1.4 ui-sans-serif,system-ui,sans-serif;color:#cfe0ee;margin-top:10px;letter-spacing:0}
+.line .btn{margin-top:16px;font-size:16px;text-shadow:none}
+.bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff22;z-index:6}
+.bar i{display:block;height:100%;width:0;background:var(--sky)}
+.wand{position:absolute;top:0;bottom:0;width:0;z-index:3;pointer-events:none}
+.wand:before{content:"";position:absolute;inset:0 -2px;background:#fff;box-shadow:0 0 28px 10px #7cc4f0aa}
+.wand:after{content:"";position:absolute;top:0;bottom:0;right:0;width:90px;background:linear-gradient(90deg,#0000,#ffffff55)}
+canvas.layer{display:block}
+.skip{position:absolute;right:20px;bottom:22px;z-index:6;background:#081a2ecc;color:#fff;border:1px solid #ffffff44;border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px;text-decoration:none}
+
+/* ---------- availability drawer (subtle calendar) ---------- */
+.drawer{position:fixed;inset:0;z-index:50;display:none}
+.drawer.open{display:block}
+.drawer .scrim{position:absolute;inset:0;background:#081a2e88;opacity:0;transition:opacity .25s}
+.drawer.open .scrim{opacity:1}
+.sheet{position:absolute;right:0;top:0;bottom:0;width:min(420px,100%);background:#fff;color:var(--ink);padding:22px 20px 28px;overflow:auto;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:-20px 0 60px #081a2e33}
+.drawer.open .sheet{transform:none}
+.sheet .top{display:flex;justify-content:space-between;align-items:center}
+.x{border:0;background:var(--ice);width:36px;height:36px;border-radius:10px;font-size:20px;line-height:1}
+.mon{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.mon button{border:1px solid var(--line);background:#fff;border-radius:9px;width:36px;height:36px}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;text-align:center}
+.grid7 .h{font-size:12px;font-weight:700;color:var(--muted);padding:4px 0}
+.day{aspect-ratio:1;border-radius:10px;border:1px solid transparent;background:none;font-weight:700;font-size:14px;position:relative}
+.day.open{background:var(--ice);color:var(--navy)}
+.day.open:hover{border-color:var(--blue)}
+.day.few:after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:9px;background:#e4a23a}
+.day.full,.day.closed,.day.past{color:#b5c3cf;cursor:default}
+.day.full{text-decoration:line-through}
+.day.sel{background:var(--blue);color:#fff;border-color:var(--blue)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.slots{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 13px;font-weight:700;font-size:14px;color:var(--navy)}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip:disabled{opacity:.4;cursor:default}
+
+/* ---------- 4-step timeline ---------- */
+#how{background:#fff}
+.steps{display:grid;gap:18px;margin-top:40px;grid-template-columns:repeat(4,1fr);counter-reset:s}
+@media(max-width:1020px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.steps{grid-template-columns:1fr}}
+.rail{position:relative;height:2px;background:var(--line);margin-top:34px;display:none}
+@media(min-width:1021px){.rail{display:block}}
+.rail i{position:absolute;left:0;top:0;height:100%;width:0;background:var(--blue);transition:width .6s}
+.step{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 10px 30px #0e2a470d;display:flex;flex-direction:column}
+.step .vid{position:relative;aspect-ratio:4/3;background:#dfe9f1;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.step canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.step .num{position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;z-index:2}
+.step .dur{position:absolute;right:12px;top:12px;background:#ffffffe6;color:var(--navy);font-size:12.5px;font-weight:800;padding:5px 9px;border-radius:999px;z-index:2}
+.step .hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#081a2ecc;color:#fff;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;white-space:nowrap;z-index:2;transition:opacity .3s;pointer-events:none}
+.step.used .hint{opacity:0}
+.scrub{display:flex;align-items:center;gap:10px;padding:10px 14px 0}
+.play{flex:none;width:32px;height:32px;border-radius:9px;border:0;background:var(--ice);color:var(--navy);display:grid;place-items:center}
+.play svg{width:14px;height:14px}
+.track{flex:1;height:6px;border-radius:9px;background:var(--ice);position:relative;overflow:visible}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--blue);width:0}
+.track b{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;border:3px solid var(--blue);left:0}
+.clock{flex:none;font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;color:var(--muted);width:44px;text-align:right}
+.step .txt{padding:14px 16px 18px}
+.step h3{font-size:20px}
+.step p{color:var(--muted);font-size:15px;margin-top:6px}
+
+/* ---------- quote ---------- */
+#quote{background:var(--ice)}
+.qgrid{display:grid;grid-template-columns:1.1fr 1fr;margin-top:36px;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 20px 50px #0e2a4714}
+@media(max-width:900px){.qgrid{grid-template-columns:1fr}}
+.qstage{background:var(--ice);display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.qstage .sv{position:relative;aspect-ratio:4/3}
+.qstage svg{position:absolute;inset:0;width:100%;height:100%}
+.qstage .badge{position:absolute;left:14px;top:14px;background:#fff;color:var(--navy);font-weight:800;font-size:12.5px;padding:6px 11px;border-radius:999px;box-shadow:0 2px 8px #0e2a4722}
+.qprice{display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;padding:16px 20px}
+.qprice p{color:#ffffffb3;font-size:14px}
+.qprice b{color:#fff}
+.qprice .big{font-size:34px;color:var(--sky)}
+.qctl{padding:24px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--ice);border-radius:12px;padding:4px}
+.tabs button{border:0;background:none;border-radius:9px;padding:11px 6px;font-weight:800;color:#0e2a47aa}
+.tabs button[aria-selected=true]{background:#fff;color:var(--navy);box-shadow:0 1px 6px #0e2a4722}
+.qctl h3{font-size:21px;margin-top:20px}
+.qctl .blurb{color:var(--muted);margin-top:6px;font-size:15px}
+.lbl{font-weight:800;font-size:14px;margin-top:20px}
+.lbl span{font-weight:500;color:var(--muted)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.presets .chip{padding:10px 12px}
+.presets .chip small{display:block;font-weight:600;color:var(--muted);font-size:12px}
+.presets .chip[aria-pressed=true] small{color:#ffffffbb}
+.rng{display:block;margin-top:14px}
+.rng .t{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.rng output{font-weight:800;color:var(--navy)}
+.rng input{width:100%;margin-top:6px;accent-color:var(--blue)}
+.add{width:100%;margin-top:22px}
+.add.on{background:#fff;color:var(--navy);border:1.5px solid var(--blue)}
+
+.form{display:grid;grid-template-columns:1fr 1.25fr;gap:0;margin-top:18px;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 20px 50px #0e2a4714}
+@media(max-width:900px){.form{grid-template-columns:1fr}}
+.cartbox{padding:24px;background:#fbfdff;border-right:1px solid var(--line)}
+.cart{list-style:none;padding:0;margin:14px 0 0;border-top:1px solid var(--line)}
+.cart li{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cart li span small{display:block;color:var(--muted)}
+.cart li.empty{color:var(--muted)}
+.cart .rm{border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;padding:0;margin-left:8px}
+.tot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px}
+.tot .d{font-size:40px}
+.fine{font-size:13px;color:var(--muted);margin-top:8px}
+.why{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.why li{display:flex;gap:10px;font-size:14.5px}
+.why svg{flex:none;width:20px;height:20px;color:var(--blue);margin-top:1px}
+.fields{padding:24px}
+.fields .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.fields .row{grid-template-columns:1fr}}
+.f{display:block;margin-top:10px}
+.f span{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.f input,.f select,.f textarea{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:12px 13px;background:#fff;outline:none;font-size:16px}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2f7fc126}
+.f textarea{min-height:84px;resize:vertical}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.when{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px dashed var(--line);border-radius:11px;padding:11px 13px;margin-top:10px;font-size:14.5px}
+.when b{color:var(--navy)}
+.when button{border:0;background:none;color:var(--blue);font-weight:800;padding:0;white-space:nowrap}
+.err{color:#b42318;font-size:14px;margin-top:10px;display:none}
+.submit{width:100%;margin-top:18px;font-size:17px}
+.alt{text-align:center;font-size:14px;color:var(--muted);margin-top:12px}
+.alt a{font-weight:800;color:var(--navy)}
+.done{padding:56px 24px;text-align:center;grid-column:1/-1}
+.done svg{width:56px;height:56px;color:var(--blue)}
+
+/* ---------- proof ---------- */
+#proof{background:#fff}
+.pgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;margin-top:36px;align-items:start}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr}}
+.reviews{display:grid;gap:12px}
+.rev{border:1px solid var(--line);border-radius:16px;padding:18px}
+.rev .stars{color:#e4a23a;letter-spacing:2px}
+.rev p{margin-top:6px}
+.rev small{display:block;color:var(--muted);margin-top:8px;font-weight:700}
+.area{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.area span{background:var(--ice);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+details summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"+";color:var(--blue);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--muted);margin-top:8px;font-size:15px}
+.flag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#fff4dc;color:#8a5a00;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px}
+
+/* ---------- cost of waiting: season dial ---------- */
+#wait{background:var(--navy);color:#fff;overflow:hidden}
+#wait .eyebrow{color:var(--sky)}
+#wait .lead{color:#b9cadb}
+.wgrid{display:grid;grid-template-columns:420px 1fr;gap:48px;align-items:center;margin-top:40px}
+@media(max-width:900px){.wgrid{grid-template-columns:1fr;gap:28px}}
+.dialbox{position:relative;width:min(380px,86vw);aspect-ratio:1;margin:0 auto}
+.dial{position:absolute;inset:0;touch-action:none;cursor:grab;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.dial.drag{transition:none;cursor:grabbing}
+.dial svg{width:100%;height:100%;overflow:visible}
+.seg-t{font:800 15px Archivo,sans-serif;letter-spacing:.08em;fill:#fff;text-anchor:middle}
+.pointer{position:absolute;left:50%;top:-6px;margin-left:-11px;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:18px solid #fff;z-index:2;filter:drop-shadow(0 2px 4px #0006)}
+.hub{position:absolute;inset:27%;border-radius:50%;background:var(--deep);display:grid;place-content:center;text-align:center;box-shadow:0 0 0 6px #ffffff14,inset 0 2px 20px #0008;pointer-events:none}
+.hub b{font-size:clamp(24px,6vw,30px)}
+.hub span{color:var(--sky);font-weight:700;font-size:13px}
+.hub small{color:#8fa9c0;font-size:11.5px;margin-top:6px}
+.spinhint{text-align:center;color:#8fa9c0;font-size:13.5px;margin-top:16px}
+.probs{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.prob{display:grid;grid-template-columns:40px 1fr;gap:14px;background:#ffffff0d;border:1px solid #ffffff1a;border-radius:16px;padding:16px;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.prob.in{opacity:1;transform:none}
+.prob .rk{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;background:#fff;color:var(--navy)}
+.prob:nth-child(1) .rk{background:var(--sky)}
+.prob h3{font-size:18px}
+.prob .wh{color:#9fb6cb;font-size:13.5px;font-weight:700}
+.prob p{color:#d7e4ef;font-size:15px;margin-top:6px}
+.prob p b{color:#fff}
+.best{margin-top:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:1px solid #ffffff22;padding-top:18px}
+.best p{color:#cfe0ee;font-size:15px;max-width:30em}
+.best p b{color:#fff}
+.src{color:#6f8aa3;font-size:12px;margin-top:22px}
+
+footer{background:var(--deep);color:#9fb6cb;padding:44px 0 110px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+footer img{height:38px}
+footer a{color:#fff;font-weight:700;text-decoration:none}
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;gap:8px;transform:translateY(130%);transition:transform .3s}
+.mbar.show{transform:none}
+.mbar a{flex:1;box-shadow:0 8px 24px #081a2e55}
+@media(max-width:700px){.mbar{display:flex}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- 1. Scroll wash opener -->
+<section class="sec" id="o1" style="height:300svh">
+  <div class="stage">
+    <div id="o1z" class="layer" style="transform-origin:50% 75%">
+      <img class="layer" src="{{house2-clean.jpg}}" alt="Clean brick family home with bright driveway and fresh flowers">
+      <img id="o1d" class="layer" src="{{house2-dirty.jpg}}" alt="">
+      <div id="o1w" class="wand" style="left:0"></div>
+      <canvas id="o1c" class="layer"></canvas>
+    </div>
+    <div class="nav">
+      <img src="{{logo-white.svg}}" alt="Revive Pressure Washing">
+      <div class="r">
+        <button class="lnk" type="button" data-cal>Open dates</button>
+        <a class="lnk call" href="tel:+18179995713">(817) 999-5713</a>
+        <a class="cta" href="#quote">Get quote</a>
+      </div>
+    </div>
+    <div class="cap"><div class="w">
+      <p class="line d" data-a="0" data-b=".3">Years of Texas dust.<small>Scroll to wash it.</small></p>
+      <p class="line d" data-a=".3" data-b=".72">One visit.<small>Soft wash on the house, surface cleaner on the concrete.</small></p>
+      <p class="line d" data-a=".72" data-b="1.01">Revived.<small>$0.80 per sq ft. See your price in seconds.</small><a class="btn btn-w" href="#quote">Get my free quote</a></p>
+    </div></div>
+    <a class="skip" href="#quote">Skip to quote ↓</a>
+    <div class="bar"><i></i></div>
+  </div>
+</section>
+
+<!-- 2. Four-step job timeline -->
+<section id="how" class="pad">
+  <div class="wrap">
+    <p class="eyebrow">How a wash works</p>
+    <h2 class="h2 d">Four steps. About two hours.</h2>
+    <p class="lead">Drag across any picture to watch that step happen. Most homes are done in one morning, start to finish.</p>
+    <div class="rail"><i id="railFill"></i></div>
+    <div class="steps" id="steps">
+      <article class="step" data-step="0" data-min="10">
+        <div class="vid"><span class="num">1</span><span class="dur">~10 min</span><canvas></canvas><span class="hint">↔ Drag to play</span></div>
+        <div class="scrub"><button class="play" type="button" aria-label="Play step 1"><svg viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg></button><div class="track"><i></i><b></b></div><span class="clock">0:00</span></div>
+        <div class="txt"><h3 class="d">Walkaround &amp; prep</h3><p>We walk the property with you, cover plants and outlets, close windows, and move anything fragile.</p></div>
+      </article>
+      <article class="step" data-step="1" data-min="15">
+        <div class="vid"><span class="num">2</span><span class="dur">~15 min</span><canvas></canvas><span class="hint">↔ Drag to play</span></div>
+        <div class="scrub"><button class="play" type="button" aria-label="Play step 2"><svg viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg></button><div class="track"><i></i><b></b></div><span class="clock">0:00</span></div>
+        <div class="txt"><h3 class="d">Soft-wash pre-treat</h3><p>A low-pressure cleaning solution goes on from the bottom up and sits for a few minutes to kill algae and mildew at the root.</p></div>
+      </article>
+      <article class="step" data-step="2" data-min="60">
+        <div class="vid"><span class="num">3</span><span class="dur">~60 min</span><canvas></canvas><span class="hint">↔ Drag to play</span></div>
+        <div class="scrub"><button class="play" type="button" aria-label="Play step 3"><svg viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg></button><div class="track"><i></i><b></b></div><span class="clock">0:00</span></div>
+        <div class="txt"><h3 class="d">Surface clean</h3><p>Concrete gets a spinning surface cleaner in even, overlapping passes, so there are no stripes or wand marks.</p></div>
+      </article>
+      <article class="step" data-step="3" data-min="15">
+        <div class="vid"><span class="num">4</span><span class="dur">~15 min</span><canvas></canvas><span class="hint">↔ Drag to play</span></div>
+        <div class="scrub"><button class="play" type="button" aria-label="Play step 4"><svg viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg></button><div class="track"><i></i><b></b></div><span class="clock">0:00</span></div>
+        <div class="txt"><h3 class="d">Rinse &amp; walkthrough</h3><p>Everything is rinsed top to bottom, plants get a fresh-water rinse, and you get before-and-after photos by text.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Instant quote + request form -->
+<section id="quote" class="pad">
+  <div class="wrap">
+    <p class="eyebrow">Free instant quote</p>
+    <h2 class="h2 d">Pick it. Size it. See your price.</h2>
+    <p class="lead">One flat rate: <b>$0.80 per sq ft</b> on every surface. Tap a size or fine-tune the measurements, then send it over and we'll confirm.</p>
+
+    <div class="qgrid">
+      <div class="qstage">
+        <div class="sv">
+          <svg id="stageSvg" viewBox="0 0 400 300" role="img" aria-label="Drawing of the surface you're pricing">
+            <defs><pattern id="dirt" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#8f8a78"/><circle cx="2" cy="3" r="1.4" fill="#6f6a57"/><circle cx="6" cy="6" r="1" fill="#5d6a4d"/></pattern></defs>
+            <g data-scene="driveway">
+              <rect width="400" height="300" fill="#9cc489"/>
+              <rect x="40" y="0" width="320" height="46" fill="#c9a089"/>
+              <rect x="150" y="8" width="100" height="38" fill="#fff" stroke="#93a3b0"/>
+              <rect id="dwSlab" x="140" y="46" width="120" height="200"/>
+              <g id="dwJoints" stroke="rgba(0,0,0,.25)" stroke-width="1.5"></g>
+              <g id="dwCars"></g>
+            </g>
+            <g data-scene="house" style="display:none">
+              <rect width="400" height="300" fill="#d6ecfa"/>
+              <rect y="262" width="400" height="38" fill="#9cc489"/>
+              <polygon id="hsRoof" points="0,0" fill="#3b4a58"/>
+              <rect id="hsWall" x="80" y="140" width="240" height="122"/>
+              <g id="hsWin" fill="#fff" stroke="#3b4a58" stroke-width="2"></g>
+              <rect id="hsDoor" width="26" height="46" fill="#2a3540"/>
+            </g>
+            <g data-scene="fence" style="display:none">
+              <rect width="400" height="300" fill="#d6ecfa"/>
+              <rect y="250" width="400" height="50" fill="#9cc489"/>
+              <g id="fcPick"></g>
+              <g id="fcMan" fill="#0e2a47" opacity=".75"><circle cx="0" cy="-58" r="7"/><rect x="-7" y="-50" width="14" height="30" rx="5"/><rect x="-6" y="-22" width="5" height="22" rx="2"/><rect x="1" y="-22" width="5" height="22" rx="2"/></g>
+            </g>
+          </svg>
+          <span class="badge" id="stState">Before</span>
+        </div>
+        <div class="qprice" aria-live="polite"><p><b id="sqft">0</b> sq ft × $0.80</p><p class="big d">$<span id="price">0</span></p></div>
+      </div>
+      <div class="qctl">
+        <div class="tabs" role="tablist" aria-label="Surface">
+          <button role="tab" data-tab="driveway" aria-selected="true">Driveway</button>
+          <button role="tab" data-tab="house" aria-selected="false">House</button>
+          <button role="tab" data-tab="fence" aria-selected="false">Fence</button>
+        </div>
+        <h3 class="d" id="sName">Driveway wash</h3>
+        <p class="blurb" id="sBlurb"></p>
+        <p class="lbl" id="presetLbl">How many cars does it fit?</p>
+        <div class="presets" id="presets"></div>
+        <p class="lbl">Or measure it <span id="sNote"></span></p>
+        <label class="rng"><span class="t"><span id="lblA">Length</span><span><output id="outA">40</output> ft</span></span><input id="inA" type="range"></label>
+        <label class="rng"><span class="t"><span id="lblB">Width</span><span><output id="outB">18</output> ft</span></span><input id="inB" type="range"></label>
+        <button class="btn btn-p add" id="add" type="button">Add to my quote</button>
+      </div>
+    </div>
+
+    <form class="form" id="req" novalidate>
+      <div class="cartbox">
+        <p class="d" style="font-size:20px">Your quote</p>
+        <ul class="cart" id="cart"></ul>
+        <div class="tot"><span style="color:var(--muted)">Estimated total</span><span class="d">$<span id="total">0</span></span></div>
+        <p class="fine">Estimate only. We confirm the final price from your address or a free on-site look before any work starts. No deposit.</p>
+        <ul class="why">
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 10.5l4 4 8-9"/></svg><span><b>Owner on every job.</b> Kolten does the wash himself.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 10.5l4 4 8-9"/></svg><span><b>Soft wash on homes.</b> High pressure only on concrete.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 10.5l4 4 8-9"/></svg><span><b>Reply within one business day</b> by text.</span></li>
+        </ul>
+      </div>
+      <div class="fields">
+        <p class="d" style="font-size:20px">Where should we send it?</p>
+        <div class="row">
+          <label class="f"><span>Name</span><input name="name" autocomplete="name" placeholder="First and last" required></label>
+          <label class="f"><span>Mobile phone</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(817) 555-0123" required></label>
+        </div>
+        <label class="f"><span>Email <i style="font-weight:500;color:var(--muted);font-style:normal">(optional)</i></span><input name="email" type="email" autocomplete="email" placeholder="you@email.com"></label>
+        <label class="f"><span>Street address</span><input name="address" autocomplete="street-address" placeholder="123 Oak Hollow Dr" required></label>
+        <div class="row">
+          <label class="f"><span>City</span><input name="city" autocomplete="address-level2" placeholder="Keller"></label>
+          <label class="f"><span>ZIP</span><input name="zip" inputmode="numeric" autocomplete="postal-code" placeholder="76248" maxlength="5" required></label>
+        </div>
+        <div class="f"><span>How do you want your quote?</span>
+          <div class="seg" data-group="visit">
+            <button type="button" class="chip" aria-pressed="true" data-v="Text me the price">Text me the price</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="Come take a look (free)">Come take a look (free)</button>
+          </div>
+        </div>
+        <div class="f"><span>Best time to reach you</span>
+          <div class="seg" data-group="time">
+            <button type="button" class="chip" aria-pressed="false" data-v="Morning">Morning</button>
+            <button type="button" class="chip" aria-pressed="true" data-v="Afternoon">Afternoon</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="Evening">Evening</button>
+          </div>
+        </div>
+        <div class="when"><span>Preferred date: <b id="whenTxt">Flexible</b></span><button type="button" data-cal>See open dates</button></div>
+        <label class="f"><span>Anything we should know? <i style="font-weight:500;color:var(--muted);font-style:normal">(optional)</i></span><textarea name="notes" placeholder="Gate code, pets, oil stains, HOA deadline…"></textarea></label>
+        <label class="f"><span>Add a photo <i style="font-weight:500;color:var(--muted);font-style:normal">(optional, speeds things up)</i></span><input name="photo" type="file" accept="image/*"></label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn btn-p submit" type="submit">Send my free quote request</button>
+        <p class="alt">Rather talk? <a href="tel:+18179995713">Call</a> or <a href="sms:+18179995713">text</a> (817) 999-5713</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- 4. Proof: reviews, area, FAQ -->
+<section id="proof" class="pad">
+  <div class="wrap">
+    <div class="pgrid">
+      <div>
+        <p class="eyebrow">Neighbors &amp; questions</p>
+        <h2 class="h2 d">Straight answers.</h2>
+        <div style="margin-top:22px">
+          <details open><summary>Will it damage my brick, siding or plants?</summary><p>No. Homes get a low-pressure soft wash, the same pressure as a garden hose, and the cleaning solution does the work. Plants are wet down before and rinsed after. High pressure is only used on concrete.</p></details>
+          <details><summary>Do I need to be home?</summary><p>Only for the quick walkaround if you'd like. We need an outdoor water spigot and an unlocked gate. You'll get photos when it's done.</p></details>
+          <details><summary>How is the price figured?</summary><p>$0.80 per square foot of surface. Driveways and fences are length × width (fences one side). Houses are measured by wall area. You'll see the number before we start.</p></details>
+          <details><summary>Will oil and rust stains come out?</summary><p>Most dirt, algae and tire marks come out in one wash. Old oil and rust stains often lighten a lot but may not disappear completely. We'll tell you honestly at the walkaround.</p></details>
+          <details><summary>How often should I wash?</summary><p>Most DFW homes: house once a year, driveway every 1–2 years, fence every 2–3 years. Shaded, north-facing spots grow algae faster.</p></details>
+          <details><summary>What if it rains?</summary><p>Light rain is fine. Storms or freezing temps, we'll text you and move to the next open day.</p></details>
+        </div>
+      </div>
+      <div>
+        <div class="reviews">
+          <div class="rev"><span class="stars">★★★★★</span><p>Our driveway had black mildew stripes for years. It honestly looks like new concrete now.</p><small>Jessica M. · Keller <span class="flag">Sample</span></small></div>
+          <div class="rev"><span class="stars">★★★★★</span><p>Got the price online, picked a day, and he showed up on time. The before and after photos were a nice touch.</p><small>David R. · Southlake <span class="flag">Sample</span></small></div>
+          <div class="rev"><span class="stars">★★★★★</span><p>The fence went from gray to its real wood color. Fair price and no upsell at the door.</p><small>Priya S. · Fort Worth <span class="flag">Sample</span></small></div>
+        </div>
+        <p class="lbl" style="margin-top:28px">Serving Dallas–Fort Worth <span class="flag">Confirm cities</span></p>
+        <div class="area"><span>Fort Worth</span><span>Keller</span><span>Southlake</span><span>Grapevine</span><span>Colleyville</span><span>North Richland Hills</span><span>Arlington</span><span>Mansfield</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Cost of waiting: season dial -->
+<section id="wait" class="pad">
+  <div class="wrap">
+    <p class="eyebrow">The cost of waiting</p>
+    <h2 class="h2 d">Every DFW season brings its own grime.</h2>
+    <p class="lead">Spin the wheel to a season. Here's what's building up on your home right now, most urgent first, and what waiting does to it.</p>
+    <div class="wgrid">
+      <div>
+        <div class="dialbox">
+          <span class="pointer"></span>
+          <div class="dial" id="dial">
+            <svg viewBox="-200 -200 400 400" id="dialSvg"></svg>
+          </div>
+          <div class="hub"><b class="d" id="hubName">Winter</b><span id="hubMon">Dec – Feb</span><small id="hubNow"></small></div>
+        </div>
+        <p class="spinhint">Drag to spin, or tap a season</p>
+      </div>
+      <div>
+        <ol class="probs" id="probs"></ol>
+        <div class="best"><p id="bestTxt"></p><a class="btn btn-w" href="#quote">Get my quote</a></div>
+        <p class="src">Pollen and freeze timing are typical North Texas averages; your yard may differ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><img src="{{logo-white.svg}}" alt="Revive Pressure Washing"><p style="margin-top:12px">Driveway, house and fence washing across Dallas–Fort Worth.</p></div>
+    <div><p>Kolten Schmeits, owner</p><p><a href="tel:+18179995713">(817) 999-5713</a></p><p><a href="mailto:koltenschmeits@gmail.com">koltenschmeits@gmail.com</a></p><p style="margin-top:6px">Mon–Sat, 8am–6pm <span class="flag">Confirm</span></p></div>
+  </div>
+  <div class="wrap" style="margin-top:28px;display:block"><p style="color:#6f8aa3">© 2026 Revive Pressure Washing · Mockup preview</p></div>
+</footer>
+
+<div class="mbar" id="mbar"><a class="btn btn-o" href="tel:+18179995713">Call</a><a class="btn btn-p" href="#quote">Get quote</a></div>
+
+<!-- availability drawer -->
+<div class="drawer" id="cal" aria-hidden="true">
+  <div class="scrim" data-close></div>
+  <div class="sheet" role="dialog" aria-label="Open dates">
+    <div class="top"><p class="d" style="font-size:22px">Open dates</p><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <p class="fine" style="margin-top:4px">Pick a day that works. It's a request, not a booking. We'll text to confirm.</p>
+    <div class="mon"><button type="button" id="calPrev" aria-label="Previous month">‹</button><b id="calTitle"></b><button type="button" id="calNext" aria-label="Next month">›</button></div>
+    <div class="grid7" id="calGrid"></div>
+    <div class="legend"><span><i style="background:var(--ice)"></i>Open</span><span><i style="background:#e4a23a;border-radius:9px"></i>1 spot left</span><span><i style="background:#e6edf3"></i>Booked / closed</span></div>
+    <p class="lbl" id="slotLbl" style="display:none">Arrival window</p>
+    <div class="slots" id="slots"></div>
+    <button class="btn btn-p" id="calUse" type="button" style="width:100%;margin-top:20px" disabled>Use this date</button>
+    <button class="btn btn-o" id="calFlex" type="button" style="width:100%;margin-top:8px">I'm flexible</button>
+  </div>
+</div>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = (t) => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => n.toLocaleString('en-US');
+const img = (src) => { const i = new Image(); i.src = src; return i; };
+function fit(c) {
+  const d = Math.min(2, devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight;
+  if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); }
+  return d;
+}
+function cover(ctx, im, W, H) {
+  if (!im.complete || !im.naturalWidth) return;
+  const k = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
+  ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+}
+function mist(ctx, x, y, n, spread, dir) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, r = Math.random() * spread;
+    ctx.fillStyle = `rgba(230,245,255,${Math.random() * .35})`;
+    ctx.beginPath();
+    ctx.arc(x + Math.cos(a) * r + (dir || 0) * Math.random() * spread, y + Math.sin(a) * r, Math.random() * 2.2 + .4, 0, 7);
+    ctx.fill();
+  }
+}
+
+/* ---------- 1. scroll wash ---------- */
+const sec = $('o1');
+const o1 = { z: $('o1z'), d: $('o1d'), w: $('o1w'), c: $('o1c') };
+function drawHero() {
+  const r = sec.getBoundingClientRect();
+  if (r.bottom < -50 || r.top > innerHeight + 50) return;
+  const p = clamp(-r.top / (r.height - innerHeight));
+  sec.querySelector('.bar i').style.width = p * 100 + '%';
+  sec.querySelectorAll('.line').forEach((l) => l.classList.toggle('on', p >= +l.dataset.a && p < +l.dataset.b));
+  const x = clamp((p - .12) / .7) * 100;
+  o1.z.style.transform = `scale(${1 + .14 * ease(p)})`;
+  o1.d.style.clipPath = `inset(0 0 0 ${x}%)`;
+  o1.w.style.left = x + '%';
+  o1.w.style.opacity = x > 0 && x < 100 ? 1 : 0;
+  const c = o1.c, ctx = c.getContext('2d'), d = fit(c);
+  ctx.clearRect(0, 0, c.width, c.height);
+  if (x > 0 && x < 100 && !reduce) for (let k = 0; k < 14; k++) mist(ctx, c.width * x / 100, Math.random() * c.height, 6, 40 * d, -1);
+}
+
+/* ---------- 2. step timelapses ---------- */
+const IM = {
+  s1: img('{{step1.jpg}}'), s2a: img('{{step2-before.jpg}}'), s2b: img('{{step2-after.jpg}}'),
+  s3a: img('{{step3-before.jpg}}'), s3b: img('{{step3-after.jpg}}'), s4: img('{{step4.jpg}}'),
+};
+function pill(ctx, x, y, text, d, on) {
+  ctx.font = `700 ${12.5 * d}px ui-sans-serif,system-ui,sans-serif`;
+  const w = ctx.measureText(text).width + 34 * d, h = 26 * d;
+  ctx.globalAlpha = on;
+  ctx.fillStyle = '#ffffffee'; ctx.beginPath(); ctx.roundRect(x, y, w, h, 13 * d); ctx.fill();
+  ctx.fillStyle = '#2f7fc1'; ctx.beginPath(); ctx.arc(x + 13 * d, y + h / 2, 6 * d, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.8 * d; ctx.beginPath();
+  ctx.moveTo(x + 10 * d, y + h / 2); ctx.lineTo(x + 12.5 * d, y + h / 2 + 2.5 * d); ctx.lineTo(x + 16.5 * d, y + h / 2 - 2.5 * d); ctx.stroke();
+  ctx.fillStyle = '#0e2a47'; ctx.fillText(text, x + 24 * d, y + h / 2 + 4.5 * d);
+  ctx.globalAlpha = 1;
+}
+// seeded randoms so frames don't flicker while scrubbing
+const R = (() => { let s = 7; return Array.from({ length: 400 }, () => (s = (s * 16807) % 2147483647) / 2147483647); })();
+const scenes = [
+  // 1. walkaround & prep: tarp goes over the flower bed, checklist ticks in
+  (ctx, W, H, t, d) => {
+    cover(ctx, IM.s1, W, H);
+    const tarp = clamp((t - .35) / .25);
+    if (tarp > 0) {
+      const x0 = W * .015, x1 = W * .55, y1 = H * .8, y0 = y1 - H * .16 * tarp;
+      ctx.fillStyle = 'rgba(60,120,190,.78)';
+      ctx.beginPath(); ctx.moveTo(x0, H * .8); ctx.quadraticCurveTo(W * .1, y0, W * .28, y0 + 4 * d); ctx.quadraticCurveTo(W * .45, y0 - 2 * d, x1, H * .8); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1.2 * d;
+      for (let i = 1; i < 6; i++) { ctx.beginPath(); ctx.moveTo(x0 + (x1 - x0) * i / 6, y1); ctx.lineTo(x0 + (x1 - x0) * i / 6 + 6 * d, y0 + 8 * d); ctx.stroke(); }
+    }
+    const items = ['Walk the property with you', 'Plants wet down & covered', 'Windows shut, outlets taped', 'Cars & décor moved'];
+    items.forEach((s, i) => pill(ctx, 12 * d, H - (items.length - i) * 32 * d - 10 * d, s, d, clamp((t - i * .22) / .12)));
+  },
+  // 2. soft-wash pre-treat: foam climbs bottom-up, then dwell lifts the algae
+  (ctx, W, H, t, d) => {
+    cover(ctx, IM.s2a, W, H);
+    const dwell = clamp((t - .55) / .45);
+    if (dwell > 0) { ctx.globalAlpha = dwell * .75; cover(ctx, IM.s2b, W, H); ctx.globalAlpha = 1; }
+    const lvl = H * (1 - clamp(t / .5));
+    const foam = clamp(1 - dwell * .8);
+    if (t > 0) {
+      const g = ctx.createLinearGradient(0, lvl, 0, H);
+      g.addColorStop(0, `rgba(235,246,255,${.0 * foam})`); g.addColorStop(.08, `rgba(235,246,255,${.42 * foam})`); g.addColorStop(1, `rgba(220,238,252,${.5 * foam})`);
+      ctx.fillStyle = g; ctx.fillRect(0, lvl, W, H - lvl);
+      for (let i = 0; i < 160; i++) {
+        const x = R[i] * W, y = lvl + R[i + 160] * (H - lvl);
+        ctx.fillStyle = `rgba(255,255,255,${(.25 + R[i + 80] * .4) * foam})`;
+        ctx.beginPath(); ctx.arc(x, y, (1 + R[i + 40] * 2.4) * d, 0, 7); ctx.fill();
+      }
+      if (t < .5) { // spray nozzle line at the foam edge
+        const nx = W * (.5 + .4 * Math.sin(t * 40));
+        ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 2 * d; ctx.beginPath(); ctx.moveTo(W * .5, H + 10); ctx.lineTo(nx, lvl); ctx.stroke();
+        mist(ctx, nx, lvl, 18, 16 * d, 0);
+      }
+    }
+    if (t > .5) {
+      const m = Math.round(clamp((t - .5) / .5) * 10);
+      ctx.font = `800 ${13 * d}px ui-sans-serif,system-ui,sans-serif`;
+      const s = `Dwell ${m}:00 / 10:00`, w = ctx.measureText(s).width + 20 * d;
+      ctx.fillStyle = '#081a2ecc'; ctx.beginPath(); ctx.roundRect(12 * d, H - 40 * d, w, 28 * d, 14 * d); ctx.fill();
+      ctx.fillStyle = '#7cc4f0'; ctx.fillText(s, 22 * d, H - 21 * d);
+    }
+  },
+  // 3. surface clean: spinning cleaner in overlapping rows
+  (() => {
+    const mk = document.createElement('canvas');
+    return (ctx, W, H, t, d) => {
+      cover(ctx, IM.s3a, W, H);
+      mk.width = W; mk.height = H;
+      const m = mk.getContext('2d');
+      const rows = 5, rad = H / rows * .62;
+      const pts = [];
+      for (let r = 0; r < rows; r++) {
+        const y = (r + .5) * H / rows, l = -rad, rr = W + rad;
+        pts.push(r % 2 ? [rr, y] : [l, y], r % 2 ? [l, y] : [rr, y]);
+      }
+      let len = 0; const seg = [];
+      for (let i = 1; i < pts.length; i++) { const L = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(L); len += L; }
+      let want = len * t, hx = pts[0][0], hy = pts[0][1];
+      cover(m, IM.s3b, W, H);
+      m.globalCompositeOperation = 'destination-in';
+      m.lineWidth = rad * 2; m.lineCap = 'round'; m.lineJoin = 'round'; m.strokeStyle = '#000';
+      m.beginPath(); m.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length && want > 0; i++) {
+        const k = Math.min(1, want / seg[i - 1]);
+        hx = pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * k; hy = pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * k;
+        m.lineTo(hx, hy); want -= seg[i - 1];
+      }
+      if (t > 0) m.stroke();
+      m.globalCompositeOperation = 'source-over';
+      ctx.drawImage(mk, 0, 0);
+      if (t > 0 && t < 1) {
+        ctx.save(); ctx.translate(hx, hy);
+        ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.beginPath(); ctx.arc(4 * d, 5 * d, rad * .62, 0, 7); ctx.fill();
+        ctx.fillStyle = '#2b3946'; ctx.beginPath(); ctx.arc(0, 0, rad * .62, 0, 7); ctx.fill();
+        ctx.strokeStyle = '#7cc4f0'; ctx.lineWidth = 3 * d; ctx.beginPath(); ctx.arc(0, 0, rad * .5, t * 90, t * 90 + 4.6); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, 4 * d, 0, 7); ctx.fill();
+        ctx.restore();
+        mist(ctx, hx, hy, 30, rad * .9, 0);
+      }
+    };
+  })(),
+  // 4. rinse & walkthrough: sheet of water top-down, then sparkle and photos sent
+  (ctx, W, H, t, d) => {
+    cover(ctx, IM.s4, W, H);
+    const y = H * clamp(t / .55) * 1.1;
+    if (t < .6) {
+      const g = ctx.createLinearGradient(0, y - 60 * d, 0, y);
+      g.addColorStop(0, 'rgba(200,230,255,0)'); g.addColorStop(1, 'rgba(210,236,255,.55)');
+      ctx.fillStyle = g; ctx.fillRect(0, y - 60 * d, W, 60 * d);
+      for (let k = 0; k < 10; k++) mist(ctx, R[k] * W + Math.random() * 40, y, 10, 18 * d, 0);
+    }
+    const sp = clamp((t - .55) / .2);
+    if (sp > 0) for (let i = 0; i < 12; i++) {
+      const x = R[i * 3] * W, yy = R[i * 3 + 1] * H * .9, s = (3 + R[i * 3 + 2] * 7) * d * sp * (.6 + .4 * Math.sin(t * 30 + i));
+      ctx.fillStyle = 'rgba(255,255,255,.95)';
+      ctx.beginPath(); ctx.moveTo(x, yy - s); ctx.lineTo(x + s * .25, yy - s * .25); ctx.lineTo(x + s, yy); ctx.lineTo(x + s * .25, yy + s * .25); ctx.lineTo(x, yy + s); ctx.lineTo(x - s * .25, yy + s * .25); ctx.lineTo(x - s, yy); ctx.lineTo(x - s * .25, yy - s * .25); ctx.fill();
+    }
+    pill(ctx, 12 * d, H - 74 * d, 'Final walkthrough with you', d, clamp((t - .7) / .1));
+    pill(ctx, 12 * d, H - 42 * d, 'Before & after photos texted', d, clamp((t - .82) / .1));
+  },
+];
+const steps = [...document.querySelectorAll('.step')];
+const st = steps.map((el, i) => ({ el, i, t: 0, play: false, c: el.querySelector('canvas'), dirty: true }));
+function drawStep(s) {
+  const c = s.c, d = fit(c), ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+  scenes[s.i](ctx, c.width, c.height, s.t, d);
+  s.el.querySelector('.track i').style.width = s.t * 100 + '%';
+  s.el.querySelector('.track b').style.left = s.t * 100 + '%';
+  const mins = +s.el.dataset.min * s.t;
+  s.el.querySelector('.clock').textContent = `${Math.floor(mins)}:${String(Math.floor((mins % 1) * 60)).padStart(2, '0')}`;
+  s.el.querySelector('.play').innerHTML = s.play ? '<svg viewBox="0 0 14 14"><rect x="3" y="2" width="3" height="10" fill="currentColor"/><rect x="8" y="2" width="3" height="10" fill="currentColor"/></svg>' : '<svg viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>';
+}
+function railUpdate() { $('railFill').style.width = (st.reduce((a, s) => a + s.t, 0) / 4) * 100 + '%'; }
+st.forEach((s) => {
+  const set = (x, el) => { const r = el.getBoundingClientRect(); s.t = clamp((x - r.left) / r.width); s.play = false; s.el.classList.add('used'); drawStep(s); railUpdate(); };
+  for (const el of [s.el.querySelector('.vid'), s.el.querySelector('.track')]) {
+    let down = false, sx = 0, sy = 0, lock = null;
+    el.addEventListener('pointerdown', (e) => { down = true; sx = e.clientX; sy = e.clientY; lock = e.pointerType === 'mouse' ? 'x' : null; if (lock) { el.setPointerCapture(e.pointerId); set(e.clientX, el); } });
+    el.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      if (!lock) { const dx = Math.abs(e.clientX - sx), dy = Math.abs(e.clientY - sy); if (dx + dy < 6) return; lock = dx > dy ? 'x' : 'y'; if (lock === 'x') el.setPointerCapture(e.pointerId); }
+      if (lock === 'x') set(e.clientX, el);
+    });
+    const up = (e) => { if (down && !lock && e.type === 'pointerup') set(e.clientX, el); down = false; };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  }
+  s.el.querySelector('.play').addEventListener('click', () => { if (s.t >= 1) s.t = 0; s.play = !s.play; s.el.classList.add('used'); drawStep(s); });
+});
+// autoplay each card once, the first time it scrolls into view
+const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const s = st[+e.target.dataset.step]; if (!s.el.classList.contains('used') && !reduce) { s.t = 0; s.play = true; } seen.unobserve(e.target); } }), { threshold: .6 });
+steps.forEach((el) => seen.observe(el));
+let last = performance.now();
+function tickSteps(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  st.forEach((s) => {
+    if (s.play) { s.t = Math.min(1, s.t + dt / 4.5); if (s.t >= 1) s.play = false; drawStep(s); railUpdate(); }
+    else if (s.i === 2 && s.t > 0 && s.t < 1 && s.dirty) { /* static */ }
+  });
+  requestAnimationFrame(tickSteps);
+}
+requestAnimationFrame(tickSteps);
+Object.values(IM).forEach((i) => i.addEventListener('load', () => st.forEach(drawStep)));
+addEventListener('resize', () => st.forEach(drawStep));
+st.forEach(drawStep);
+
+/* ---------- 3. quote builder ---------- */
+const RATE = 0.8;
+const SURF = {
+  driveway: { name: 'Driveway wash', blurb: 'Surface-cleaned concrete. Even, no stripes. Dirt, algae and tire marks lifted.', pl: 'How many cars does it fit?', note: 'Length × width of the concrete.',
+    a: { l: 'Length', min: 10, max: 120, v: 40 }, b: { l: 'Width', min: 8, max: 40, v: 18 },
+    pre: [{ l: '1 car', s: 'single', a: 20, b: 12, cars: 1 }, { l: '2 cars', s: 'standard', a: 40, b: 18, cars: 2 }, { l: '3 cars', s: 'wide', a: 40, b: 28, cars: 3 }, { l: '4+ cars', s: 'long or circle', a: 60, b: 30, cars: 4 }] },
+  house: { name: 'House wash', blurb: 'Low-pressure soft wash that kills algae and mildew without hurting brick, siding or paint.', pl: 'What size is the home?', note: 'Wall area: perimeter × height.',
+    a: { l: 'Wall length (all sides)', min: 60, max: 600, v: 200 }, b: { l: 'Wall height', min: 8, max: 30, v: 10 },
+    pre: [{ l: 'Small 1-story', s: 'wall area', a: 160, b: 10 }, { l: 'Average 1-story', s: 'wall area', a: 200, b: 10 }, { l: '2-story', s: 'wall area', a: 180, b: 18 }] },
+  fence: { name: 'Fence wash', blurb: 'Brings gray, weathered wood back toward its original color.', pl: 'How much fence?', note: 'Length × height, one side.',
+    a: { l: 'Fence length', min: 10, max: 600, v: 150 }, b: { l: 'Height', min: 3, max: 10, v: 6 },
+    pre: [{ l: 'Side yard', s: '~50 ft', a: 50, b: 6 }, { l: 'Backyard', s: '~150 ft', a: 150, b: 6 }, { l: 'Full lot', s: '~250 ft', a: 250, b: 6 }] },
+};
+const dims = {}, cart = new Map();
+for (const k in SURF) dims[k] = { a: SURF[k].a.v, b: SURF[k].b.v };
+let cur = 'driveway';
+const inA = $('inA'), inB = $('inB');
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, at) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); return n; };
+const lerp = (v, mn, mx, a, b) => a + (v - mn) / (mx - mn) * (b - a);
+const rolling = new WeakMap();
+function roll(e, to) {
+  const from = rolling.get(e) ?? to; rolling.set(e, to);
+  const t0 = performance.now();
+  const step = (t) => { const k = Math.min(1, (t - t0) / 350); e.textContent = fmt(Math.round(from + (to - from) * (1 - (1 - k) ** 3))); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+const CLEAN = { driveway: '#e9e4da', house: '#c8805f', fence: '#c9955f' };
+const DIRT = { driveway: 'url(#dirt)', house: '#7d6550', fence: '#8a8273' };
+function draw() {
+  const s = SURF[cur], { a, b } = dims[cur], fill = cart.has(cur) ? CLEAN[cur] : DIRT[cur];
+  document.querySelectorAll('[data-scene]').forEach((g) => g.style.display = g.dataset.scene === cur ? '' : 'none');
+  $('stState').textContent = cart.has(cur) ? 'After' : 'Before';
+  if (cur === 'driveway') {
+    const W = lerp(b, s.b.min, s.b.max, 50, 300), H = lerp(a, s.a.min, s.a.max, 50, 254), x = 200 - W / 2;
+    const sl = $('dwSlab'); sl.setAttribute('x', x); sl.setAttribute('width', W); sl.setAttribute('height', H); sl.setAttribute('fill', fill);
+    const j = $('dwJoints'); j.innerHTML = '';
+    for (let yy = 86; yy < 46 + H; yy += 40) j.append(el('line', { x1: x, x2: x + W, y1: yy, y2: yy }));
+    if (W > 90) j.append(el('line', { x1: 200, x2: 200, y1: 46, y2: 46 + H }));
+    const cg = $('dwCars'); cg.innerHTML = '';
+    const n = Math.max(1, Math.min(4, Math.floor((W + 6) / 46) * Math.max(1, Math.floor(H / 80))));
+    const perRow = Math.max(1, Math.floor((W + 6) / 46));
+    for (let i = 0; i < Math.min(n, 4); i++) {
+      const r = Math.floor(i / perRow), c = i % perRow, rowN = Math.min(perRow, 4 - r * perRow, n - r * perRow);
+      const cx = 200 - (rowN * 46 - 12) / 2 + c * 46, cy = 54 + r * 80;
+      if (cy + 62 > 46 + H + 4) break;
+      const g = el('g', { transform: `translate(${cx} ${cy})`, opacity: .9 });
+      g.append(el('rect', { width: 34, height: 62, rx: 9, fill: ['#d8dee3', '#2f7fc1', '#3b4a58', '#c9d3da'][i] }));
+      g.append(el('rect', { x: 5, y: 12, width: 24, height: 14, rx: 3, fill: '#0e2a4788' }));
+      g.append(el('rect', { x: 5, y: 40, width: 24, height: 10, rx: 3, fill: '#0e2a4766' }));
+      cg.append(g);
+    }
+  }
+  if (cur === 'house') {
+    const W = lerp(a, s.a.min, s.a.max, 120, 360), H = lerp(b, s.b.min, s.b.max, 60, 190), x = 200 - W / 2, y = 262 - H;
+    const w = $('hsWall'); w.setAttribute('x', x); w.setAttribute('y', y); w.setAttribute('width', W); w.setAttribute('height', H); w.setAttribute('fill', fill);
+    $('hsRoof').setAttribute('points', `${x - 12},${y} 200,${Math.max(6, y - 70)} ${x + W + 12},${y}`);
+    const wins = $('hsWin'); wins.innerHTML = '';
+    const stories = H > 120 ? 2 : 1, cols = Math.max(2, Math.floor(W / 70));
+    for (let r = 0; r < stories; r++) for (let c = 0; c < cols; c++) {
+      if (r === stories - 1 && c === Math.floor(cols / 2)) continue;
+      wins.append(el('rect', { x: x + (c + .5) * W / cols - 13, y: y + 16 + r * (H / stories), width: 26, height: Math.min(34, H / stories - 26), rx: 2 }));
+    }
+    const dr = $('hsDoor'); dr.setAttribute('x', x + (Math.floor(cols / 2) + .5) * W / cols - 13); dr.setAttribute('y', 216);
+  }
+  if (cur === 'fence') {
+    const H = lerp(b, s.b.min, s.b.max, 40, 170), n = Math.round(lerp(a, s.a.min, s.a.max, 8, 44));
+    const span = Math.min(380, n * 9.5), x0 = 200 - span / 2, pw = span / n;
+    const g = $('fcPick'); g.innerHTML = '';
+    for (let i = 0; i < n; i++) { const px = x0 + i * pw; g.append(el('polygon', { points: `${px + .5},250 ${px + .5},${255 - H} ${px + pw / 2},${250 - H} ${px + pw - .5},${255 - H} ${px + pw - .5},250`, fill, stroke: 'rgba(0,0,0,.25)' })); }
+    $('fcMan').setAttribute('transform', `translate(${Math.max(20, x0 - 22)} 250) scale(${(H / b) * 6 / 62})`);
+  }
+}
+function renderCart() {
+  const ul = $('cart'); ul.innerHTML = '';
+  let total = 0;
+  if (!cart.size) ul.innerHTML = '<li class="empty">Nothing added yet. Size a surface above and tap “Add”.</li>';
+  for (const [id, sq] of cart) {
+    const p = Math.round(sq * RATE); total += p;
+    const li = document.createElement('li');
+    li.innerHTML = `<span><b>${SURF[id].name}</b><small>${fmt(sq)} sq ft</small></span><span><b>$${fmt(p)}</b><button type="button" class="rm" data-rm="${id}">remove</button></span>`;
+    ul.append(li);
+  }
+  ul.querySelectorAll('[data-rm]').forEach((b) => b.onclick = () => { cart.delete(b.dataset.rm); update(); });
+  roll($('total'), total);
+}
+function update() {
+  const sq = dims[cur].a * dims[cur].b, price = Math.round(sq * RATE);
+  roll($('sqft'), sq); roll($('price'), price);
+  $('outA').textContent = dims[cur].a; $('outB').textContent = dims[cur].b;
+  if (cart.has(cur)) cart.set(cur, sq);
+  const add = $('add');
+  add.textContent = cart.has(cur) ? `✓ In your quote · $${fmt(price)}` : `Add ${cur} · $${fmt(price)}`;
+  add.classList.toggle('on', cart.has(cur));
+  document.querySelectorAll('#presets .chip').forEach((c) => c.setAttribute('aria-pressed', String(+c.dataset.a === dims[cur].a && +c.dataset.b === dims[cur].b)));
+  renderCart(); draw();
+}
+function tab(id) {
+  cur = id; const s = SURF[id];
+  document.querySelectorAll('[data-tab]').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === id)));
+  $('sName').textContent = s.name; $('sBlurb').textContent = s.blurb; $('sNote').textContent = s.note; $('presetLbl').textContent = s.pl;
+  $('lblA').textContent = s.a.l; $('lblB').textContent = s.b.l;
+  Object.assign(inA, { min: s.a.min, max: s.a.max, value: dims[id].a }); Object.assign(inB, { min: s.b.min, max: s.b.max, value: dims[id].b });
+  const p = $('presets'); p.innerHTML = '';
+  for (const pr of s.pre) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.a = pr.a; b.dataset.b = pr.b;
+    b.innerHTML = `${pr.l}<small>${pr.s} · ${fmt(pr.a * pr.b)} sq ft</small>`;
+    b.onclick = () => { dims[id] = { a: pr.a, b: pr.b }; inA.value = pr.a; inB.value = pr.b; update(); };
+    p.append(b);
+  }
+  rolling.delete($('sqft')); rolling.delete($('price'));
+  update();
+}
+document.querySelectorAll('[data-tab]').forEach((t) => t.onclick = () => tab(t.dataset.tab));
+inA.oninput = () => { dims[cur].a = +inA.value; update(); };
+inB.oninput = () => { dims[cur].b = +inB.value; update(); };
+$('add').onclick = () => { cart.has(cur) ? cart.delete(cur) : cart.set(cur, dims[cur].a * dims[cur].b); update(); };
+tab('driveway');
+
+document.querySelectorAll('.seg').forEach((g) => g.querySelectorAll('.chip').forEach((c) => c.onclick = () => g.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === c)))));
+const form = $('req');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const fd = new FormData(form), err = $('err');
+  const miss = [];
+  if (!String(fd.get('name')).trim()) miss.push('your name');
+  if (String(fd.get('phone')).replace(/\D/g, '').length < 10) miss.push('a 10-digit phone number');
+  if (!String(fd.get('address')).trim()) miss.push('your street address');
+  if (!/^\d{5}$/.test(String(fd.get('zip')).trim())) miss.push('a 5-digit ZIP');
+  if (miss.length) { err.textContent = 'Please add ' + miss.join(', ') + '.'; err.style.display = 'block'; return; }
+  const first = String(fd.get('name')).trim().split(' ')[0];
+  form.innerHTML = `<div class="done"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3"><circle cx="28" cy="28" r="25"/><path d="M17 29l7 7 15-16"/></svg><p class="h2 d" style="font-size:32px">Thanks, ${first.replace(/[<>&"]/g, '')}. You're on the list.</p><p class="lead" style="margin:10px auto 0">Kolten will text you within one business day to confirm your price${$('whenTxt').textContent !== 'Flexible' ? ' and ' + $('whenTxt').textContent : ''}.</p><p class="fine" style="margin-top:14px">Mockup preview: nothing was sent.</p></div>`;
+});
+
+/* ---------- availability drawer ---------- */
+const cal = $('cal');
+let view = new Date(); view.setDate(1);
+let pick = null, slot = null;
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const status = (dt) => { // fake but stable availability
+  if (dt < today || (dt - today) / 864e5 < 1) return 'past';
+  if (dt.getDay() === 0) return 'closed';
+  const h = (dt.getDate() * 37 + dt.getMonth() * 11) % 10;
+  return h < 3 ? 'full' : h < 5 ? 'few' : 'open';
+};
+function renderCal() {
+  $('calTitle').textContent = view.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  const g = $('calGrid'); g.innerHTML = 'SMTWTFS'.split('').map((d) => `<span class="h">${d}</span>`).join('');
+  for (let i = 0; i < view.getDay(); i++) g.append(document.createElement('span'));
+  const n = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+  for (let d = 1; d <= n; d++) {
+    const dt = new Date(view.getFullYear(), view.getMonth(), d), s = status(dt);
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = d; b.className = 'day ' + s;
+    b.disabled = s === 'past' || s === 'closed' || s === 'full';
+    if (pick && +pick === +dt) b.classList.add('sel');
+    b.onclick = () => { pick = dt; slot = null; renderCal(); renderSlots(); };
+    g.append(b);
+  }
+  $('calPrev').disabled = view <= new Date(today.getFullYear(), today.getMonth(), 1);
+}
+function renderSlots() {
+  const box = $('slots'); box.innerHTML = '';
+  $('slotLbl').style.display = pick ? 'block' : 'none';
+  if (!pick) return;
+  const few = status(pick) === 'few';
+  ['8–10 am', '10–12 pm', '1–3 pm'].forEach((t, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = t;
+    b.disabled = few && i !== 1; b.setAttribute('aria-pressed', String(slot === t));
+    b.onclick = () => { slot = t; renderSlots(); };
+    box.append(b);
+  });
+  $('calUse').disabled = !slot;
+}
+const openCal = () => { cal.classList.add('open'); cal.setAttribute('aria-hidden', 'false'); renderCal(); renderSlots(); };
+const closeCal = () => { cal.classList.remove('open'); cal.setAttribute('aria-hidden', 'true'); };
+document.querySelectorAll('[data-cal]').forEach((b) => b.onclick = openCal);
+cal.querySelectorAll('[data-close]').forEach((b) => b.onclick = closeCal);
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCal(); });
+$('calPrev').onclick = () => { view.setMonth(view.getMonth() - 1); renderCal(); };
+$('calNext').onclick = () => { view.setMonth(view.getMonth() + 1); renderCal(); };
+$('calUse').onclick = () => {
+  $('whenTxt').textContent = pick.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + ', ' + slot;
+  closeCal(); document.getElementById('req').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+};
+$('calFlex').onclick = () => { $('whenTxt').textContent = 'Flexible'; pick = slot = null; closeCal(); };
+
+/* ---------- 5. cost of waiting: season dial ---------- */
+const SEASONS = [
+  { n: 'Spring', m: 'Mar – May', c: '#7fb069',
+    p: [
+      { h: 'Oak pollen film', w: 'Siding, windows, cars, patio', t: 'Yellow-green pollen coats everything from late February into May. <b>Wait</b> and spring rain turns it into food for mildew.' },
+      { h: 'Green algae after rain', w: 'North-facing walls, fences, shady concrete', t: 'Wet spring weeks start new growth. <b>Wait</b> and it roots into brick pores and wood grain, so it takes more work to lift.' },
+      { h: 'Storm splash-back', w: 'Bottom 2–3 ft of walls', t: 'May storms throw mud onto lower walls and steps. <b>Wait</b> and it bakes on once summer heat hits.' },
+    ], best: '<b>Best window:</b> late March to mid-April, after the heaviest pollen drops and before May storms.' },
+  { n: 'Summer', m: 'Jun – Aug', c: '#e4a23a',
+    p: [
+      { h: 'Black mildew in the heat', w: 'Shaded walls, under eaves, fence bottoms', t: 'Heat plus humidity is peak mildew season. <b>Wait</b> and black spots spread across whole walls.' },
+      { h: 'Oil & tire marks bake in', w: 'Driveway, garage apron', t: 'Hot concrete opens up and drips soak deeper. <b>Wait</b> and a fresh spot that would lift becomes a permanent shadow.' },
+      { h: 'Graying, fuzzy fence boards', w: 'Wood fences in full sun', t: 'UV and mildew break down the wood surface. <b>Wait</b> and boards go from dull to brittle and splintering.' },
+    ], best: '<b>Best move:</b> book early-morning washes, before surfaces heat up. We plan summer jobs that way.' },
+  { n: 'Fall', m: 'Sep – Nov', c: '#c8805f',
+    p: [
+      { h: 'Leaf & tannin stains', w: 'Driveway, walkways, patio', t: 'Wet leaves leave brown leaf-shaped prints. <b>Wait</b> and the tannins set into the concrete.' },
+      { h: 'Damp piles feed algae', w: 'Corners, fence lines, shady slabs', t: 'Leaves hold moisture against surfaces. <b>Wait</b> and you go into winter with slick green patches.' },
+      { h: 'Holiday curb appeal', w: 'Front entry, porch, driveway', t: 'Guests arrive for Thanksgiving. <b>Wait</b> and the open dates fill up fast in November.' },
+    ], best: '<b>Best window:</b> mid-October to early November, before the average first freeze (around Nov 22).' },
+  { n: 'Winter', m: 'Dec – Feb', c: '#7cc4f0',
+    p: [
+      { h: 'Slick algae on walkways', w: 'Front walk, steps, shady driveway', t: 'Short days keep shady concrete damp and green. <b>Wait</b> and it gets slippery, a real fall risk for family and guests.' },
+      { h: 'Grime holds water in concrete', w: 'Driveway joints and cracks', t: 'Dirt and growth trap moisture. <b>Wait</b> and freeze–thaw nights can widen cracks and flake the surface.' },
+      { h: 'Cedar pollen & holiday grime', w: 'Entry, porch, garage door', t: 'Mountain cedar pollen runs December through February. <b>Wait</b> and it layers on top of last year\'s dirt.' },
+    ], best: '<b>Best move:</b> wash on a mild day above freezing. We move jobs around cold snaps at no charge.' },
+];
+const svg = $('dialSvg'), dial = $('dial');
+const arc = (r, a0, a1) => { const p = (a) => [r * Math.sin(a), -r * Math.cos(a)]; const [x0, y0] = p(a0), [x1, y1] = p(a1); return `M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1}`; };
+SEASONS.forEach((s, i) => {
+  const a0 = (i * 90 - 45 + 1.2) * Math.PI / 180, a1 = (i * 90 + 45 - 1.2) * Math.PI / 180;
+  const R1 = 196, R0 = 122;
+  const pth = el('path', { d: `${arc(R1, a0, a1)} L${R0 * Math.sin(a1)},${-R0 * Math.cos(a1)} A${R0},${R0} 0 0 0 ${R0 * Math.sin(a0)},${-R0 * Math.cos(a0)} Z`, fill: s.c, opacity: .9, 'data-i': i, style: 'cursor:pointer' });
+  svg.append(pth);
+  const tg = el('g', { transform: `rotate(${i * 90}) translate(0 -159)`, 'data-lab': i });
+  const tx = el('text', { class: 'seg-t', y: 5, style: 'transition:transform .5s;transform-origin:0 0' }); tx.textContent = s.n.toUpperCase();
+  tg.append(tx); svg.append(tg);
+  for (let k = 1; k < 3; k++) { // month ticks
+    const a = (i * 90 - 45 + k * 30) * Math.PI / 180;
+    svg.append(el('line', { x1: 192 * Math.sin(a), y1: -192 * Math.cos(a), x2: 182 * Math.sin(a), y2: -182 * Math.cos(a), stroke: '#081a2e', 'stroke-width': 2, opacity: .35 }));
+  }
+});
+const nowIdx = [3, 3, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3][new Date().getMonth()];
+let rot = -nowIdx * 90, sel = -1;
+function showSeason(i) {
+  if (i === sel) return; sel = i;
+  const s = SEASONS[i];
+  $('hubName').textContent = s.n; $('hubMon').textContent = s.m; $('hubNow').textContent = i === nowIdx ? 'Right now' : '';
+  const ol = $('probs'); ol.innerHTML = '';
+  s.p.forEach((p, k) => {
+    const li = document.createElement('li'); li.className = 'prob';
+    li.innerHTML = `<span class="rk">${k + 1}</span><div><h3 class="d">${p.h}</h3><span class="wh">${p.w}</span><p>${p.t}</p></div>`;
+    ol.append(li); setTimeout(() => li.classList.add('in'), 60 + k * 110);
+  });
+  $('bestTxt').innerHTML = s.best;
+  svg.querySelectorAll('path').forEach((p) => p.setAttribute('opacity', +p.dataset.i === i ? 1 : .55));
+}
+const idxFor = (r) => ((Math.round(-r / 90) % 4) + 4) % 4;
+function setRot(r, snap) {
+  rot = snap ? Math.round(r / 90) * 90 : r; dial.style.transform = `rotate(${rot}deg)`; showSeason(idxFor(rot));
+  // keep the labels readable: flip any that end up on the bottom half
+  svg.querySelectorAll('[data-lab]').forEach((g) => { const a = ((+g.dataset.lab * 90 + rot) % 360 + 360) % 360; g.firstChild.style.transform = a > 100 && a < 260 ? 'rotate(180deg)' : ''; });
+}
+setRot(rot, true);
+let drag = null;
+const ang = (e) => { const r = dial.getBoundingClientRect(); return Math.atan2(e.clientX - (r.left + r.width / 2), -(e.clientY - (r.top + r.height / 2))) * 180 / Math.PI; };
+dial.addEventListener('pointerdown', (e) => { drag = { a: ang(e), r: rot, moved: 0, t: e.target }; dial.setPointerCapture(e.pointerId); dial.classList.add('drag'); });
+dial.addEventListener('pointermove', (e) => { if (!drag) return; let d = ang(e) - drag.a; if (d > 180) d -= 360; if (d < -180) d += 360; drag.moved = Math.max(drag.moved, Math.abs(d)); setRot(drag.r + d, false); });
+const endDrag = () => {
+  if (!drag) return; dial.classList.remove('drag');
+  if (drag.moved < 4 && drag.t.dataset && drag.t.dataset.i !== undefined) { // tap a season: spin the short way to it
+    const target = -drag.t.dataset.i * 90; let d = ((target - drag.r) % 360 + 540) % 360 - 180; setRot(drag.r + d, true);
+  } else setRot(rot, true);
+  drag = null;
+};
+dial.addEventListener('pointerup', endDrag); dial.addEventListener('pointercancel', endDrag);
+// a little nudge the first time the dial is seen, so people know it moves
+new IntersectionObserver((es, ob) => es.forEach((e) => { if (e.isIntersecting && !reduce) { ob.disconnect(); dial.style.transform = `rotate(${rot + 14}deg)`; setTimeout(() => setRot(rot, true), 450); } }), { threshold: .6 }).observe(dial);
+
+/* ---------- scroll loop + mobile bar ---------- */
+let ticking = false;
+function frame() {
+  ticking = false; drawHero();
+  $('mbar').classList.toggle('show', sec.getBoundingClientRect().bottom < innerHeight * .5 && $('quote').getBoundingClientRect().top > innerHeight * .9 || $('quote').getBoundingClientRect().bottom < 0);
+}
+const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+addEventListener('scroll', req, { passive: true });
+addEventListener('resize', req);
+setInterval(req, 90);
+frame();
+}
+</script>
+</body>
+</html>
