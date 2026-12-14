@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revive intro: reverse graffiti</title>
+<meta name="claude:search" content="Opening intro concept for Revive Pressure Washing: a pressure washer cleans the Revive logo into a dirty driveway like a stencil (reverse graffiti).">
+<style>
+@font-face{font-family:Archivo;src:url({{archivo.woff2}}) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:block}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#081a2e;color:#fff;font:16px/1.5 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.ui{position:fixed;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;z-index:2;opacity:0;transition:opacity .4s;pointer-events:none}
+.ui.on{opacity:1;pointer-events:auto}
+.ui button{border:0;border-radius:12px;padding:13px 18px;font-weight:800;font-size:15px}
+.rep{background:#fff;color:#0e2a47}
+.note{background:#081a2ecc;color:#cfe0ee;border:1px solid #ffffff33!important}
+.tag{position:fixed;left:16px;top:14px;z-index:2;background:#081a2ecc;color:#cfe0ee;font-weight:700;font-size:12.5px;padding:6px 11px;border-radius:999px}
+.skip{position:fixed;right:16px;top:12px;z-index:2;background:#081a2ecc;color:#cfe0ee;border:1px solid #ffffff33;border-radius:999px;padding:7px 13px;font-weight:700;font-size:13px}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<span class="tag">Intro concept · reverse graffiti</span>
+<button class="skip" id="skip" type="button">Skip</button>
+<div class="ui" id="ui"><button class="rep" id="rep" type="button">↻ Replay</button><button class="note" type="button" disabled>Site would open here</button></div>
+<script>
+{
+const c = document.getElementById('c'), ctx = c.getContext('2d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const load = (s) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = s; });
+const cl = (v) => Math.max(0, Math.min(1, v));
+const ez = (t) => 1 - (1 - t) ** 3;
+const DROP = new Path2D('M40 4C40 4 14 36 14 55a26 26 0 0 0 52 0C66 36 40 4 40 4Z');
+const WAVE = new Path2D('M17 58c8-6 15-6 23 0s15 6 23 0v2a26 26 0 0 1-46 0z');
+const SHINE = new Path2D('M28 48c0-9 6-19 9-24');
+let W, H, d, dirty, clean, stencil, cleaned, wet, layer, path = [], box;
+const DUR = 3600;
+
+function cover(g, im) { const k = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k; g.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); }
+const mk = () => { const x = document.createElement('canvas'); x.width = W; x.height = H; return x; };
+
+// the stencil: droplet + REVIVE + PRESSURE WASHING, as a white-on-transparent mask
+function buildStencil() {
+  stencil = mk(); const g = stencil.getContext('2d');
+  const m = Math.min(W, H), portrait = H > W;
+  const s = (portrait ? W * .42 : m * .32) / 80;              // droplet scale
+  const dropH = 84 * s, word = portrait ? W * .2 : m * .17, sub = word * .22;
+  const total = dropH + word * .95 + sub * 1.9;
+  const top = H / 2 - total / 2;
+  g.fillStyle = '#fff';
+  g.save(); g.translate(W / 2 - 40 * s, top); g.scale(s, s);
+  // the droplet itself is cleaned solid; its wave and shine stay dirty so the logo reads
+  g.fill(DROP); g.globalCompositeOperation = 'destination-out';
+  g.fill(WAVE); g.lineWidth = 4.5; g.lineCap = 'round'; g.stroke(SHINE);
+  g.restore();
+  g.globalCompositeOperation = 'source-over';
+  g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.font = `800 ${word}px Archivo, sans-serif`;
+  g.fillText('REVIVE', W / 2, top + dropH + word * .9);
+  g.font = `800 ${sub}px Archivo, sans-serif`;
+  const t = 'PRESSURE WASHING'.split('').join(String.fromCharCode(8202));
+  g.fillText(t, W / 2, top + dropH + word * .9 + sub * 1.7);
+  box = { x: W / 2 - Math.max(42 * s, word * 1.7), y: top - 10 * d, w: Math.max(84 * s, word * 3.4), h: total + 20 * d };
+  // the cleaning route: overlapping horizontal passes across the stencil, like a real reverse-graffiti job
+  const rows = 9, rh = box.h / rows; path = [];
+  for (let r = 0; r < rows; r++) { const y = box.y + (r + .5) * rh; path.push(r % 2 ? [box.x + box.w, y] : [box.x, y], r % 2 ? [box.x, y] : [box.x + box.w, y]); }
+  path.rad = rh * .75;
+}
+function size() {
+  d = Math.min(2, devicePixelRatio || 1); W = c.width = innerWidth * d; H = c.height = innerHeight * d;
+  cleaned = mk(); wet = mk(); layer = mk(); buildStencil();
+}
+
+let el = 0, lastT = null, seen = 0, running = false, inView = true, prevHead = null;
+new IntersectionObserver((es) => es.forEach((e) => inView = e.isIntersecting), { threshold: .3 }).observe(c);
+
+function pointAt(len) {
+  let acc = 0;
+  for (let i = 1; i < path.length; i++) {
+    const [x0, y0] = path[i - 1], [x1, y1] = path[i], L = Math.hypot(x1 - x0, y1 - y0);
+    if (acc + L >= len) { const k = (len - acc) / L; return [x0 + (x1 - x0) * k, y0 + (y1 - y0) * k]; }
+    acc += L;
+  }
+  return path[path.length - 1];
+}
+const pathLen = () => { let a = 0; for (let i = 1; i < path.length; i++) a += Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]); return a; };
+
+function frame(now) {
+  if (!running) return;
+  if (lastT === null) lastT = now;
+  const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
+  if (document.visibilityState === 'visible' && inView) { seen += dt; if (seen > .35) el += dt * 1000; }
+  const t = el / DUR;
+  const wash = cl((t - .08) / .68);                   // cleaning pass
+  const pull = ez(cl((t - .8) / .2));                 // camera pulls back to reveal the whole logo
+
+  // grow the cleaned area along the route
+  const head = pointAt(pathLen() * ez(wash) * 1.0);
+  if (wash > 0 && wash < 1) {
+    const g = cleaned.getContext('2d'), w2 = wet.getContext('2d');
+    g.strokeStyle = '#fff'; g.lineCap = 'round'; g.lineWidth = path.rad * 2;
+    w2.strokeStyle = 'rgba(0,0,0,.55)'; w2.lineCap = 'round'; w2.lineWidth = path.rad * 2.1;
+    const from = prevHead || head;
+    for (const [gg] of [[g], [w2]]) { gg.beginPath(); gg.moveTo(from[0], from[1]); gg.lineTo(head[0], head[1]); gg.stroke(); }
+    prevHead = head;
+  }
+  if (wash >= 1) { const g = cleaned.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); }
+
+  ctx.save();
+  const zs = 1.08 - .08 * pull; ctx.translate(W / 2, H / 2); ctx.scale(zs, zs); ctx.translate(-W / 2, -H / 2);
+  ctx.globalCompositeOperation = 'source-over';
+  cover(ctx, dirty);
+  // wet trail: freshly sprayed concrete reads darker, then dries
+  ctx.globalAlpha = .22 * (1 - pull); ctx.drawImage(wet, 0, 0); ctx.globalAlpha = 1;
+  // clean concrete shows only where the stencil AND the cleaned path overlap
+  const lg = layer.getContext('2d'); lg.globalCompositeOperation = 'source-over'; lg.clearRect(0, 0, W, H);
+  cover(lg, clean);
+  lg.globalCompositeOperation = 'destination-in'; lg.drawImage(stencil, 0, 0);
+  lg.globalCompositeOperation = 'destination-in'; lg.drawImage(cleaned, 0, 0);
+  ctx.drawImage(layer, 0, 0);
+  ctx.restore();
+
+  // spray: fan of water from off-screen wand to the nozzle point, plus mist
+  if (wash > 0 && wash < 1) {
+    const [hx, hy] = head;
+    const gx = W * .92, gy = H * 1.05;
+    const grad = ctx.createLinearGradient(gx, gy, hx, hy);
+    grad.addColorStop(0, 'rgba(255,255,255,0)'); grad.addColorStop(1, 'rgba(235,246,255,.75)');
+    ctx.fillStyle = grad; ctx.beginPath(); ctx.moveTo(gx - 6 * d, gy); ctx.lineTo(hx - path.rad * .9, hy); ctx.lineTo(hx + path.rad * .9, hy); ctx.lineTo(gx + 6 * d, gy); ctx.fill();
+    for (let i = 0; i < 70; i++) {
+      const a = Math.random() * 7, r = Math.random() * path.rad * 1.5;
+      ctx.fillStyle = `rgba(235,246,255,${Math.random() * .5})`;
+      ctx.beginPath(); ctx.arc(hx + Math.cos(a) * r, hy + Math.sin(a) * r * .7, (Math.random() * 2.4 + .5) * d, 0, 7); ctx.fill();
+    }
+  }
+  // a soft navy vignette at the end so the logo pops and hands off to the site
+  if (pull > 0) {
+    const v = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.max(W, H) * .75);
+    v.addColorStop(0, 'rgba(8,26,46,0)'); v.addColorStop(1, `rgba(8,26,46,${.75 * pull})`);
+    ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  }
+  if (t >= 1) { running = false; document.getElementById('ui').classList.add('on'); return; }
+  requestAnimationFrame(frame);
+}
+function start() {
+  size(); el = 0; lastT = null; seen = 0; prevHead = null; running = true;
+  document.getElementById('ui').classList.remove('on');
+  if (reduce) el = DUR;
+  requestAnimationFrame(frame);
+}
+document.getElementById('rep').onclick = start;
+document.getElementById('skip').onclick = () => { el = DUR * .999; };
+addEventListener('resize', () => { if (dirty && !running) { size(); el = DUR - 1; running = true; requestAnimationFrame(frame); } });
+Promise.all([load('{{slab-before.jpg}}'), load('{{slab-after.jpg}}'), document.fonts ? document.fonts.load('800 40px Archivo').catch(() => {}) : 0])
+  .then(([a, b]) => { dirty = a; clean = b; start(); });
+}
+</script>
+</body>
+</html>
