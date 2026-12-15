@@ -13,6 +13,13 @@ html{background:#fff;scroll-behavior:smooth}
 body{background:#fff;color:var(--ink);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3,.h2,.line{text-wrap:balance}
+p,li,summary{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:6px}
+.grime{transition:opacity .7s ease-out}
+.wash{transition:fill .7s ease-out}
+#price,#total,#sqft,.rng output,.hub b{font-variant-numeric:tabular-nums}
 a{color:inherit}
 .d{font-family:Archivo,ui-sans-serif,sans-serif;font-weight:800;font-stretch:112%;letter-spacing:-.01em;line-height:1.04}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
@@ -20,7 +27,7 @@ a{color:inherit}
 .h2{font-size:clamp(30px,5vw,46px);margin-top:8px}
 .lead{color:var(--muted);margin-top:12px;max-width:40em;font-size:17px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:15px 22px;font-weight:800;text-decoration:none;transition:transform .15s,background .15s}
-.btn:active{transform:scale(.98)}
+.btn:active{transform:scale(.97)}
 .btn-p{background:var(--blue);color:#fff}
 .btn-p:hover{background:#2670ad}
 .btn-o{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
@@ -41,9 +48,9 @@ body.intro-on{overflow:hidden}
 .nav{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 20px;z-index:5;background:linear-gradient(#081a2e99,#0000)}
 .nav img{height:34px;width:auto}
 .nav .r{display:flex;align-items:center;gap:6px}
-.nav .lnk{background:none;border:0;color:#dbe9f5;font-weight:700;font-size:14px;padding:8px 10px;border-radius:8px;text-decoration:none}
+.nav .lnk{background:none;border:0;color:#dbe9f5;font-weight:700;font-size:14px;padding:11px 10px;border-radius:8px;text-decoration:none}
 .nav .lnk:hover{color:#fff;background:#ffffff1a}
-.nav .cta{background:#fff;color:var(--navy);text-decoration:none;font-weight:800;font-size:14px;padding:9px 14px;border-radius:9px}
+.nav .cta{background:#fff;color:var(--navy);text-decoration:none;font-weight:800;font-size:14px;padding:11px 14px;border-radius:9px}
 @media(max-width:520px){.nav .call{display:none}.nav img{height:30px}}
 .cap{position:absolute;left:0;right:0;top:0;z-index:4;padding:72px 20px 0;background:linear-gradient(#081a2ecc,#081a2e66 60%,#081a2e00)}
 .cap .w{max-width:1100px;margin:0 auto;position:relative;min-height:240px}
@@ -67,9 +74,9 @@ canvas.layer{display:block}
 .sheet{position:absolute;right:0;top:0;bottom:0;width:min(420px,100%);background:#fff;color:var(--ink);padding:22px 20px 28px;overflow:auto;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:-20px 0 60px #081a2e33}
 .drawer.open .sheet{transform:none}
 .sheet .top{display:flex;justify-content:space-between;align-items:center}
-.x{border:0;background:var(--ice);width:36px;height:36px;border-radius:10px;font-size:20px;line-height:1}
+.x{border:0;background:var(--ice);width:44px;height:44px;border-radius:10px;font-size:20px;line-height:1}
 .mon{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
-.mon button{border:1px solid var(--line);background:#fff;border-radius:9px;width:36px;height:36px}
+.mon button{border:1px solid var(--line);background:#fff;border-radius:10px;width:44px;height:44px;font-size:18px}
 .grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;text-align:center}
 .grid7 .h{font-size:12px;font-weight:700;color:var(--muted);padding:4px 0}
 .day{aspect-ratio:1;border-radius:10px;border:1px solid transparent;background:none;font-weight:700;font-size:14px;position:relative}
@@ -99,10 +106,10 @@ canvas.layer{display:block}
 .step canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .step .num{position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;z-index:2}
 .step .dur{position:absolute;right:12px;top:12px;background:#ffffffe6;color:var(--navy);font-size:12.5px;font-weight:800;padding:5px 9px;border-radius:999px;z-index:2}
-.step .hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#081a2ecc;color:#fff;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;white-space:nowrap;z-index:2;transition:opacity .3s;pointer-events:none}
+.step .hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#081a2ecc;color:#fff;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;white-space:nowrap;z-index:2;transition:opacity .3s;pointer-events:none}
 .step.used .hint{opacity:0}
 .scrub{display:flex;align-items:center;gap:10px;padding:10px 14px 0}
-.play{flex:none;width:32px;height:32px;border-radius:9px;border:0;background:var(--ice);color:var(--navy);display:grid;place-items:center}
+.play{flex:none;width:40px;height:40px;border-radius:9px;border:0;background:var(--ice);color:var(--navy);display:grid;place-items:center}
 .play svg{width:14px;height:14px}
 .track{flex:1;height:6px;border-radius:9px;background:var(--ice);position:relative;overflow:visible}
 .track i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--blue);width:0}
@@ -150,7 +157,7 @@ canvas.layer{display:block}
 .cart li{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
 .cart li span small{display:block;color:var(--muted)}
 .cart li.empty{color:var(--muted)}
-.cart .rm{border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;padding:0;margin-left:8px}
+.cart .rm{border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;padding:10px 4px;margin:-10px 0 -10px 6px}
 .tot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px}
 .tot .d{font-size:40px}
 .fine{font-size:13px;color:var(--muted);margin-top:8px}
@@ -258,7 +265,8 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
 .mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;gap:8px;transform:translateY(130%);transition:transform .3s}
 .mbar.show{transform:none}
 .mbar a{flex:1;box-shadow:0 8px 24px #081a2e55}
-@media(max-width:700px){.mbar{display:flex}}
+@media(max-width:700px){.mbar{display:flex}.sidetab{display:none!important}.side{bottom:80px}}
+.mbar .mm{flex:0 0 52px;padding:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -269,8 +277,8 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
 <section class="sec" id="o1" style="height:300svh">
   <div class="stage">
     <div id="o1z" class="layer" style="transform-origin:50% 75%">
-      <img class="layer" src="{{house2-clean.jpg}}" alt="Clean brick family home with bright driveway and fresh flowers">
-      <img id="o1d" class="layer" src="{{house2-dirty.jpg}}" alt="">
+      <img class="layer" src="{{house2-clean.webp}}" alt="Clean brick family home with bright driveway and fresh flowers">
+      <img id="o1d" class="layer" src="{{house2-dirty.webp}}" alt="">
       <div id="o1w" class="wand" style="left:0"></div>
       <canvas id="o1c" class="layer"></canvas>
     </div>
@@ -336,26 +344,37 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
       <div class="qstage">
         <div class="sv">
           <svg id="stageSvg" viewBox="0 0 400 300" role="img" aria-label="Drawing of the surface you're pricing">
-            <defs><pattern id="dirt" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#8f8a78"/><circle cx="2" cy="3" r="1.4" fill="#6f6a57"/><circle cx="6" cy="6" r="1" fill="#5d6a4d"/></pattern></defs>
+            <defs><pattern id="dirt" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#8f8a78"/><circle cx="2" cy="3" r="1.4" fill="#6f6a57"/><circle cx="6" cy="6" r="1" fill="#5d6a4d"/></pattern>
+              <pattern id="mow" width="40" height="300" patternUnits="userSpaceOnUse"><rect width="40" height="300" fill="#8fbb7b"/><rect width="20" height="300" fill="#9cc489"/></pattern>
+              <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe2f8"/><stop offset="1" stop-color="#eaf6fd"/></linearGradient>
+              <linearGradient id="slabG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3efe7"/><stop offset="1" stop-color="#dcd6ca"/></linearGradient>
+              <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".25" stop-color="#000" stop-opacity="0"/></linearGradient>
+              <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5"/></filter></defs>
             <g data-scene="driveway">
-              <rect width="400" height="300" fill="#9cc489"/>
+              <rect width="400" height="300" fill="url(#mow)"/>
               <rect x="40" y="0" width="320" height="46" fill="#c9a089"/>
+              <path d="M40 0h320v4H40z" fill="#000" opacity=".12"/>
               <rect x="150" y="8" width="100" height="38" fill="#fff" stroke="#93a3b0"/>
-              <rect id="dwSlab" x="140" y="46" width="120" height="200"/>
+              <path d="M152 17h96M152 26h96M152 35h96" stroke="#c9d3da" stroke-width="1.5"/>
+              <rect x="40" y="44" width="320" height="4" fill="#000" opacity=".1"/>
+              <rect id="dwSlab" x="140" y="46" width="120" height="200" fill="url(#slabG)"/>
+              <rect id="dwDirt" class="grime" x="140" y="46" width="120" height="200" fill="url(#dirt)"/>
+              <rect id="dwShade" x="140" y="46" width="120" height="200" fill="url(#shade)"/>
               <g id="dwJoints" stroke="rgba(0,0,0,.25)" stroke-width="1.5"></g>
               <g id="dwCars"></g>
             </g>
             <g data-scene="house" style="display:none">
-              <rect width="400" height="300" fill="#d6ecfa"/>
-              <rect y="262" width="400" height="38" fill="#9cc489"/>
+              <rect width="400" height="300" fill="url(#skyG)"/>
+              <rect y="262" width="400" height="38" fill="url(#mow)"/>
               <polygon id="hsRoof" points="0,0" fill="#3b4a58"/>
-              <rect id="hsWall" x="80" y="140" width="240" height="122"/>
+              <rect id="hsWall" class="wash" x="80" y="140" width="240" height="122"/>
+              <rect id="hsEave" x="80" y="140" width="240" height="10" fill="#000" opacity=".14"/>
               <g id="hsWin" fill="#fff" stroke="#3b4a58" stroke-width="2"></g>
               <rect id="hsDoor" width="26" height="46" fill="#2a3540"/>
             </g>
             <g data-scene="fence" style="display:none">
-              <rect width="400" height="300" fill="#d6ecfa"/>
-              <rect y="250" width="400" height="50" fill="#9cc489"/>
+              <rect width="400" height="300" fill="url(#skyG)"/>
+              <rect y="250" width="400" height="50" fill="url(#mow)"/>
               <g id="fcPick"></g>
               <g id="fcMan" fill="#0e2a47" opacity=".75"><circle cx="0" cy="-58" r="7"/><rect x="-7" y="-50" width="14" height="30" rx="5"/><rect x="-6" y="-22" width="5" height="22" rx="2"/><rect x="1" y="-22" width="5" height="22" rx="2"/></g>
             </g>
@@ -509,7 +528,7 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
 </nav>
 <button class="sidetab" id="sidetab" type="button" aria-label="Open section menu" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h12M4 10h12M4 14h12"/></svg></button>
 <div class="concept">Concept by <b>Motion Theory Studio</b></div>
-<div class="mbar" id="mbar"><a class="btn btn-o" href="tel:+18179995713">Call</a><a class="btn btn-p" href="#quote">Get quote</a></div>
+<div class="mbar" id="mbar"><button class="btn btn-o mm" id="mbarMenu" type="button" aria-label="Open section menu" aria-expanded="false"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h12M4 10h12M4 14h12"/></svg></button><a class="btn btn-o" href="tel:+18179995713">Call</a><a class="btn btn-p" href="#quote">Get quote</a></div>
 
 <!-- availability drawer -->
 <div class="drawer" id="cal" aria-hidden="true">
@@ -674,8 +693,8 @@ function drawHero() {
 
 /* ---------- 2. step timelapses ---------- */
 const IM = {
-  s1: img('{{step1.jpg}}'), s2a: img('{{step2-before.jpg}}'), s2b: img('{{step2-after.jpg}}'),
-  s3a: img('{{step3-before.jpg}}'), s3b: img('{{step3-after.jpg}}'), s4: img('{{step4.jpg}}'),
+  s1: img('{{step1.webp}}'), s2a: img('{{step2-before.webp}}'), s2b: img('{{step2-after.webp}}'),
+  s3a: img('{{step3-before.webp}}'), s3b: img('{{step3-after.webp}}'), s4: img('{{step4.webp}}'),
 };
 function pill(ctx, x, y, text, d, on) {
   ctx.font = `700 ${12.5 * d}px ui-sans-serif,system-ui,sans-serif`;
@@ -874,7 +893,8 @@ function draw() {
   $('stState').textContent = cart.has(cur) ? 'After' : 'Before';
   if (cur === 'driveway') {
     const W = lerp(b, s.b.min, s.b.max, 50, 300), H = lerp(a, s.a.min, s.a.max, 50, 254), x = 200 - W / 2;
-    const sl = $('dwSlab'); sl.setAttribute('x', x); sl.setAttribute('width', W); sl.setAttribute('height', H); sl.setAttribute('fill', fill);
+    for (const id of ['dwSlab', 'dwDirt', 'dwShade']) { const r = $(id); r.setAttribute('x', x); r.setAttribute('width', W); r.setAttribute('height', H); }
+    $('dwDirt').style.opacity = cart.has(cur) ? 0 : 1;
     const j = $('dwJoints'); j.innerHTML = '';
     for (let yy = 86; yy < 46 + H; yy += 40) j.append(el('line', { x1: x, x2: x + W, y1: yy, y2: yy }));
     if (W > 90) j.append(el('line', { x1: 200, x2: 200, y1: 46, y2: 46 + H }));
@@ -885,8 +905,10 @@ function draw() {
       const r = Math.floor(i / perRow), c = i % perRow, rowN = Math.min(perRow, 4 - r * perRow, n - r * perRow);
       const cx = 200 - (rowN * 46 - 12) / 2 + c * 46, cy = 54 + r * 80;
       if (cy + 62 > 46 + H + 4) break;
-      const g = el('g', { transform: `translate(${cx} ${cy})`, opacity: .9 });
+      const g = el('g', { transform: `translate(${cx} ${cy})` });
+      g.append(el('rect', { x: 2, y: 4, width: 34, height: 62, rx: 9, fill: '#000', opacity: .22, filter: 'url(#soft)' }));
       g.append(el('rect', { width: 34, height: 62, rx: 9, fill: ['#d8dee3', '#2f7fc1', '#3b4a58', '#c9d3da'][i] }));
+      g.append(el('rect', { x: 3, y: 2, width: 6, height: 58, rx: 3, fill: '#fff', opacity: .25 }));
       g.append(el('rect', { x: 5, y: 12, width: 24, height: 14, rx: 3, fill: '#0e2a4788' }));
       g.append(el('rect', { x: 5, y: 40, width: 24, height: 10, rx: 3, fill: '#0e2a4766' }));
       cg.append(g);
@@ -894,7 +916,8 @@ function draw() {
   }
   if (cur === 'house') {
     const W = lerp(a, s.a.min, s.a.max, 120, 360), H = lerp(b, s.b.min, s.b.max, 60, 190), x = 200 - W / 2, y = 262 - H;
-    const w = $('hsWall'); w.setAttribute('x', x); w.setAttribute('y', y); w.setAttribute('width', W); w.setAttribute('height', H); w.setAttribute('fill', fill);
+    const w = $('hsWall'); w.setAttribute('x', x); w.setAttribute('y', y); w.setAttribute('width', W); w.setAttribute('height', H); w.style.fill = fill;
+    const ev = $('hsEave'); ev.setAttribute('x', x); ev.setAttribute('y', y); ev.setAttribute('width', W);
     $('hsRoof').setAttribute('points', `${x - 12},${y} 200,${Math.max(6, y - 70)} ${x + W + 12},${y}`);
     const wins = $('hsWin'); wins.innerHTML = '';
     const stories = H > 120 ? 2 : 1, cols = Math.max(2, Math.floor(W / 70));
@@ -908,7 +931,7 @@ function draw() {
     const H = lerp(b, s.b.min, s.b.max, 40, 170), n = Math.round(lerp(a, s.a.min, s.a.max, 8, 44));
     const span = Math.min(380, n * 9.5), x0 = 200 - span / 2, pw = span / n;
     const g = $('fcPick'); g.innerHTML = '';
-    for (let i = 0; i < n; i++) { const px = x0 + i * pw; g.append(el('polygon', { points: `${px + .5},250 ${px + .5},${255 - H} ${px + pw / 2},${250 - H} ${px + pw - .5},${255 - H} ${px + pw - .5},250`, fill, stroke: 'rgba(0,0,0,.25)' })); }
+    for (let i = 0; i < n; i++) { const px = x0 + i * pw; const pk = el('polygon', { class: 'wash', points: `${px + .5},250 ${px + .5},${255 - H} ${px + pw / 2},${250 - H} ${px + pw - .5},${255 - H} ${px + pw - .5},250`, stroke: 'rgba(0,0,0,.25)' }); pk.style.fill = fill; g.append(pk); }
     $('fcMan').setAttribute('transform', `translate(${Math.max(20, x0 - 22)} 250) scale(${(H / b) * 6 / 62})`);
   }
 }
@@ -1107,10 +1130,11 @@ new IntersectionObserver((es, ob) => es.forEach((e) => { if (e.isIntersecting &&
 
 /* ---------- side menu ---------- */
 const side = $('side'), tabBtn = $('sidetab');
-const setSide = (o) => { side.classList.toggle('open', o); tabBtn.setAttribute('aria-expanded', String(o)); tabBtn.innerHTML = o ? '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg>' : '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h12M4 10h12M4 14h12"/></svg>'; };
+const setSide = (o) => { side.classList.toggle('open', o); tabBtn.setAttribute('aria-expanded', String(o)); $('mbarMenu').setAttribute('aria-expanded', String(o)); tabBtn.innerHTML = o ? '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg>' : '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h12M4 10h12M4 14h12"/></svg>'; };
+$('mbarMenu').onclick = (e) => { e.stopPropagation(); setSide(!side.classList.contains('open')); $('mbarMenu').setAttribute('aria-expanded', String(side.classList.contains('open'))); };
 tabBtn.onclick = (e) => { e.stopPropagation(); setSide(!side.classList.contains('open')); };
 side.querySelectorAll('a,button').forEach((a) => a.addEventListener('click', () => setSide(false)));
-addEventListener('click', (e) => { if (side.classList.contains('open') && !side.contains(e.target) && !tabBtn.contains(e.target)) setSide(false); });
+addEventListener('click', (e) => { if (side.classList.contains('open') && !side.contains(e.target) && !tabBtn.contains(e.target) && !$('mbarMenu').contains(e.target)) setSide(false); });
 function sideActive() {
   let cur = 'o1';
   for (const id of ['o1', 'how', 'quote', 'proof', 'wait']) if ($(id).getBoundingClientRect().top < innerHeight * .4) cur = id;
