@@ -2,29 +2,32 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lighting preview concept</title>
-<meta name="claude:search" content="An interactive landscape lighting preview for installer websites. A photo of a brick house is shown at night, and the visitor switches tree, wall, entry and path lights on or off, dims them, warms them and widens the beams while a sample installed price range updates. Ends with a consultation request and a view of the lead an installer would receive. Also called a lighting visualizer or outdoor lighting configurator.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<meta name="claude:search" content="An interactive landscape lighting preview for installer websites. It is styled as the site of a made-up installer, Duskfield Outdoor Lighting, in plum and apricot. A photo of a brick house is shown at night, and the visitor switches tree, wall, entry and path lights on or off, dims them, warms them and widens the beams while a sample installed price range updates. Ends with a consultation request and a view of the lead an installer would receive. Also called a lighting visualizer or outdoor lighting configurator.">
+<link rel="icon" href="{{mark}}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#1c1a18;--soft:#625c56;--line:#dcd7d1;--clay:#a8431f;--wash:#f6f1ec}
+:root{color-scheme:light;--bg:#fff;--ink:#271a2a;--soft:#655a66;--line:#ddd5dc;--plum:#3b2140;--lamp:#f4a95c;--wash:#f8f1f3;--head:Marcellus,Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:12px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,fieldset{margin:0;padding:0;border:0}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+:focus-visible{outline:3px solid #b0692a;outline-offset:2px}
 .in{max-width:1240px;margin:auto;padding-inline:max(20px,2.5vw)}
-header .in{max-width:none;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-.logo{white-space:nowrap;border:1.5px dashed #a79f96;border-radius:6px;padding:7px 14px;font-weight:600}
-header span:last-child{color:var(--soft);font-size:14px;text-align:right}
-.app{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto auto 1fr;border-block:1px solid var(--line)}
-.stage{position:relative;height:clamp(380px,calc(100vh - 270px),46vw);background:#07090f;overflow:hidden}
+header .in{max-width:none;display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+header{background:var(--plum);color:#fff}
+.logo{margin-right:auto;line-height:0}.logo svg{height:44px;width:auto}
+.tag{font-size:14px;border:1px solid #ffffff66;border-radius:99px;padding:4px 12px}
+.tel{font-weight:600}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto auto 1fr;border-bottom:1px solid var(--line)}
+.stage{position:relative;height:clamp(380px,calc(100vh - 286px),46vw);background:#07090f;overflow:hidden}
 .panel{grid-column:2;grid-row:1/3;padding:6px 26px}
 .quote{grid-column:2;grid-row:3}
 .stage canvas,.stage img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
 .over{position:absolute;inset:0;pointer-events:none;color:#fff}
 .over .in{height:100%;position:relative;max-width:none}
-h1{position:absolute;top:clamp(18px,4vh,40px);font-size:clamp(28px,3vw,46px);line-height:1.05;font-weight:500;letter-spacing:-.02em;max-width:5.4em;text-shadow:0 1px 18px #0006}
+h1{position:absolute;top:clamp(18px,4vh,40px);font-size:clamp(28px,3vw,46px);line-height:1.08;font-family:var(--head);font-weight:400;max-width:5.6em;text-shadow:0 1px 18px #0006}
 .seg{position:absolute;right:max(20px,2.5vw);top:clamp(16px,4vh,40px);display:flex;background:#0b0d13cc;border-radius:999px;padding:4px;pointer-events:auto}
 .seg button{border:0;background:none;color:#fff;border-radius:999px;min-height:44px;padding:0 18px;font-weight:500}
 .seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
@@ -37,16 +40,16 @@ h1{position:absolute;top:clamp(18px,4vh,40px);font-size:clamp(28px,3vw,46px);lin
 .pick{font-size:17px;font-weight:600;padding:10px 0 8px}
 .g{padding:6px 14px 10px;margin:0 -14px 8px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;transition:border-color .15s}
 .g:hover{border-color:#8f867d}
-.g.cur{border-color:var(--clay);background:var(--wash);cursor:default}
+.g.cur{border-color:var(--plum);background:var(--wash);cursor:default}
 .g:not(.cur) .s{display:none}
-.nm i{font-style:normal;font-size:14px;font-weight:500;color:var(--clay);text-decoration:underline;text-underline-offset:3px;margin-left:10px}
+.nm i{font-style:normal;font-size:14px;font-weight:500;color:var(--plum);text-decoration:underline;text-underline-offset:3px;margin-left:10px}
 .m{display:flex;justify-content:space-between;gap:12px;font-size:15px}
 .m .d{color:var(--soft)}.m .p{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sw{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:40px;cursor:pointer}
 .nm{flex:1;text-align:left;border:0;background:none;padding:0;min-height:44px;font-size:19px;font-weight:600}
 .sw input{appearance:none;flex:none;width:52px;height:30px;border-radius:99px;background:#b9b2aa;position:relative;margin:0;cursor:pointer;transition:background .2s}
 .sw input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
-.sw input:checked{background:var(--clay)}.sw input:checked::after{transform:translateX(22px)}
+.sw input:checked{background:var(--plum)}.sw input:checked::after{transform:translateX(22px)}
 .s{display:block;margin-top:10px;transition:opacity .2s}
 .g.off .s{opacity:.4}
 .s span{display:flex;justify-content:space-between;font-size:14px}
@@ -57,22 +60,26 @@ input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:var(
 input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
 .warm{--tr:linear-gradient(90deg,#f0913a,#ffd79f,#f3efe6)}
-.quote{background:var(--wash);border-top:1px solid var(--line);z-index:3}
+.quote{background:var(--plum);color:#fff;z-index:3}
 .q{padding:16px 26px 20px;display:grid;gap:10px}
 .quote strong{font-size:clamp(22px,2.3vw,32px);font-weight:600;letter-spacing:-.02em;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums;display:block}
-.quote small{font-size:14px;color:var(--soft)}
-.quote p{color:var(--soft);font-size:15px}
-.cta{border:0;background:var(--clay);color:#fff;border-radius:8px;min-height:50px;padding:0 24px;font-weight:600}
-.cta:hover{background:#8d3617}
-.about{background:var(--ink);color:#f4eee8;margin-top:0}
-.about .in{padding-block:clamp(44px,6vw,76px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px 72px}
-.about h2{font-size:clamp(28px,3.4vw,44px);line-height:1.08;font-weight:500;letter-spacing:-.02em}
-.about p{max-width:62ch;color:#d5ccc3}.about p+p{margin-top:14px}
-.about small{display:block;margin-top:22px;color:#aaa098;font-size:14px}
+.quote small{font-size:14px;color:#dccfde}
+.quote p{color:#dccfde;font-size:15px}
+.cta{border:0;background:var(--lamp);color:#2a1530;border-radius:8px;min-height:50px;padding:0 24px;font-weight:600}
+.cta:hover{background:#ffbf7d}
+.next .in{padding-block:clamp(44px,6vw,80px)}
+h2.big{font-family:var(--head);font-weight:400;font-size:clamp(28px,3.2vw,42px);line-height:1.1}
+.next div div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px;margin-top:30px}
+.next h3{font-size:19px;font-weight:600;border-top:3px solid var(--lamp);padding-top:14px}
+.next p{color:var(--soft);margin-top:6px}
+.about{background:var(--wash);border-top:1px solid var(--line)}
+.about .in{padding-block:clamp(40px,5vw,68px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:26px 72px}
+.about p{max-width:62ch}.about p+p{margin-top:14px}
+.about small{display:block;margin-top:20px;color:var(--soft);font-size:14px}
 dialog{border:0;border-radius:12px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink)}
 dialog::backdrop{background:#0a0b10b3}
 .dl{padding:26px}
-.dl h2{font-size:27px;line-height:1.12;font-weight:600;letter-spacing:-.015em;padding-right:44px}
+.dl h2{font-family:var(--head);font-size:28px;line-height:1.12;font-weight:400;padding-right:44px}
 .dl>p{color:var(--soft);margin:8px 0 18px}
 .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1}
 .dl label{display:block;font-weight:500;margin-top:12px}
@@ -84,32 +91,37 @@ dt{color:var(--soft)}dd{margin:0;font-weight:500;overflow-wrap:anywhere}
 .chips{display:none}
 @media(max-width:980px){
  .app{display:block;border:0}.panel{padding:0 20px}.quote{position:sticky;bottom:0}
- header .in{height:56px}header span:last-child{font-size:13px}
+ header .in{height:58px;gap:10px}.logo svg{height:36px}.tag{font-size:13px;padding:3px 9px}.tel{display:none}
  .stage{position:sticky;top:0;z-index:2;height:clamp(230px,41vh,440px)}
  h1{max-width:7.5em;top:16px;font-size:26px}.seg{top:12px;right:12px}.seg button{padding:0 13px;font-size:15px}
  .tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:12px 20px}.tools button{flex:none;padding:0 15px}.tools i{display:none}
  .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
  .chips button{border:1.5px solid var(--line);border-radius:9px;background:#fff;min-height:48px;font-weight:600;padding:0 2px}
- .chips button[aria-pressed=true]{background:var(--clay);border-color:var(--clay);color:#fff}
+ .chips button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
  .panel{padding-bottom:16px}.pick{padding:2px 0 8px;font-size:16px}
  .g{display:none;padding:10px 0 20px;margin:0;border:0}.g.cur{display:block;background:none}
  .s{margin-top:10px}
  .q{display:flex;align-items:center;gap:12px;padding:10px 20px;justify-content:space-between}.quote p{display:none}.quote small{font-size:13px;display:block;line-height:1.3}
  .cta{padding:0 16px}
- .about .in{grid-template-columns:minmax(0,1fr)}
+ .about .in,.next div div{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:380px){h1{font-size:22px;max-width:6em}.quote strong{font-size:18px}.cta{padding:0 12px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="in"><span class="logo">Your logo here</span><span>Concept demo</span></div></header>
+<header><div class="in"><span class="logo">{{logo}}</span><span class="tag">Concept demo</span><span class="tel">214-555-0142</span></div></header>
 <div class="app"><div class="stage" id="stage"><canvas id="cv" role="img" aria-label="The sample house at night with the chosen lights on"></canvas>
  <div class="over"><div class="in"><h1>See your home after dark</h1>
  <div class="seg" role="group" aria-label="Time of day"><button id="bday" aria-pressed="false">Day</button><button id="bnight" aria-pressed="true">Night</button></div></div></div></div>
 <div class="tools" id="tools"></div>
 <main class="panel"><h2 class="pick">Choose an area to adjust</h2><div class="chips" id="chips"></div><div class="groups" id="groups"></div></main>
 <div class="quote"><div class="q"><div><strong id="total" aria-live="polite"></strong><small>Estimated, installed. Sample prices.</small></div><p id="note"></p><button class="cta" id="ask">Request a consultation</button></div></div></div>
-<section class="about"><div class="in"><h2>Built to sit on a lighting installer's own website</h2><div>
- <p>Homeowners try a design before they call. You get their photo, the lights they chose and the price range they saw, using your own prices.</p>
+<section class="next"><div class="in"><h2 class="big">From this screen to your front yard</h2><div>
+ <article><h3>Send your design</h3><p>We get the lights you picked and the price range you saw, so the first call starts with your ideas.</p></article>
+ <article><h3>Walk the yard with us</h3><p>We check wiring, plants and views from the street, then adjust the plan to fit.</p></article>
+ <article><h3>Get a firm price</h3><p>After the visit you get one written price for the final design.</p></article>
+</div></div></section>
+<section class="about"><div class="in"><h2 class="big">This could be your company's site</h2><div>
+ <p>Duskfield is a made-up company. Your name, logo, colors and prices would go here, on your own website. Homeowners try a design before they call, and you get their photo, their choices and the price range they saw.</p>
  <p>This is an early concept with one house prepared ahead of time. In the full version, homeowners would upload a photo of their own home. That part is not built yet.</p>
  <small>Concept by Motion Theory Studio. Light is simulated on a stock photo from Unsplash, so results on a real house will differ. Prices are samples, not quotes.</small>
 </div></div></section>
@@ -221,13 +233,13 @@ const ro=new ResizeObserver(size);ro.observe($('stage'));
 
 // ---- lead ----
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-function form(){$('dl').innerHTML=`<h2 id="dt">Send this design to an installer</h2><p>Estimate for this design: ${G.some(g=>st[g.id].on)?rng(total()):'no lights chosen'}</p>
+function form(){$('dl').innerHTML=`<h2 id="dt">Send this design to Duskfield</h2><p>Estimate for this design: ${G.some(g=>st[g.id].on)?rng(total()):'no lights chosen'}</p>
 <form id="f"><label>Name<input id="nm" autocomplete="name" required value="${esc(who.name)}"></label><label>Phone or email<input id="ct" required value="${esc(who.contact)}"></label><button class="cta">Send my design</button></form><p style="margin:12px 0 0;font-size:14px">Demo only. Nothing you type is sent or saved.</p>`;
  $('nm').oninput=e=>who.name=e.target.value;$('ct').oninput=e=>who.contact=e.target.value;
  $('f').onsubmit=e=>{e.preventDefault();lead()}}
 function lead(){let shot='';if(ready){vis.day=0;G.forEach(g=>vis[g.id]=target(g,1e12));paint();shot=cv.toDataURL('image/jpeg',.82);day=false;sync()}
  const rows=G.map(g=>{const s=st[g.id];return`<dt>${g.name}</dt><dd>${s.on?`${g.n} lights, ${s.bright}% bright, ${s.warm}K${g.beam?', '+spreadWord(s.spread).toLowerCase()+' beam':''}`:'Not wanted'}</dd>`}).join('');
- $('dl').innerHTML=`<h2 id="dt">What the installer would receive</h2><p>In the full version, this lands in your inbox. Nothing was sent just now.</p>${shot?`<img class="shot" src="${shot}" alt="The homeowner's lighting design">`:''}
+ $('dl').innerHTML=`<h2 id="dt">What Duskfield would receive</h2><p>In the full version, this lands in the installer's inbox. Nothing was sent just now.</p>${shot?`<img class="shot" src="${shot}" alt="The homeowner's lighting design">`:''}
 <dl><dt>Name</dt><dd>${esc(who.name)}</dd><dt>Contact</dt><dd>${esc(who.contact)}</dd><dt>Price they saw</dt><dd>${G.some(g=>st[g.id].on)?rng(total()):'No lights chosen'}</dd>${rows}</dl><button class="cta" id="back">Back to the design</button>`;
  $('back').onclick=()=>$('dlg').close();$('dlg').scrollTop=0}
 $('ask').onclick=()=>{form();$('dlg').showModal()};
