@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lighting preview concept</title>
+<meta name="claude:search" content="An interactive landscape lighting preview for installer websites. A photo of a brick house is shown at night, and the visitor switches tree, wall, entry and path lights on or off, dims them, warms them and widens the beams while a sample installed price range updates. Ends with a consultation request and a view of the lead an installer would receive. Also called a lighting visualizer or outdoor lighting configurator.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#1c1a18;--soft:#625c56;--line:#dcd7d1;--clay:#a8431f;--wash:#f6f1ec}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,fieldset{margin:0;padding:0;border:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.in{max-width:1240px;margin:auto;padding-inline:max(20px,2.5vw)}
+header .in{max-width:none;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{white-space:nowrap;border:1.5px dashed #a79f96;border-radius:6px;padding:7px 14px;font-weight:600}
+header span:last-child{color:var(--soft);font-size:14px;text-align:right}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto auto 1fr;border-block:1px solid var(--line)}
+.stage{position:relative;height:clamp(380px,calc(100vh - 270px),46vw);background:#07090f;overflow:hidden}
+.panel{grid-column:2;grid-row:1/3;padding:6px 26px}
+.quote{grid-column:2;grid-row:3}
+.stage canvas,.stage img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.over{position:absolute;inset:0;pointer-events:none;color:#fff}
+.over .in{height:100%;position:relative;max-width:none}
+h1{position:absolute;top:clamp(18px,4vh,40px);font-size:clamp(28px,3vw,46px);line-height:1.05;font-weight:500;letter-spacing:-.02em;max-width:5.4em;text-shadow:0 1px 18px #0006}
+.seg{position:absolute;right:max(20px,2.5vw);top:clamp(16px,4vh,40px);display:flex;background:#0b0d13cc;border-radius:999px;padding:4px;pointer-events:auto}
+.seg button{border:0;background:none;color:#fff;border-radius:999px;min-height:44px;padding:0 18px;font-weight:500}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:16px max(20px,2.5vw);align-content:start;align-items:center;grid-column:1;grid-row:2/4}
+.tools button{border:1px solid var(--line);background:#fff;border-radius:999px;min-height:44px;padding:0 18px;font-weight:500}
+.tools button:hover{border-color:var(--ink)}
+.tools button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tools button:disabled{opacity:.4;cursor:default}
+.tools i{flex:1}
+.g{padding:12px 0 14px;border-top:1px solid var(--line);cursor:pointer}
+.g:first-child{border-top:0}
+.g:not(.cur) .s{display:none}
+.m{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.m .d{color:var(--soft)}.m .p{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:40px;cursor:pointer}
+.nm{flex:1;text-align:left;border:0;background:none;padding:0;min-height:44px;font-size:19px;font-weight:600}
+.sw input{appearance:none;flex:none;width:52px;height:30px;border-radius:99px;background:#b9b2aa;position:relative;margin:0;cursor:pointer;transition:background .2s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw input:checked{background:var(--clay)}.sw input:checked::after{transform:translateX(22px)}
+.s{display:block;margin-top:10px;transition:opacity .2s}
+.g.off .s{opacity:.4}
+.s span{display:flex;justify-content:space-between;font-size:14px}
+.s span em{font-style:normal;color:var(--soft)}
+input[type=range]{appearance:none;width:100%;height:36px;margin:0;background:none;display:block;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:var(--tr,#d9d2ca)}
+input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:var(--tr,#d9d2ca)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.warm{--tr:linear-gradient(90deg,#f0913a,#ffd79f,#f3efe6)}
+.quote{background:var(--wash);border-top:1px solid var(--line);z-index:3}
+.q{padding:16px 26px 20px;display:grid;gap:10px}
+.quote strong{font-size:clamp(22px,2.3vw,32px);font-weight:600;letter-spacing:-.02em;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums;display:block}
+.quote small{font-size:14px;color:var(--soft)}
+.quote p{color:var(--soft);font-size:15px}
+.cta{border:0;background:var(--clay);color:#fff;border-radius:8px;min-height:50px;padding:0 24px;font-weight:600}
+.cta:hover{background:#8d3617}
+.about{background:var(--ink);color:#f4eee8;margin-top:0}
+.about .in{padding-block:clamp(44px,6vw,76px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px 72px}
+.about h2{font-size:clamp(28px,3.4vw,44px);line-height:1.08;font-weight:500;letter-spacing:-.02em}
+.about p{max-width:62ch;color:#d5ccc3}.about p+p{margin-top:14px}
+.about small{display:block;margin-top:22px;color:#aaa098;font-size:14px}
+dialog{border:0;border-radius:12px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink)}
+dialog::backdrop{background:#0a0b10b3}
+.dl{padding:26px}
+.dl h2{font-size:27px;line-height:1.12;font-weight:600;letter-spacing:-.015em;padding-right:44px}
+.dl>p{color:var(--soft);margin:8px 0 18px}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1}
+.dl label{display:block;font-weight:500;margin-top:12px}
+.dl label input{display:block;width:100%;height:48px;border:1px solid #9d958c;border-radius:8px;padding:0 12px;margin-top:4px;background:#fff}
+.dl .cta{width:100%;margin-top:20px}
+.shot{width:100%;display:block;border-radius:8px;margin-bottom:14px}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 18px;font-size:15px}
+dt{color:var(--soft)}dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.chips{display:none}
+@media(max-width:980px){
+ .app{display:block;border:0}.panel{padding:0 20px}.quote{position:sticky;bottom:0}
+ header .in{height:56px}header span:last-child{font-size:13px}
+ .stage{position:sticky;top:0;z-index:2;height:clamp(230px,41vh,440px)}
+ h1{max-width:7.5em;top:16px;font-size:26px}.seg{top:12px;right:12px}.seg button{padding:0 13px;font-size:15px}
+ .tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:12px 20px}.tools button{flex:none;padding:0 15px}.tools i{display:none}
+ .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+ .chips button{border:0;background:none;min-height:46px;font-weight:500;color:var(--soft);border-bottom:3px solid transparent;padding:0 2px}
+ .chips button[aria-pressed=true]{color:var(--ink);border-color:var(--clay)}
+ .g{display:none;padding:10px 0 20px;border:0}.g.cur{display:block}
+ .s{margin-top:10px}
+ .q{display:flex;align-items:center;gap:12px;padding:10px 20px;justify-content:space-between}.quote p{display:none}.quote small{font-size:13px;display:block;line-height:1.3}
+ .cta{padding:0 16px}
+ .about .in{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:380px){h1{font-size:22px;max-width:6em}.quote strong{font-size:18px}.cta{padding:0 12px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="in"><span class="logo">Your logo here</span><span>Concept demo</span></div></header>
+<div class="app"><div class="stage" id="stage"><canvas id="cv" role="img" aria-label="The sample house at night with the chosen lights on"></canvas>
+ <div class="over"><div class="in"><h1>See your home after dark</h1>
+ <div class="seg" role="group" aria-label="Time of day"><button id="bday" aria-pressed="false">Day</button><button id="bnight" aria-pressed="true">Night</button></div></div></div></div>
+<div class="tools" id="tools"></div>
+<main class="panel"><div class="chips" id="chips"></div><div class="groups" id="groups"></div></main>
+<div class="quote"><div class="q"><div><strong id="total" aria-live="polite"></strong><small>Estimated, installed. Sample prices.</small></div><p id="note"></p><button class="cta" id="ask">Request a consultation</button></div></div></div>
+<section class="about"><div class="in"><h2>Built to sit on a lighting installer's own website</h2><div>
+ <p>Homeowners try a design before they call. You get their photo, the lights they chose and the price range they saw, using your own prices.</p>
+ <p>This is an early concept with one house prepared ahead of time. In the full version, homeowners would upload a photo of their own home. That part is not built yet.</p>
+ <small>Concept by Motion Theory Studio. Light is simulated on a stock photo from Unsplash, so results on a real house will differ. Prices are samples, not quotes.</small>
+</div></div></section>
+<dialog id="dlg" aria-labelledby="dt"><button class="x" id="close" aria-label="Close">×</button><div class="dl" id="dl"></div></dialog>
+<script type="x-shader" id="frag">{{shader.frag}}</script>
+<script>
+{
+const $=i=>document.getElementById(i), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Installer settings: sample prices per light, and the power supply every job needs
+const BASE=[450,650];
+const G=[
+ {id:'trees', name:'Trees',      short:'Trees', n:5, unit:'uplights',         each:[240,330], beam:[14,48], bright:80, warm:3000, spread:35},
+ {id:'walls', name:'Brick walls',short:'Walls', n:7, unit:'wall lights',      each:[230,320], beam:[13,50], bright:70, warm:2700, spread:40},
+ {id:'entry', name:'Front entry',short:'Entry', n:5, unit:'fixtures', each:[180,270], bright:70, warm:2700},
+ {id:'path',  name:'Driveway',   short:'Drive', n:6, unit:'path lights',      each:[170,250], bright:75, warm:2700}];
+const fresh=()=>Object.fromEntries(G.map(g=>[g.id,{on:true,bright:g.bright,warm:g.warm,spread:g.spread}]));
+let st=fresh(), past=[], day=false, cur='trees', who={name:'',contact:''};
+const PRE={'Full design':['trees','walls','entry','path'],'Just the trees':['trees'],'Walls and entry':['walls','entry'],'No lights':[]};
+const usd=n=>'$'+n.toLocaleString('en-US'), rng=a=>usd(a[0])+' to '+usd(a[1]);
+const cost=g=>g.each.map(e=>Math.round(e*g.n/50)*50);
+const total=()=>{const on=G.filter(g=>st[g.id].on);return on.length?on.reduce((t,g)=>t.map((x,i)=>x+cost(g)[i]),BASE):[0,0]};
+const mark=()=>{past.push(JSON.stringify(st));if(past.length>40)past.shift()};
+const spreadWord=v=>v<30?'Spot':v<65?'Medium':'Wide wash';
+
+$('tools').innerHTML=Object.keys(PRE).map(k=>`<button data-p="${k}">${k}</button>`).join('')+'<i></i><button id="undo">Undo</button><button id="reset">Reset</button>';
+$('chips').innerHTML=G.map(g=>`<button data-c="${g.id}">${g.short}</button>`).join('');
+$('groups').innerHTML=G.map(g=>`<section class="g" id="g-${g.id}"><div class="sw"><button class="nm">${g.name}</button><input type="checkbox" role="switch" id="${g.id}-on" aria-label="${g.name} lights"></div>
+<div class="m"><p class="d">${g.n} ${g.unit}</p><p class="p" id="${g.id}-p"></p></div>
+<label class="s"><span>Brightness<em id="${g.id}-bv"></em></span><input type="range" id="${g.id}-bright" min="10" max="100"></label>
+<label class="s"><span>Warmth<em id="${g.id}-wv"></em></span><input class="warm" type="range" id="${g.id}-warm" min="2200" max="4000" step="100"></label>
+${g.beam?`<label class="s"><span>Beam<em id="${g.id}-sv"></em></span><input type="range" id="${g.id}-spread" min="0" max="100"></label>`:''}</section>`).join('');
+
+function sync(){
+ for(const g of G){const s=st[g.id];
+  $('g-'+g.id).className='g'+(s.on?'':' off')+(cur===g.id?' cur':'');
+  $(g.id+'-on').checked=s.on;$(g.id+'-bright').value=s.bright;$(g.id+'-warm').value=s.warm;
+  $(g.id+'-bv').textContent=s.bright+'%';$(g.id+'-wv').textContent=s.warm+'K';
+  if(g.beam){$(g.id+'-spread').value=s.spread;$(g.id+'-sv').textContent=spreadWord(s.spread)}
+  $(g.id+'-p').textContent=(s.on?'':'Adds ')+rng(cost(g))}
+ const on=G.filter(g=>st[g.id].on), off=G.filter(g=>!st[g.id].on);
+ $('total').textContent=on.length?rng(total()):'$0';
+ const save=off.reduce((t,g)=>t.map((x,i)=>x+cost(g)[i]),[0,0]);
+ $('note').textContent=!on.length?'Turn on a group of lights to see a price range.':off.length?`Leaving out ${off.map(g=>g.name.toLowerCase()).join(', ')} saves ${rng(save)}.`:`Includes ${on.reduce((t,g)=>t+g.n,0)} lights, plus ${rng(BASE)} for power supply and wiring.`;
+ document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',PRE[b.dataset.p].join()===on.map(g=>g.id).join()));
+ document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cur));
+ $('bday').setAttribute('aria-pressed',day);$('bnight').setAttribute('aria-pressed',!day);$('undo').disabled=!past.length;
+ kick();
+}
+const lit=()=>{if(day)day=false};
+$('tools').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='undo'){if(past.length)st=JSON.parse(past.pop())}
+ else if(b.id==='reset'){mark();st=fresh()}
+ else{mark();G.forEach(g=>st[g.id].on=PRE[b.dataset.p].includes(g.id))}
+ lit();sync()};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;sync()}};
+let held=null;
+$('groups').addEventListener('input',e=>{const [id,k]=e.target.id.split('-');
+ if(held!==e.target.id){mark();held=e.target.id}
+ if(k==='on')st[id].on=e.target.checked;else{st[id][k]=+e.target.value;st[id].on=true}
+ cur=id;lit();sync()});
+$('groups').addEventListener('change',()=>held=null);
+$('groups').addEventListener('click',e=>{const g=e.target.closest('.g');if(g&&e.target.type!=='checkbox'&&cur!==g.id.slice(2)){cur=g.id.slice(2);sync()}});
+$('bday').onclick=()=>{day=true;sync()};$('bnight').onclick=()=>{day=false;sync()};
+
+// ---- picture ----
+const cv=$('cv'), W=1800,H=954;
+const srcs=["{{house.jpg}}","{{maskA}}","{{maskB}}"];
+let gl,U={},raf=0,last=0,ready=false,vis={day:still?0:1,trees:0,walls:0,entry:0,path:0},born=0;
+const tint=k=>{const t=(k-2200)/1800;return[1,.53+.33*Math.pow(t,.8),.17+.55*t]};
+const target=(g,now)=>{const s=st[g.id],i=['entry','walls','trees','path'].indexOf(g.id);return s.on&&now-born>(still||born<0?0:1300+i*420)?Math.pow(s.bright/100,1.6)*1.35:0};
+function size(){const r=$('stage').getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),k=Math.min(1,2000/(r.width*d));cv.width=Math.round(r.width*d*k);cv.height=Math.round(r.height*d*k);kick()}
+function paint(){
+ const a=cv.width/cv.height,A=W/H;let sx=1,sy=1,ox=0,oy=0;
+ if(a<A){sx=a/A;ox=Math.min(1-sx,Math.max(0,.46-sx/2))}else{sy=A/a;oy=(1-sy)*.8}
+ gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U.off,ox,oy);gl.uniform2f(U.span,sx,sy);
+ gl.uniform1f(U.day,vis.day);gl.uniform1f(U.seed,1);gl.uniform4f(U.lvl,vis.trees,vis.walls,vis.entry,vis.path);
+ ['cT','cF','cE','cP'].forEach((u,i)=>gl.uniform3fv(U[u],tint(st[G[i].id].warm)));
+ const rad=g=>(g.beam[0]+(g.beam[1]-g.beam[0])*st[g.id].spread/100)*Math.PI/180;
+ gl.uniform1f(U.beamT,rad(G[0]));gl.uniform1f(U.beamF,rad(G[1]));
+ gl.drawArrays(gl.TRIANGLES,0,3)}
+function step(now){raf=0;if(!ready)return;const dt=Math.min(.05,(now-last)/1000||.016);last=now;let busy=born>=0&&now-born<3400;
+ const go=(k,to,r)=>{const d=to-vis[k];if(still||Math.abs(d)<.002)vis[k]=to;else{vis[k]+=d*(1-Math.exp(-dt*r));busy=true}};
+ go('day',day||(born>=0&&now-born<500&&!still)?1:0,3.2);G.forEach(g=>go(g.id,target(g,now),9));
+ paint();if(busy)kick()}
+function kick(){if(!raf&&ready)raf=requestAnimationFrame(step)}
+function plain(){const i=new Image();i.alt='The sample house in daylight';i.src=srcs[0];cv.replaceWith(i);$('note').textContent='This browser cannot draw the night view. Try another browser.'}
+const load=s=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=s});
+Promise.all(srcs.map(load)).then(im=>{
+ gl=cv.getContext('webgl',{alpha:false,antialias:false});if(!gl)return plain();
+ const init=()=>{
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
+  const p=gl.createProgram();
+  gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(p,sh(gl.FRAGMENT_SHADER,$('frag').textContent.trim()));gl.linkProgram(p);gl.useProgram(p);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  for(const u of ['off','span','day','seed','lvl','cT','cF','cE','cP','beamT','beamF'])U[u]=gl.getUniformLocation(p,u);
+  im.forEach((m,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,m);
+   for(const [k,x] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,x);
+   gl.uniform1i(gl.getUniformLocation(p,['photo','mA','mB'][i]),i)})};
+ try{init()}catch(e){console.error(e);return plain()}
+ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false});
+ cv.addEventListener('webglcontextrestored',()=>{init();ready=true;kick()});
+ ready=true;born=still?-1:performance.now();last=performance.now();size();
+}).catch(plain);
+const ro=new ResizeObserver(size);ro.observe($('stage'));
+
+// ---- lead ----
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+function form(){$('dl').innerHTML=`<h2 id="dt">Send this design to an installer</h2><p>Estimate for this design: ${G.some(g=>st[g.id].on)?rng(total()):'no lights chosen'}</p>
+<form id="f"><label>Name<input id="nm" autocomplete="name" required value="${esc(who.name)}"></label><label>Phone or email<input id="ct" required value="${esc(who.contact)}"></label><button class="cta">Send my design</button></form><p style="margin:12px 0 0;font-size:14px">Demo only. Nothing you type is sent or saved.</p>`;
+ $('nm').oninput=e=>who.name=e.target.value;$('ct').oninput=e=>who.contact=e.target.value;
+ $('f').onsubmit=e=>{e.preventDefault();lead()}}
+function lead(){let shot='';if(ready){vis.day=0;G.forEach(g=>vis[g.id]=target(g,1e12));paint();shot=cv.toDataURL('image/jpeg',.82);day=false;sync()}
+ const rows=G.map(g=>{const s=st[g.id];return`<dt>${g.name}</dt><dd>${s.on?`${g.n} lights, ${s.bright}% bright, ${s.warm}K${g.beam?', '+spreadWord(s.spread).toLowerCase()+' beam':''}`:'Not wanted'}</dd>`}).join('');
+ $('dl').innerHTML=`<h2 id="dt">What the installer would receive</h2><p>In the full version, this lands in your inbox. Nothing was sent just now.</p>${shot?`<img class="shot" src="${shot}" alt="The homeowner's lighting design">`:''}
+<dl><dt>Name</dt><dd>${esc(who.name)}</dd><dt>Contact</dt><dd>${esc(who.contact)}</dd><dt>Price they saw</dt><dd>${G.some(g=>st[g.id].on)?rng(total()):'No lights chosen'}</dd>${rows}</dl><button class="cta" id="back">Back to the design</button>`;
+ $('back').onclick=()=>$('dlg').close();$('dlg').scrollTop=0}
+$('ask').onclick=()=>{form();$('dlg').showModal()};
+$('close').onclick=()=>$('dlg').close();
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+sync();
+}
+</script></body></html>
