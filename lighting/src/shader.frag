@@ -139,7 +139,7 @@ void main(){
   n += cE*kE*.035*(glow(q,c1,230.)+glow(q,c3,190.));
   n += cF*kF*.02*(glow(q,vec2(806.,760.),260.)+glow(q,vec2(1069.,760.),260.)+glow(q,vec2(1337.,760.),260.));
 
-  vec3 x = n*3.1;                                    // exposure, then film curve
+  vec3 x = n*3.8;                                    // exposure, then film curve
   x = clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14), 0., 1.);
   vec3 night = pow(x, vec3(1./2.2));
   night += (hash(gl_FragCoord.xy+seed)-.5)/110.;
