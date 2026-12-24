@@ -191,9 +191,13 @@ $('bday').onclick=()=>{day=true;sync()};$('bnight').onclick=()=>{day=false;sync(
 // ---- picture ----
 const cv=$('cv'), W=1800,H=954;
 const srcs=["{{house.jpg}}","{{maskA}}","{{maskB}}"];
-let gl,U={},raf=0,last=0,ready=false,vis={day:still?0:1,trees:0,walls:0,entry:0,path:0},born=0;
+let gl,U={},raf=0,last=0,ready=false,vis={day:still?0:1,trees:0,walls:0,entry:0,path:0};
+// Opening: dusk falls, then each group comes on in turn. Any click skips to the end.
+const DUSK=[600,2600], ORDER=['entry','walls','trees','path'], FIRST=2700, GAP=1150, RISE=1500, END=FIRST+GAP*3+RISE;
+let born=still?-1:0;                    // 0 waiting, -1 finished, else start time
+const ease=(t,a,d)=>{const x=Math.max(0,Math.min(1,(t-a)/d));return x*x*(3-2*x)};
 const tint=k=>{const t=(k-2200)/1800;return[1,.53+.33*Math.pow(t,.8),.17+.55*t]};
-const target=(g,now)=>{const s=st[g.id],i=['entry','walls','trees','path'].indexOf(g.id);return s.on&&now-born>(still||born<0?0:1300+i*420)?Math.pow(s.bright/100,1.6)*1.35:0};
+const target=g=>{const s=st[g.id];return s.on?Math.pow(s.bright/100,1.6)*1.35:0};
 function size(){const r=$('stage').getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),k=Math.min(1,2000/(r.width*d));const w=Math.round(r.width*d*k),h=Math.round(r.height*d*k);if(w===cv.width&&h===cv.height)return;cv.width=w;cv.height=h;if(ready)paint();kick()}
 function paint(){
  const a=cv.width/cv.height,A=W/H;let sx=1,sy=1,ox=0,oy=0;
@@ -204,9 +208,12 @@ function paint(){
  const rad=g=>(g.beam[0]+(g.beam[1]-g.beam[0])*st[g.id].spread/100)*Math.PI/180;
  gl.uniform1f(U.beamT,rad(G[0]));gl.uniform1f(U.beamF,rad(G[1]));
  gl.drawArrays(gl.TRIANGLES,0,3)}
-function step(now){raf=0;if(!ready)return;const dt=Math.min(.05,(now-last)/1000||.016);last=now;let busy=born>=0&&now-born<3400;
+function step(now){raf=0;if(!ready)return;const dt=Math.min(.05,(now-last)/1000||.016);last=now;let busy=false;
+ if(born===0)born=now;
+ if(born>0){const t=now-born;vis.day=1-ease(t,...DUSK);G.forEach(g=>vis[g.id]=target(g)*ease(t,FIRST+GAP*ORDER.indexOf(g.id),RISE));
+  if(t>=END)born=-1;paint();return kick()}
  const go=(k,to,r)=>{const d=to-vis[k];if(still||Math.abs(d)<.002)vis[k]=to;else{vis[k]+=d*(1-Math.exp(-dt*r));busy=true}};
- go('day',day||(born>=0&&now-born<500&&!still)?1:0,3.2);G.forEach(g=>go(g.id,target(g,now),9));
+ go('day',day?1:0,3.2);G.forEach(g=>go(g.id,target(g),9));
  paint();if(busy)kick()}
 function kick(){if(!raf&&ready)raf=requestAnimationFrame(step)}
 function plain(){const i=new Image();i.alt='The sample house in daylight';i.src=srcs[0];cv.replaceWith(i);$('note').textContent='This browser cannot draw the night view. Try another browser.'}
@@ -228,8 +235,9 @@ Promise.all(srcs.map(load)).then(im=>{
  try{init()}catch(e){console.error(e);return plain()}
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false});
  cv.addEventListener('webglcontextrestored',()=>{init();ready=true;kick()});
- ready=true;born=still?-1:performance.now();last=performance.now();size();kick();
+ ready=true;last=performance.now();size();kick();
 }).catch(plain);
+for(const e of ['click','input'])addEventListener(e,()=>{born=-1;kick()},true);
 const ro=new ResizeObserver(size);ro.observe($('stage'));
 
 // ---- lead ----
@@ -238,7 +246,7 @@ function form(){$('dl').innerHTML=`<h2 id="dt">Send this design to Duskfield</h2
 <form id="f"><label>Name<input id="nm" autocomplete="name" required value="${esc(who.name)}"></label><label>Phone or email<input id="ct" required value="${esc(who.contact)}"></label><button class="cta">Send my design</button></form><p style="margin:12px 0 0;font-size:14px">Demo only. Nothing you type is sent or saved.</p>`;
  $('nm').oninput=e=>who.name=e.target.value;$('ct').oninput=e=>who.contact=e.target.value;
  $('f').onsubmit=e=>{e.preventDefault();lead()}}
-function lead(){let shot='';if(ready){vis.day=0;G.forEach(g=>vis[g.id]=target(g,1e12));paint();shot=cv.toDataURL('image/jpeg',.82);day=false;sync()}
+function lead(){let shot='';if(ready){vis.day=0;G.forEach(g=>vis[g.id]=target(g));paint();shot=cv.toDataURL('image/jpeg',.82);day=false;sync()}
  const rows=G.map(g=>{const s=st[g.id];return`<dt>${g.name}</dt><dd>${s.on?`${g.n} lights, ${s.bright}% bright, ${s.warm}K${g.beam?', '+spreadWord(s.spread).toLowerCase()+' beam':''}`:'Not wanted'}</dd>`}).join('');
  $('dl').innerHTML=`<h2 id="dt">What Duskfield would receive</h2><p>In the full version, this lands in the installer's inbox. Nothing was sent just now.</p>${shot?`<img class="shot" src="${shot}" alt="The homeowner's lighting design">`:''}
 <dl><dt>Name</dt><dd>${esc(who.name)}</dd><dt>Contact</dt><dd>${esc(who.contact)}</dd><dt>Price they saw</dt><dd>${G.some(g=>st[g.id].on)?rng(total()):'No lights chosen'}</dd>${rows}</dl><button class="cta" id="back">Back to the design</button>`;

@@ -31,7 +31,8 @@ float uptree(vec2 q, vec2 f, float b, float reach){
 vec2 gnd(vec2 p){ float k = 1.6/max(p.y-683., 4.); return vec2((p.x-900.)*k, 1800.*k); }
 float pool(vec2 q, vec2 f){
   vec2 r = gnd(q)-gnd(f); float h=.5, d2 = dot(r,r)+h*h;
-  return .28*h/pow(d2, 1.35);
+  // bright under the hat, then a wide soft skirt about 2.5 m across
+  return .17*h/pow(d2, 1.2) + .125*exp(-dot(r,r)/3.6);
 }
 float glow(vec2 q, vec2 p, float r){ float d=length(q-p)/r; return exp(-d*2.2)/(1.+d*d*3.); }
 
@@ -52,7 +53,12 @@ void main(){
   // soften daytime sun and shadow on the lawn and in the leaves
   float l = dot(alb, vec3(.3,.6,.1));
   vec3 g = alb * mix(1., .16/(l+.07), .8*ground);
-  vec3 leaf = mix(vec3(l), alb, .72) * (.75 + .1/(l+.09));
+  // blue spruce and sunlit needle tips read as frost at night: hold the tips
+  // back and turn the blue-grey needles to the green a warm lamp would show
+  float lf = 1.5*l*pow(l/.13,.3)/(1.+4.5*l);
+  float frost = smoothstep(.42,.80, alb.b/max(alb.g,.004));
+  vec3 leaf = mix(alb*(lf/max(l,.004)), lf*vec3(.90,1.02,.34), frost*.9);
+  leaf *= vec3(1.,.86,.72);
 
   float hi = step(q.y, 489.);
   float F = 0.;
